@@ -27,6 +27,7 @@ the front axle is at y = 17.
 | `pocitac`, `ridici_deska`, `baterie`, `zavazi` | computer, our board, battery, steel weights |
 | `kamera`, `kamera_csi`, `dalkomer`, `cidla_cary`, `spinac` | cameras, rangefinder, line sensors, switch |
 | `tlacitko`, `tlacitko_start` | stop button, start button |
+| `majak`, `svetlo`, `modre_svetlo` | beacon, headlight, blue light for backing |
 
 The robot is 295 mm long, 205 mm wide and 249 mm high with the lift down. Printed parts are counted
 as solid, so the real robot will be lighter. Bought parts are simple shapes; a note `rough` in a

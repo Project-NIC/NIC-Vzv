@@ -1,0 +1,19 @@
+partdown 3
+part "Modré světlo dozadu" {
+  material "ABS"
+  mass 5 g
+  bought
+  designation "Modrá LED se štěrbinou a čočkou"
+  color "#1f6bff"
+  // rough: rozměry a hmotnost jsou odhad. Proužek dopadá asi 50 cm za robota.
+  sketch plan on xy(203 mm) { outline = rect(18 mm, 12 mm, center: [0, 107 mm], corner: 2 mm) }
+  body = extrude(plan, 11 mm)
+  sketch lens_plan on xz(-113 mm) { outline = rect(13 mm, 5 mm, center: [0, 208 mm]) }
+  lens = extrude(lens_plan, 2 mm, down: true)
+  sketch glass_plan on lens.end { outline = rect(11 mm, 3.4 mm, center: [0, 208 mm]) }
+  glass = cut(glass_plan, depth: 0.5 mm)
+  color glass.floor "#1f6bff"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

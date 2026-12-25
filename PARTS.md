@@ -27,7 +27,7 @@ Prices are rough and were looked up at the shops named; dollars are counted at 2
 
 | part | for | price | from |
 |---|---|---|---|
-| STM32H523RCT6 | the controller | $4.97 | [TME](https://www.tme.com/us/en-us/details/stm32h523rct6/st-microcontrollers/stmicroelectronics/) |
+| STM32H562VGT6 | the controller, the same in all versions | $4.80 | [TME](https://www.tme.com/us/en-us/details/stm32h562vgt6/st-microcontrollers/stmicroelectronics/) |
 | 3 × DRV8874 | the motors' drivers; bear a blocked motor | $0.62–1.17 each | [TI](https://www.ti.com/lit/ds/symlink/drv8874.pdf), [LCSC](https://www.lcsc.com/product-detail/C1855818.html) |
 | BQ76922 | protects, balances and measures the battery | about $3 | [TI](https://www.ti.com/lit/ds/symlink/bq76922.pdf) |
 | LSM6DSV16X | gyroscope | open | ST DS13510 |
@@ -73,6 +73,7 @@ In every version, as on a real forklift.
 | beeper with its own tone | on while the robot goes backwards | open | |
 | blue LED behind a slit and a lens | a stripe on the floor behind the robot | open | |
 | white LED | the headlights | open | |
+| ring of orange LEDs on one wire, under a clear cap | the beacon on the roof | open | |
 
 LEDs, not lasers: people and other robots' cameras are around. The stripe falls about 50 cm behind
 the robot, set by its tilt. On a real truck the spot falls some 2.5 to 5 m away; here that would be

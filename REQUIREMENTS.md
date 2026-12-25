@@ -44,7 +44,7 @@ line checked against it.**
 
 ## What we ask
 
-The beeper and the lights belong to every version: a forklift has them.
+The beeper, the lights and the beacon belong to every version: a forklift has them.
 
 | | value | how we know |
 |---|---|---|
@@ -59,5 +59,6 @@ The beeper and the lights belong to every version: a forklift has them.
 | backing | beeps all the time it goes backwards | heard over a talking hall |
 | light at the back | a blue stripe on the floor about 50 cm behind, seen before the robot comes | seen in a lit hall |
 | light in front | white | seen in a lit hall |
+| orange beacon on the roof | runs while the robot may move by itself | stops with the stop button |
 | touching the opponent | stops and backs away by itself | tried against a dummy robot |
 | size | 29.5 × 20.5 × 25 cm, lift down | from the model |

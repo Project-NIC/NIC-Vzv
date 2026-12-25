@@ -27,6 +27,8 @@
 - **A small backup computer for the time when cameras fail:** the rangefinders and the line sensors
   go straight into the main system.
 - **An STM32 in a 48-pin package (G431, H503):** too few analog pins for 16 line sensors.
+- **The STM32H523 in a 64-pin package:** all of its 49 pins were taken before the beeper and the
+  lights came. The STM32H562 with 80 pins has more memory and costs the same.
 - **An interrupt for every line sensor:** the converter reads all of them 10 000 times a second by
   itself, and tells how dark the floor is, not only that something changed.
 - **The TB6612 driver:** 1.2 A for good. A motor of this kind takes 1.8 to 2.2 A when blocked.

@@ -27,7 +27,8 @@
 - **Jezdí podle čar.** Každou čáru potká 16 čidel pod robotem; zpoždění v počítači ho z ní nikdy
   nevyhodí.
 - **Zatáčí jako vysokozdvih:** vpředu dvě poháněná kola, vzadu jedno řízené. Otočí se na místě.
-- **Při couvání pípá,** za sebou svítí na zem modrý proužek a dopředu má bílá světla.
+- **Při couvání pípá,** za sebou svítí na zem modrý proužek. Nechybí bílá světla dopředu a oranžový
+  maják na střeše.
 
 29,5 × 20,5 × 25 cm, asi 2,8 kg, 0,44 m/s, díly zhruba za 10 000–15 000 Kč.
 
@@ -36,7 +37,7 @@
 | díl | co dělá |
 |---|---|
 | ROCK 5T | hledá plechovky, vede mapu, vybírá cestu |
-| naše deska s STM32H523 | čte čáry, řídí motory, hlídá baterii i robota |
+| naše deska s STM32H562 | čte čáry, řídí motory, hlídá baterii i robota |
 | zdvih | šroub, vidlice, tři výšky |
 | baterie | 4 články LiFePO4, 12,8 V, 42 Wh |
 

@@ -20,7 +20,7 @@ and finds its cans while it drives. It takes about 2 500 CZK in place of 10 000 
 | | the big VZV | the cheap version |
 |---|---|---|
 | sees by | 4 cameras, 5 rangefinders | 16 rangefinders around |
-| decides in | ROCK 5T | STM32H562, the same chip that drives |
+| decides in | ROCK 5T | the STM32H562 that also drives |
 | line sensors | 16 in four strips | 16 in a ring |
 | wheel encoders | yes | no, the lines measure the way |
 | cans | lifted by a fork | pushed along the floor in a pocket for two |
@@ -79,7 +79,8 @@ STM32H562VGT6: 1 MB of flash, 640 KB of RAM, 80 pins
   outputs are open drain, so they may share one wire. Each gives a new distance about 30 times a
   second.
 - **Every rangefinder needs a wire of its own to switch it on (XSHUT),** because all of them wake up
-  with the same address. That takes 16 pins.
+  with the same address. That takes 16 pins,
+  see the [board](../board/README.md#pins-of-the-stm32-lqfp100).
 
 ## Movement and power
 
@@ -93,8 +94,8 @@ STM32H562VGT6: 1 MB of flash, 640 KB of RAM, 80 pins
 
 ## Beeper and lights
 
-As on the big one: a beeper and a blue stripe on the floor while it goes backwards, white
-headlights in front.
+As on the big one: an orange beacon on the roof, a beeper and a blue stripe on the floor while it
+goes backwards, white headlights in front.
 
 ## The cans
 

@@ -30,7 +30,7 @@ start, stop --------+    sees and                moves   +--> driver --> right w
 
 - **The computer (ROCK 5T)** finds the cans, plans and gives whole steps: "forward two crossings".
   Its program is in [`program/`](program/README.md).
-- **The controller (STM32H523)** carries a step out alone and answers when it is done. It keeps to
+- **The controller (STM32H562)** carries a step out alone and answers when it is done. It keeps to
   the line, runs the motors and guards the robot. It is on our own board, in
   [`board/`](board/README.md).
 

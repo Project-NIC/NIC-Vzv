@@ -1,0 +1,19 @@
+partdown 3
+part "Oranžový maják" {
+  material "ABS"
+  mass 8 g
+  bought
+  designation "Oranžové LED dokola pod průsvitným krytem"
+  color "#ff8a00"
+  // rough: rozměry a hmotnost jsou odhad.
+  sketch base_plan on xy(214 mm) { outline = circle(d: 24 mm, center: [0, 87 mm]) }
+  base = extrude(base_plan, 5 mm)
+  sketch dome_plan on base.top { outline = circle(d: 20 mm, center: [0, 87 mm]) }
+  dome = extrude(dome_plan, 17 mm)
+  soft = fillet(edges(dome.end, dome.sides), 6 mm)
+  color base.sides "#1c1e21"
+  color base.top "#1c1e21"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

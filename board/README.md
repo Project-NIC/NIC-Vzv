@@ -16,7 +16,7 @@ the battery's protection and the supplies. This page covers its logic. The power
 
 ## Who does what
 
-| | ROCK 5T | STM32H523RCT6 |
+| | ROCK 5T | STM32H562VGT6 |
 |---|---|---|
 | job | sees and decides | moves and guards |
 | inputs | 4 cameras, 5 rangefinders, start button, stop button (contact 1) | 16 line sensors, 2 encoders, gyroscope, 4 switches, battery |
@@ -41,38 +41,54 @@ therefore cannot throw the robot off the line.
 A pressed stop button opens contact 2. The drivers and the servo's supply go off without any
 program. A pull-down resistor holds them off when a wire breaks or the STM32 is not running.
 
-## Pins of the STM32 (LQFP64)
+## Pins of the STM32 (LQFP100)
 
-All 49 I/O pins are used. Each one is checked by a script against ST's datasheet DS14540 Rev 3,
-tables 13 to 15 (the package's pins and their functions).
+The chip is the STM32H562VGT6, the same in all three versions, so the base of the program is common.
+Of its 80 I/O pins this version uses 54. Each one is checked by a script against ST's datasheet
+DS14258 Rev 6, tables 14 to 16 (the package's pins and their functions).
 
 | function | pins | count | peripheral |
 |---|---|---|---|
 | line sensors, 16 analog | PC0–PC3, PA0–PA7, PC4, PC5, PB0, PB1 | 16 | ADC1, ADC2 |
 | speed: left, right, lift | PA8, PA9, PA10 | 3 | TIM1 CH1–CH3 |
-| direction: left, right, lift | PC8, PC9, PC10 | 3 | output |
-| fault: left, right, lift | PC12, PD2, PB4 | 3 | interrupt 12, 2, 4 |
-| drive enable | PC11 | 1 | output, through the stop button |
-| stop sensed behind the button | PH0 | 1 | interrupt 0 |
-| encoder left | PA15, PB3 | 2 | TIM2 CH1, CH2 |
+| direction: left, right, lift | PD0, PD1, PD2 | 3 | output |
+| drive enable | PD3 | 1 | output, through the stop button |
+| encoder left | PD12, PD13 | 2 | TIM4 CH1, CH2 |
 | encoder right | PC6, PC7 | 2 | TIM3 CH1, CH2 |
-| steering servo | PB8 | 1 | TIM4 CH3, through a 3.3/5 V translator |
-| lift down, lift up, can in fork | PC13, PC14, PC15 | 3 | interrupt 13, 14, 15 |
-| lift at the driving height | PH1 | 1 | interrupt 1 |
+| steering servo | PB10 | 1 | TIM2 CH3, through a 3.3/5 V translator |
+| stop sensed behind the button | PE0 | 1 | interrupt 0 |
+| fault: left, right, lift | PE2, PE3, PE4 | 3 | interrupt 2, 3, 4 |
+| gyroscope, data ready | PE5 | 1 | interrupt 5 |
+| battery protection, alert | PE6 | 1 | interrupt 6 |
+| lift: down, driving height, up | PE7, PE8, PE9 | 3 | interrupt 7, 8, 9 |
+| can in the fork | PE10 | 1 | interrupt 10 |
 | gyroscope LSM6DSV16X | PB12, PB13, PB14, PB15 | 4 | SPI2 |
-| gyroscope, data ready | PB5 | 1 | interrupt 5 |
 | battery protection BQ76922 | PB6, PB7 | 2 | I2C1 |
-| battery protection, alert | PB10 | 1 | interrupt 10 |
 | USB to the ROCK | PA11, PA12 | 2 | USB |
-| programming | PA13, PA14 | 2 | SWD |
-| status light | PB2 | 1 | output |
+| programming and trace | PA13, PA14, PB3 | 3 | SWD, SWO |
+| beeper, blue stripe, headlights | PD8, PD9, PD10 | 3 | output |
+| beacon | PB8 | 1 | TIM16 CH1, through the translator |
+| status light on the board | PB2 | 1 | output |
 
-- Every interrupt has a line of its own, none is shared.
+- Everything that interrupts is on port E, and the number of the pin is the number of the interrupt.
+  Every one has a line of its own.
 - The gyroscope and the battery protection are on separate buses, so a slow answer from the battery
   does not hold the steering.
-- No crystal: PH0 and PH1 are inputs. The chip runs from its own oscillators, its USB is made for
-  that (DS14540, the first page: crystal-less).
-- PB3 is used by an encoder, so the trace output (SWO) is not available.
+- No crystal: the chip runs from its own oscillators, and its clock recovery system keeps the USB's
+  clock right by the computer's own frames (DS14258).
+
+**The smaller versions** leave out the lift, the encoders, the servo and the battery protection,
+and use free pins for their eyes:
+
+| version | function | pins |
+|---|---|---|
+| cheap | 16 × VL53L0X: bus | PB6, PB7 (I2C1) |
+| | their common interrupt | PE6 |
+| | switching each of them on | PC8–PC11, PD4–PD7, PD11, PD14, PD15, PE11–PE15 |
+| middle | 8 × VL53L8CX: bus | PC10, PC11, PC12 (SPI3) |
+| | their selects | PD11, PD14, PD15, PE11–PE15 |
+| | 4 × VL53L0X: bus, interrupt | PB6, PB7 (I2C1), PE6 |
+| | switching each of them on | PD4–PD7 |
 
 ## What runs when
 
@@ -153,7 +169,7 @@ drivers to sleep.
 |---|---|---|
 | 3 × DRV8874 | speed on EN, direction on PH (PMODE low); current limit 1.5 A by 4.87 kΩ on IPROPI with VREF 3.3 V | TI DRV8874 datasheet |
 | BQ76922 | 4 LiFePO4 cells, I2C at 400 kHz; its settings are written once, before the cells are connected, from a supply of 10 to 12 V | TI SLUSE86A |
-| LSM6DSV16X | SPI, its interrupt on PB5 | ST DS13510 Rev 4 |
+| LSM6DSV16X | SPI, its interrupt on PE5 | ST DS13510 Rev 4 |
 | servo MG90S | 5 V from its own supply of at least 2 A, switched by the stop button; the signal through a translator to 5 V | no maker's sheet in hand |
 | stop button | two contacts, both closed when released; only small currents flow through it | |
 
@@ -161,14 +177,17 @@ drivers to sleep.
 
 The STM32 knows best when the robot goes backwards, so it switches the beeper and the blue stripe
 itself: on just before the wheels turn back, off when they stop. The headlights shine from the
-start of the match to its end. A pressed stop button does not switch the lights off.
+start of the match to its end.
 
-That takes three more outputs, and this package has no pin left; see *Open*.
+**The orange beacon** on the roof is a ring of LEDs that light one after another, so nothing in it
+turns. It runs while the drivers are awake; when it stands still, the robot will not move by
+itself. The LEDs hang on one wire and take their colour and order from the program.
+
+A pressed stop button does not switch the lights off.
 
 ## Open
 
-- **Three pins for the beeper, the blue and the white light.** The STM32H562VGT6 of the cheap
-  version has 80 pins in place of 49 and costs about the same.
+- The parts of the beeper, the lights and the beacon, and the current they take from the 5 V.
 - The can's body and rim diameter decide the fork.
 - **Line sensors:** they sit 6 mm above the floor, the TCRT5000's best distance is 2.5 mm
   ([Vishay 83760](https://www.vishay.com/en/product/83760/)); the current of their lights, the load

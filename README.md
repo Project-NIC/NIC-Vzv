@@ -30,7 +30,8 @@ in Prague.
   never throws it off.
 - **It steers like a forklift:** two driven wheels in front, one steered at the back. It turns on
   the spot.
-- **It beeps when it backs,** with a blue stripe on the floor behind it and white lights in front.
+- **It beeps when it backs,** with a blue stripe on the floor behind it. White lights in front and
+  an orange beacon on the roof belong to it too.
 
 29.5 × 20.5 × 25 cm, about 2.8 kg, 0.44 m/s, roughly 10 000–15 000 CZK in parts.
 
@@ -39,7 +40,7 @@ in Prague.
 | part | what it does |
 |---|---|
 | ROCK 5T | finds the cans, keeps the map, chooses the way |
-| our board with an STM32H523 | reads the lines, runs the motors, guards the battery and the robot |
+| our board with an STM32H562 | reads the lines, runs the motors, guards the battery and the robot |
 | the lift | a screw, a fork, three heights |
 | the battery | 4 LiFePO4 cells, 12.8 V, 42 Wh |
 
