@@ -12,7 +12,7 @@
 
 ![VZV from four sides](../pictures/VZV.png)
 
-This is the big version. The other two are made from it by [`small.py`](small.py).
+This is the expensive version. The other two are made from it by [`cheaper.py`](cheaper.py).
 
 The files are the source of the model in the text format of Claude's *3D Builds*:
 [`main.asm.txt`](main.asm.txt) puts the parts together, one `*.part.txt` describes each part. Their
@@ -28,12 +28,12 @@ the front axle is at y = 17.
 | `zadni_vidlice`, `zadni_kolo`, `osa_kola`, `lozisko`, `servo`, `drzak_serva` | the double wheel at the back: its pivot, one of its wheels, axle, bearing, servo, holder |
 | `pocitac`, `ridici_deska`, `clanek` | computer, our board, one of the two cells of the battery |
 | `konektor` | connector for the charger |
-| `nosic_kamer`, `luzko_kamery` | what holds the front and the rear cameras, only on the big one |
+| `nosic_kamer`, `luzko_kamery` | what holds the front and the rear cameras, only on the expensive one |
 | `kamera`, `kamera_csi`, `dalkomer`, `cidla_cary`, `spinac` | cameras, rangefinder, line sensors, switch |
 | `tlacitko`, `tlacitko_start` | stop button, start button |
 | `majak`, `svetlo`, `modre_svetlo` | beacon, headlight, blue light for backing |
 
-**One base for all.** `python3 small.py cheap FOLDER` or `middle FOLDER` copies the parts, leaves
+**One base for all.** `python3 cheaper.py cheap FOLDER` or `middle FOLDER` copies the parts, leaves
 out the computer and the cameras and adds the eyes of that version: bumpers and corners with
 rangefinders for the [cheap](../cheap/README.md) one, a hat with eight lasers for the
 [middle](../middle/README.md) one.
@@ -44,7 +44,7 @@ the plugs of the two front cameras. They go into its two USB 2.0 ports, each on 
 sheet 3). Its outline, holes and connectors are from
 [Radxa's drawing](https://docs.radxa.com/en/rock5/rock5t/download) of the board 1.2.
 
-The big one is 295 mm long, 205 mm wide and 249 mm high with the lift down; the cheap one 297 × 205
-× 236 mm, the middle one 295 × 205 × 272 mm. The weights count printed parts as printed, not as
-solid. Bought parts are simple shapes; a note `rough` in a file marks a size that is an estimate.
+The expensive one is 295 mm long, 205 mm wide and 249 mm high with the lift down; the cheap one 297
+× 205 × 236 mm, the middle one 295 × 205 × 272 mm. The weights count printed parts as printed, not
+as solid. Bought parts are simple shapes; a note `rough` in a file marks a size that is an estimate.
 Wires are not drawn. Neither the strength nor the tipping has been tried on the model.

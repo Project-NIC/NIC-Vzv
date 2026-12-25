@@ -5,7 +5,7 @@ part "Lůžko zadní kamery" {
   or made by print(process: "SLS"), material "PA12"
   color "#2e3135"
 
-  // Jen u velké verze: klín přišroubovaný na střechu.
+  // Jen u drahé verze: klín přišroubovaný na střechu.
   // Zadní roh střechy, kamera kouká úhlopříčně a 35 stupňů dolů.
   frame corner_3 = place(origin: [39.3934 mm, 95.6066 mm, 0], z: [0.70710678, -0.70710678, 0], x: [0.70710678, 0.70710678, 0])
   sketch wedge_3 on corner_3 { outline = polygon([[-8.192 mm, 214 mm], [8.192 mm, 214 mm], [8.192 mm, 215 mm], [-8.192 mm, 226.472 mm]]) }

@@ -10,9 +10,9 @@
 
 ---
 
-The program on the STM32 drives and guards, and plays the match alone in the two smaller versions.
-In the big one a second program on the ROCK 5T sees and decides for it. The pins, the pace and the
-link between them are on the [board's page](../board/README.md), what a match asks for in
+The program on the STM32 drives and guards, and plays the match alone in the two cheaper versions.
+In the expensive one a second program on the ROCK 5T sees and decides for it. The pins, the pace and
+the link between them are on the [board's page](../board/README.md), what a match asks for in
 [`REQUIREMENTS.md`](../REQUIREMENTS.md).
 
 Nothing of this is written yet except the [simulator](../sim/sim.py).
@@ -20,7 +20,7 @@ Nothing of this is written yet except the [simulator](../sim/sim.py).
 The field looks the same from both ends. The program on the ROCK therefore calls its own start
 "home" and does not need to know whether it stands at A4 or G4.
 
-## The program on the ROCK, only in the big version
+## The program on the ROCK, only in the expensive version
 
 Linux, Python; the heavy work is done by the chip's video decoder and its neural unit.
 
@@ -93,7 +93,7 @@ start comes.
 
 ## One can, step by step
 
-In the big version; in the others the STM32 gives itself the same steps.
+In the expensive version; in the others the STM32 gives itself the same steps.
 
 1. The ROCK sees a can two crossings ahead and one to the right. It sends "forward 2 crossings".
 2. The STM32 drives, meets two cross lines and reports "done".

@@ -17,9 +17,9 @@
 - **Hydraulics:** a pump, valves and oil for 330 g of cans; a screw does it.
 - **A ball at the back:** simpler, but it slides, and the robot is to steer like a forklift.
 - **One wide rear wheel:** it grinds on the spot when the servo turns it.
-- **A pocket in place of the lift on the smaller versions:** the cans would slide on the floor and
+- **A pocket in place of the lift on the cheaper versions:** the cans would slide on the floor and
   drop out when the robot brakes. The lift costs about 300 CZK and keeps one chassis for all.
-- **Two steered wheels far apart,** as on a big forklift: in a turn on the spot each needs another
+- **Two steered wheels far apart,** as on a real forklift: in a turn on the spot each needs another
   angle, 25 degrees from straight across for wheels 10 cm apart. That takes a linkage.
 - **One driven wheel and a mechanical differential:** a motor for each front wheel does it without
   gears.
@@ -45,7 +45,7 @@
   the one on the roof has to be small.
 - **A bought battery protection:** no datasheet to be found, so nobody knows when it switches off.
   The BQ41Z50 has one and sits on our board.
-- **Four cells for 12.8 V:** other motors than in the small versions, and only the ROCK needs more
+- **Four cells for 12.8 V:** other motors than in the cheaper versions, and only the ROCK needs more
   than 6 V. One converter makes its 12 V.
 - **The BQ76922 as protection:** it needs at least three cells.
 - **Wheel encoders:** a line comes every 20 cm and shows the way and the speed. The motors with them
@@ -57,10 +57,10 @@
 - **USB between the ROCK and the board:** it wants drivers and a stack on both sides for a few kB a
   second. Two wires do it.
 - **Ethernet between them:** the STM32H562 has none.
-- **A ring of 16 line sensors under the smaller versions:** the four strips of the big one do the
-  same, and the board and the program stay one.
+- **A ring of 16 line sensors under the cheaper versions:** the four strips of the expensive one do
+  the same, and the board and the program stay one.
 
-## Eyes of the small versions
+## Eyes of the cheaper versions
 
 - **A turning radar at 60 GHz:** one with a single beam gives one distance, and its beam is 65 × 53
   degrees wide; for 10 degrees it needs a lens or a dish of 3.5 cm, for 6 degrees one of 6 cm. Eight

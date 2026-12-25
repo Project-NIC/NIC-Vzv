@@ -10,7 +10,7 @@
 
 ---
 
-One board of our own, about 120 × 40 mm, the same in all three versions. It carries the STM32, the
+One board of our own, about 126 × 40 mm, the same in all three versions. It carries the STM32, the
 three motor drivers, the gyroscope, the battery's protection and the supplies. A version only leaves
 some parts and connectors empty. This page covers its logic. The power side is chosen, see
 [`PARTS.md`](../PARTS.md), its circuit is not drawn yet.
@@ -18,11 +18,11 @@ some parts and connectors empty. This page covers its logic. The power side is c
 ## One program, with or without a computer
 
 **The STM32 can play the whole match alone.** In the cheap and the middle version it does. In the
-big one the ROCK 5T sees more and plans better, so it gives the orders and the STM32 carries them
-out. The program is the same: when frames from a ROCK come, it obeys them; when none come, it
+expensive one the ROCK 5T sees more and plans better, so it gives the orders and the STM32 carries
+them out. The program is the same: when frames from a ROCK come, it obeys them; when none come, it
 decides by its own eyes.
 
-| | ROCK 5T, only the big one | STM32H562VGT6 |
+| | ROCK 5T, only the expensive one | STM32H562VGT6 |
 |---|---|---|
 | job | sees and decides | moves and guards; without a ROCK also decides |
 | inputs | 4 cameras, stop button (contact 1) | 16 line sensors, rangefinders or lasers, gyroscope, 4 switches, battery, start button |
@@ -36,7 +36,7 @@ therefore cannot throw the robot off the line.
 ## Blocks
 
     4 cameras, stop -----> ROCK 5T <---- UART ---> STM32 --+--> driver --> left motor
-                           only the big one          ^     +--> driver --> right motor
+                           only the expensive one    ^     +--> driver --> right motor
                                                      |     +--> driver --> lift motor
     16 line sensors, rangefinders or lasers,         |     +--> 3.3/5 V --> steering servo
     gyroscope, start, 4 switches, battery -----------+
@@ -91,7 +91,7 @@ DS14258 Rev 6, tables 14 to 16 (the package's pins and their functions).
 
 One connector with 11 pins of the chip serves all versions:
 
-| pins | cheap | middle | big |
+| pins | cheap | middle | expensive |
 |---|---|---|---|
 | PC10, PC11, PC12 | switching on 3 rangefinders | the lasers' bus, SPI3 | free |
 | PE12–PE15, PC9, PA15, PB4, PB5 | switching on 8 rangefinders | selects of 8 × VL53L8CX | free |
@@ -189,7 +189,7 @@ plays as the cheap version does, with fewer eyes.
 | 3 × DRV8874 | speed on EN, direction on PH (PMODE low); current limit 1.5 A by 4.87 kΩ on IPROPI with VREF 3.3 V | TI DRV8874 datasheet |
 | BQ41Z50 | 2 LiFePO4 cells; protection, balancing and the count of charge in one chip. At the very first start a charger has to be connected, or it switches off; then the count of cells is set to two. It switches the cells off at 2.8 V each | TI SLUSFB5A, 7.2.1 |
 | 2 × LM62460 | 5 V and 3.3 V. The chip needs 0.45 V more at its input than it gives (typical), so the 5 V holds down to the 5.6 V at which the cells are switched off | TI SNVSBZ4A, 7.8 |
-| TPS61288 | only the big version: 12 V for the ROCK, 2.2 µH, 500 kHz. At 36 W and 5.6 V from the cells its switch sees 8.5 A at the peak; its limit is at least 12 A. The 12 V goes to the pins 12V and GND meant for the ROCK's PoE module, for its power jack faces a cell and no plug fits there | TI TPS61288 datasheet, 7.3 and 7.5; [ROCK 5T schematic 1.2](https://dl.radxa.com/rock5/5t/docs/hw/radxa_rock5t_schematic_v1.2_20250109.pdf), sheet 35 |
+| TPS61288 | only the expensive version: 12 V for the ROCK, 2.2 µH, 500 kHz. At 36 W and 5.6 V from the cells its switch sees 8.5 A at the peak; its limit is at least 12 A. The 12 V goes to the pins 12V and GND meant for the ROCK's PoE module, for its power jack faces a cell and no plug fits there | TI TPS61288 datasheet, 7.3 and 7.5; [ROCK 5T schematic 1.2](https://dl.radxa.com/rock5/5t/docs/hw/radxa_rock5t_schematic_v1.2_20250109.pdf), sheet 35 |
 | LSM6DSV16X | SPI, its interrupt on PE5 | ST DS13510 Rev 4 |
 | servo MG90S | 5 V, at least 2 A, switched by the stop button; the signal through a translator to 5 V | no maker's sheet in hand |
 | stop button | two contacts, both closed when released; only small currents flow through it | |

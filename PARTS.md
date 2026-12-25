@@ -53,10 +53,10 @@ gear, so the pull is still to be measured.
 | charger for two LiFePO4 cells, 7.3 V | bought ready made, outside the robot | open | |
 | connector for the charger | on the right side of the body | open | |
 
-**The cells are switched off at 2.8 V each.** Just before that, with everything at its most, the big
-version takes 14.8 A and the others 7.6 A ([`calc/`](calc/RESULTS.md)). The cells give 15 A for
-good; lower, the same power would need more. The big version has almost no reserve here; the
-[FC4680P](https://www.batterydesign.net/byd-fc4680p/) for 45 A has the same size.
+**The cells are switched off at 2.8 V each.** Just before that, with everything at its most, the
+expensive version takes 14.8 A and the others 7.6 A ([`calc/`](calc/RESULTS.md)). The cells give
+15 A for good; lower, the same power would need more. The expensive version has almost no reserve
+here; the [FC4680P](https://www.batterydesign.net/byd-fc4680p/) for 45 A has the same size.
 
 The cells have flat ends, so strips are welded on. One stands with its plus up, the other with its
 plus down: a strip joins them at the top and both wires leave at the bottom.
@@ -93,7 +93,7 @@ against the cans. All of it is in [`model/`](model/README.md).
 
 | part | for | price | from |
 |---|---|---|---|
-| **the big one** | | | |
+| **the expensive one** | | | |
 | Radxa ROCK 5T, 8 GB | the computer | 4 200–6 900 CZK | [Radxa](https://docs.radxa.com/en/rock5/rock5t/getting-started/interface-usage/mipi-csi) |
 | cooler with a fan | for the ROCK | 310 CZK | [AliExpress](https://www.aliexpress.com/item/1005009930676090.html) |
 | TPS61288 | 12 V for the ROCK from the two cells, 36 W at most | open | [TI](https://www.ti.com/product/TPS61288) |
@@ -112,7 +112,7 @@ against the cans. All of it is in [`model/`](model/README.md).
 |---|---|---|---|
 | cheap | 2 735 CZK | 705 CZK | **4 400 CZK** |
 | middle | 2 735 CZK | 2 640 CZK | **6 300 CZK** |
-| big | 2 735 CZK | 6 640–11 020 CZK | **11 000–15 000 CZK** |
+| expensive | 2 735 CZK | 6 640–11 020 CZK | **11 000–15 000 CZK** |
 
 The rest is an estimate: the board and its small parts, the supplies, the gyroscope, the printing
 and everything marked open. The charger and the postage are not in it.

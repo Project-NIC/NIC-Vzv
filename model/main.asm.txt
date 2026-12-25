@@ -106,7 +106,7 @@ assembly "VZV" {
   joint j_spinac = fixed(sane.o, spinac.o, same_way: true)
   use konektor = part("konektor.part")
   joint j_konektor = fixed(podvozek.o, konektor.o, same_way: true)
-  // -- jen velká verze: počítač a kamery --
+  // -- jen drahá verze: počítač a kamery --
   use pocitac = part("pocitac.part")
   joint j_pocitac = fixed(podvozek.o, pocitac.o, same_way: true)
   use kamera_vzadu_vpravo = part("kamera_csi.part")
@@ -128,7 +128,7 @@ assembly "VZV" {
   use luzko_kamery_l = part("luzko_kamery.part", mirror: yz)
   joint j_luzko_kamery_p = fixed(podvozek.o, luzko_kamery_p.o, same_way: true)
   joint j_luzko_kamery_l = fixed(podvozek.o, luzko_kamery_l.om, same_way: true)
-  // -- konec velké verze --
+  // -- konec drahé verze --
   pose nese = [zdvih: 30 mm]
   pose nahore = [zdvih: 65 mm]
 }

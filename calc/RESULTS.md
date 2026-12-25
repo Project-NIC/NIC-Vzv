@@ -22,10 +22,10 @@ battery: 96 Wh, 3.8 h at 25 W, 12.0 h at 8 W
 
 | version | cans | lift, mm | mass, kg | tips when braking at | weight on the double wheel |
 |---|---|---|---|---|---|
-| big | 0 | 0 | 2.16 | 0.53 g | 37 % |
-| big | 1 | 10 | 2.33 | 0.43 g | 29 % |
-| big | 2 | 10 | 2.49 | 0.29 g | 19 % |
-| big | 2 | 65 | 2.49 | 0.25 g | 19 % |
+| expensive | 0 | 0 | 2.16 | 0.53 g | 37 % |
+| expensive | 1 | 10 | 2.33 | 0.43 g | 29 % |
+| expensive | 2 | 10 | 2.49 | 0.29 g | 19 % |
+| expensive | 2 | 65 | 2.49 | 0.25 g | 19 % |
 | middle | 0 | 0 | 2.02 | 0.55 g | 39 % |
 | middle | 1 | 10 | 2.19 | 0.44 g | 31 % |
 | middle | 2 | 10 | 2.35 | 0.30 g | 20 % |

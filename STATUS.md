@@ -15,11 +15,10 @@ nothing built.
 
 - the form: a fixed fork with two rails, a screw lift, two driven front wheels, a steered double
   wheel at the back ([`PRINCIPLE.md`](PRINCIPLE.md)),
-- one base for all three versions: chassis, body, lift, two cells, one board, one program for the
-  STM32,
-- the models: 2.2 kg the big one, 2.0 kg the other two; in none of them
-  anything collides at any height of the lift or angle of the rear wheel
-  ([`model/`](model/README.md)),
+- one size and one base for all three versions: chassis, body, lift, two cells, one board, one
+  program for the STM32,
+- the models: 2.2 kg the expensive one, 2.0 kg the other two; a quick check with the lift and the
+  rear wheel moved found no parts in each other's way ([`model/`](model/README.md)),
 - the main parts, the battery and its protection among them ([`PARTS.md`](PARTS.md)),
 - the pins of the STM32 and the logic of the board ([`board/`](board/README.md)),
 - what the programs do ([`program/`](program/README.md)),
@@ -33,15 +32,15 @@ nothing built.
   cans.
 - **The cab** is mostly open and the rules want a solid body; it may have to be closed.
 - **The power side of the board:** its circuit, and how long the battery's protection bears more
-  than the 15 A the cells give for good; the big version comes within 0.2 A of it.
+  than the 15 A the cells give for good; the expensive version comes within 0.2 A of it.
 - **The wires in the body** and the fuse at the cells are not in the model.
 - **The third switch of the lift** at 10 mm is in the logic, not yet in the model.
 - **The board's size:** 126 × 40 mm is an estimate until it is drawn.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
 - **The beeper, the lights and the beacon:** their parts; the beeper is not in the model.
 - **The charger and its connector:** the type.
-- **The eyes of the smaller versions:** whether the single rangefinders see the floor in place of a
-  can, and how dark the black lines are for the lasers.
+- **The eyes of the two cheaper versions:** whether the single rangefinders see the floor in place
+  of a can, and how dark the black lines are for the lasers.
 
 ## What awaits measurement
 

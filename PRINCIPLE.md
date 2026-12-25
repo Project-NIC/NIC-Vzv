@@ -17,19 +17,19 @@ and picks the cans worth the drive. The fork slides around a can, two rails lift
 rim, and it holds two cans one behind the other. Nothing grips, so nothing has to close, and the
 cans are put down by lowering the fork.
 
-## One base, three pairs of eyes
+## One robot, three prices
 
 **The chassis, the body, the wheels, the lift, the battery, the board and its program are the same
-in all versions.** They differ in what they see by and who decides:
+in all versions.** They differ in what they see by and who decides, and that makes the price:
 
-| | cheap | middle | big |
+| | cheap | middle | expensive |
 |---|---|---|---|
 | sees by | 16 rangefinders | 8 lasers of 64 zones, 4 rangefinders | 4 cameras, 5 rangefinders |
 | decides | the STM32 | the STM32 | ROCK 5T |
 | more in | [`cheap/`](cheap/README.md) | [`middle/`](middle/README.md) | this page |
 
 ```
-the big one only:
+the expensive one only:
 4 cameras, stop -----> ROCK 5T <---- UART ---> STM32 --+--> driver --> left wheel
                        sees and                moves   +--> driver --> right wheel
                        decides                 and     +--> driver --> lift
@@ -40,9 +40,9 @@ start, stop, 4 switches, battery ----------------+
 
 - **The controller (STM32H562)** keeps to the line, runs the motors and guards the robot. It is on
   our own board, in [`board/`](board/README.md). Without a computer it also plans.
-- **The computer (ROCK 5T)** of the big one finds the cans, plans and gives whole steps: "forward
-  two crossings". The controller carries a step out alone and answers when it is done. Its program
-  is in [`program/`](program/README.md).
+- **The computer (ROCK 5T)** of the expensive one finds the cans, plans and gives whole steps:
+  "forward two crossings". The controller carries a step out alone and answers when it is done. Its
+  program is in [`program/`](program/README.md).
 
 A delay in the computer costs time, never the line. When it falls silent, the controller goes on
 alone.
@@ -58,7 +58,7 @@ alone.
 4. **The cameras or the lasers** see lines around the robot and check the whole; the rangefinders of
    the cheap one do not see them.
 
-## What the big one sees
+## What the expensive one sees
 
 Two cameras look back from the roof, two look forward from the top of the lift and go up with it, so
 that raised cans do not hide the view. Each sees 120 degrees across the diagonal; together they
@@ -80,9 +80,8 @@ left, right and back.
 
 ## How it lifts
 
-A motor turns a screw, the screw moves the carriage with the fork; in the big one
-the front cameras go up with it. The screw
-holds the load by itself. Three switches mark the heights:
+A motor turns a screw, the screw moves the carriage with the fork; in the expensive one the front
+cameras go up with it. The screw holds the load by itself. Three switches mark the heights:
 
 | height | for |
 |---|---|
@@ -101,10 +100,10 @@ and are partly estimates.
 
 | version | cans | lift, mm | mass, kg | tips when braking at | weight on the double wheel |
 |---|---|---|---|---|---|
-| big | 0 | 0 | 2.16 | 0.53 g | 37 % |
-| big | 1 | 10 | 2.33 | 0.43 g | 29 % |
-| big | 2 | 10 | 2.49 | 0.29 g | 19 % |
-| big | 2 | 65 | 2.49 | 0.25 g | 19 % |
+| expensive | 0 | 0 | 2.16 | 0.53 g | 37 % |
+| expensive | 1 | 10 | 2.33 | 0.43 g | 29 % |
+| expensive | 2 | 10 | 2.49 | 0.29 g | 19 % |
+| expensive | 2 | 65 | 2.49 | 0.25 g | 19 % |
 | middle | 0 | 0 | 2.02 | 0.55 g | 39 % |
 | middle | 1 | 10 | 2.19 | 0.44 g | 31 % |
 | middle | 2 | 10 | 2.35 | 0.30 g | 20 % |
@@ -117,8 +116,8 @@ and are partly estimates.
 - At full speed the robot stops in 5 cm at 0.2 g.
 - **The battery is the counterweight,** as on a real electric forklift: its two cells, 660 g, stand
   in the rear corners. The robot carries no dead weight.
-- Two cans at 65 mm tip the big one at 0.25 g, at 10 mm at 0.29 g. Braking is therefore held to
-  0.2 g, and the robot carries low.
+- Two cans at 65 mm tip the expensive one at 0.25 g, at 10 mm at 0.29 g. Braking is therefore held
+  to 0.2 g, and the robot carries low.
 - A 15 mm line passes under a sensor in 34 ms, which is 341 samples.
 
 ## How many cans in a match
@@ -149,4 +148,4 @@ The opponent lifts the full way in all rows.
 - **Alone it always gets all 12,** except for the slow robot with the full lift.
 - **What the simulator leaves out:** the robots do not stand in each other's way, the robot always
   knows where the cans are, none is dropped. A real match will be worse, most of all for the two
-  smaller versions, which see less far.
+  cheaper versions, which see less far.

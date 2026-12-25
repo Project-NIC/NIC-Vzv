@@ -18,9 +18,9 @@
 
 </div>
 
-It is the big one without its computer and cameras. The big VZV sees the whole field and plans
-ahead; the cheap one knows only what stands around it and finds its cans while it drives. It is
-297 mm long, 205 mm wide, 236 mm high and weighs about 2.0 kg by the model. About 4 400 CZK
+It is the expensive one without its computer and cameras. With them VZV sees the whole field and
+plans ahead; the cheap one knows only what stands around it and finds its cans while it drives. It
+is 297 mm long, 205 mm wide, 236 mm high and weighs about 2.0 kg by the model. About 4 400 CZK
 ([`PARTS.md`](../PARTS.md#what-they-cost)).
 
 ## The rangefinders
@@ -47,7 +47,7 @@ on (XSHUT), because all of them wake up with the same address; see the
 
 ## How it would do
 
-It drives and lifts like the big one, so the [simulated
+It drives and lifts like the other two, so the [simulated
 matches](../PRINCIPLE.md#how-many-cans-in-a-match) hold for it as far as driving goes. But **the
 simulator tells the robot where the cans are,** and this one has to look for them. Those times are
 the best that could be, not a forecast.

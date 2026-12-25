@@ -55,7 +55,7 @@ them.
 | sight | all around the robot; the cheap version may have gaps of 5 degrees | a can carried around the robot is seen all the time |
 | line and crossing | none missed in 100 crossings | counted from the record |
 | stop button | motors and servo without power in any state of the programs | tried with the programs stopped |
-| computer silent, the big version | the robot brakes within 0.2 s and goes on alone | the cable to the computer pulled out while driving |
+| computer silent, the expensive version | the robot brakes within 0.2 s and goes on alone | the cable to the computer pulled out while driving |
 | battery | a whole day of matches with charging between them | about 3.8 h at 25 W, computed |
 | backing | beeps all the time it goes backwards | heard over a talking hall |
 | light at the back | a blue stripe on the floor about 50 cm behind, seen before the robot comes | seen in a lit hall |

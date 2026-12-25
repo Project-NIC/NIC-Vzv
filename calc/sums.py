@@ -51,8 +51,8 @@ lista_p 23.6 -95 50
 lista_l 23.6 -95 50
 spinac 2 -29 35
 """
-# What a version adds; the last group of the big one goes up with the lift.
-BIG = """
+# What a version adds; the last group of the expensive one goes up with the lift.
+EXPENSIVE = """
 tlacitko 4 20 208
 tlacitko_start 4 20 208
 majak 8 87 225
@@ -63,7 +63,7 @@ dalkomer_nahore 2 -4 88
 luzko_kamery_p 2.48 85 220
 luzko_kamery_l 2.48 85 220
 """
-BIG_LIFTED = """
+EXPENSIVE_LIFTED = """
 kamera_zdvih_p 25 -50 206
 kamera_zdvih_l 25 -50 206
 nosic_kamer 30.3 -36 150
@@ -134,7 +134,7 @@ print(f"without load at {RPM} rpm: {none:.2f} m/s; the program holds {V} m/s,"
 print(f"stop from it at 0.2 g: {V * V / 2 / (0.2 * G) * 100:.1f} cm")
 print(f"a 15 mm line under a sensor: {15 / V:.0f} ms, {15 / V * 10:.0f} samples at 10 kHz")
 print(f"lift 65 mm, 2 mm a turn at 600 rpm: {65 / (2 * 600 / 60):.2f} s; 10 mm: {10 / 20:.2f} s")
-heavy = balance(2, 10, BIG, BIG_LIFTED)[0] / 1000
+heavy = balance(2, 10, EXPENSIVE, EXPENSIVE_LIFTED)[0] / 1000
 for a in (0.05, 0.1):
     print(f"torque of one drive motor at {a} g, {heavy:.1f} kg, rolling taken as 4 %:"
           f" {heavy * G * (a + 0.04) / 2 * WHEEL / 2:.3f} Nm")
@@ -164,7 +164,8 @@ print()
 print("| version | cans | lift, mm | mass, kg | tips when braking at |"
       " weight on the double wheel |")
 print("|---|---|---|---|---|---|")
-for name, extra, up in (("big", BIG, BIG_LIFTED), ("middle", MIDDLE, ""), ("cheap", CHEAP, "")):
+for name, extra, up in (("expensive", EXPENSIVE, EXPENSIVE_LIFTED), ("middle", MIDDLE, ""),
+                        ("cheap", CHEAP, "")):
     for cans, lift in ((0, 0), (1, 10), (2, 10), (2, 65)):
         m, a, share = balance(cans, lift, extra, up)
         print(f"| {name} | {cans} | {lift} | {m / 1000:.2f} | {a:.2f} g | {share * 100:.0f} % |")

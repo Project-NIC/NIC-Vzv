@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Writes the model of the cheap or the middle version: small.py cheap|middle FOLDER
+"""Writes the model of the cheap or the middle version: cheaper.py cheap|middle FOLDER
 
-Both are the big one without its computer and cameras; only their eyes are added here. Millimetres;
-x across, y to the back, z up, the front axle at y = 17.
+Both are the expensive one without its computer and cameras; only their eyes are added here.
+Millimetres; x across, y to the back, z up, the front axle at y = 17.
 """
 import math
 import pathlib
@@ -10,7 +10,7 @@ import shutil
 import sys
 
 HERE = pathlib.Path(__file__).parent
-BIG_ONLY = ("pocitac", "kamera", "kamera_csi", "nosic_kamer", "luzko_kamery")
+EXPENSIVE_ONLY = ("pocitac", "kamera", "kamera_csi", "nosic_kamer", "luzko_kamery")
 if len(sys.argv) != 3 or sys.argv[1] not in ("cheap", "middle"):
     sys.exit(__doc__)
 KIND, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
@@ -71,7 +71,7 @@ def ranger(name, angle, x, y, z, up, lying=False):
 
 
 for f in HERE.glob("*.part.txt"):
-    if f.name[:-9] not in BIG_ONLY:
+    if f.name[:-9] not in EXPENSIVE_ONLY:
         shutil.copy(f, OUT)
 
 if KIND == "cheap":
@@ -166,8 +166,8 @@ else:
         use(f"laser_{i}", "laser_8x8", where)
 
 text = (HERE / "main.asm.txt").read_text()
-before, rest = text.split("  // -- jen velká verze", 1)
-after = rest.split("  // -- konec velké verze --\n", 1)[1]
+before, rest = text.split("  // -- jen drahá verze", 1)
+after = rest.split("  // -- konec drahé verze --\n", 1)[1]
 title = {"cheap": "VZV levný", "middle": "VZV prostřední"}[KIND]
 text = before.replace('assembly "VZV"', f'assembly "{title}"') + "\n".join(lines) + "\n" + after
 if KIND == "middle":                 # the buttons and the beacon sit on the hat
