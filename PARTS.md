@@ -40,7 +40,7 @@ looked up at the shops named; dollars are counted at 22 CZK, euros at 25 CZK.
 | 2 × ground rod 6 mm, 178 mm long | guide the lift | open | |
 | 4 × small switch | three heights of the lift, a can in the fork | open | |
 
-**Nothing special is asked of the motors.** At 0.1 g with two cans each gives about 0.07 Nm
+**Nothing special is asked of the motors.** At 0.1 g with two cans each gives about 0.06 Nm
 ([`calc/`](calc/RESULTS.md)). The shop states 0.0098 to 0.88 Nm for the whole row, not for this
 gear, so the pull is still to be measured.
 
@@ -48,13 +48,18 @@ gear, so the pull is still to be measured.
 
 | part | for | price | from |
 |---|---|---|---|
-| 2 × LiFePO4 32700, 6 Ah, in series | 6.4 V, 38 Wh | 180 CZK | [Mivvy](https://www.mivvyenergy.cz/en/lifepo4-cells), "from 89 CZK" |
+| 2 × LiFePO4 cell BYD 4680, 15 Ah, 330 g, in series | 6.4 V, 96 Wh; the counterweight of the cans too | 995 CZK | [akkuteile.de](https://www.akkuteile.de/en/byd-4680-3-2v-3-3v-15000mah-lifepo4-lithium-iron-phosphate-rechargeable-battery-rechargeable_100735_3431), €19.90 each |
+| fuse 20 A, a car's blade fuse in a holder | in the wire right at the cells | open | |
 | charger for two LiFePO4 cells, 7.3 V | bought ready made, outside the robot | open | |
 | connector for the charger | on the right side of the body | open | |
 
-With everything at its most and the cells nearly empty the big version takes about 16 A, the others
-8 A ([`calc/`](calc/RESULTS.md)). Shops give cells of this size 18 A for good; the chosen cell's own
-sheet is still to be read.
+**The cells are switched off at 2.8 V each.** Just before that, with everything at its most, the big
+version takes 14.8 A and the others 7.6 A ([`calc/`](calc/RESULTS.md)). The cells give 15 A for
+good; lower, the same power would need more. The big version has almost no reserve here; the
+[FC4680P](https://www.batterydesign.net/byd-fc4680p/) for 45 A has the same size.
+
+The cells have flat ends, so strips are welded on. One stands with its plus up, the other with its
+plus down: a strip joins them at the top and both wires leave at the bottom.
 
 ### Buttons
 
@@ -81,8 +86,8 @@ out of the field.
 
 ### The body
 
-Printed from PETG, with two steel blocks 50 × 20 × 40 mm at the back, 312 g each, against the weight
-of the cans. All of it is in [`model/`](model/README.md).
+Printed from PETG. The cells stand in its rear corners under the hood, so no other weight is needed
+against the cans. All of it is in [`model/`](model/README.md).
 
 ## What each version adds
 
@@ -105,9 +110,9 @@ of the cans. All of it is in [`model/`](model/README.md).
 
 | | base, the priced parts | what it adds | about, with the rest |
 |---|---|---|---|
-| cheap | 1 920 CZK | 705 CZK | **3 600 CZK** |
-| middle | 1 920 CZK | 2 640 CZK | **5 500 CZK** |
-| big | 1 920 CZK | 6 640–11 020 CZK | **10 000–14 000 CZK** |
+| cheap | 2 735 CZK | 705 CZK | **4 400 CZK** |
+| middle | 2 735 CZK | 2 640 CZK | **6 300 CZK** |
+| big | 2 735 CZK | 6 640–11 020 CZK | **11 000–15 000 CZK** |
 
-The rest is an estimate: the board and its small parts, the supplies, the gyroscope, the printing,
-the steel and everything marked open. The charger and the postage are not in it.
+The rest is an estimate: the board and its small parts, the supplies, the gyroscope, the printing
+and everything marked open. The charger and the postage are not in it.

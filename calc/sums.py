@@ -1,26 +1,26 @@
 """VZV: the sums behind the pages. Masses and middles come from the model's build.
 
-A part's middle is the middle of its outline; printed parts count as solid. Rough on purpose.
+A part's middle is the middle of its outline; printed parts weigh as printed, not as solid ones.
+Wires are not counted. Rough on purpose.
 """
 import math
 
 # name, grams, y and z of the middle in mm (y grows to the rear, the front axle is at y = 17)
 FIXED = """
-podvozek 175.9 74 66
-karoserie 91.5 65 43
-kapota 117.5 75 95
-kabina 109.1 57 166
-stozar 114.9 -12 96
-pricka 17.8 26 46
-baterie 290 70 36
-zavazi 312.5 126 45
-zavazi_l 312.5 126 45
+podvozek 136 74 66
+karoserie 84.2 65 43
+kapota 111 77 95
+kabina 66.2 57 166
+stozar 72.3 -12 96
+pricka 14.4 26 46
 zdvih_motor 14 -12 196
 sroub 66.8 -12 94
-drzak_serva 22.9 124 37
+clanek_p 330 125 63
+clanek_l 330 125 63
+drzak_serva 18.3 124 37
 lozisko 12 124 42
 servo 14 119 61
-zadni_vidlice 3.1 124 29
+zadni_vidlice 2.86 124 29
 osa_kola 1.3 124 16
 zadni_kolo_p 7 124 16
 zadni_kolo_l 7 124 16
@@ -42,13 +42,13 @@ ridici_deska 45 26 55
 dalkomer_vzadu 2 149 40
 cary_vpravo 10 75 9
 cary_vlevo 10 75 9
-konektor 5 115 40
+konektor 5 94 34
 """
 LIFTED = """
-sane 193.9 -74 54
+sane 102 -74 54
 matice 12.2 -12 96
-lista_p 32 -95 50
-lista_l 32 -95 50
+lista_p 23.6 -95 50
+lista_l 23.6 -95 50
 spinac 2 -29 35
 """
 # What a version adds; the last group of the big one goes up with the lift.
@@ -56,43 +56,44 @@ BIG = """
 tlacitko 4 20 208
 tlacitko_start 4 20 208
 majak 8 87 225
-pocitac 140 90 94
+pocitac 140 70 80
 kamera_vzadu_vpravo 10 91 233
 kamera_vzadu_vlevo 10 91 233
 dalkomer_nahore 2 -4 88
-luzko_kamery_p 4.2 85 220
-luzko_kamery_l 4.2 85 220
+luzko_kamery_p 2.48 85 220
+luzko_kamery_l 2.48 85 220
 """
 BIG_LIFTED = """
 kamera_zdvih_p 25 -50 206
 kamera_zdvih_l 25 -50 206
-nosic_kamer 53.8 -36 150
+nosic_kamer 30.3 -36 150
 """
 CHEAP = """
 tlacitko 4 20 208
 tlacitko_start 4 20 208
 majak 8 87 225
-naraznik_p 11.8 -18 45
-roh_p 4.6 136 45
+naraznik_p 7.29 -18 45
+roh_p 3.41 136 45
 dole_30_p 2 -29 45
 dole_60_p 2 -29 45
 dole_120_p 2 133 45
 dole_150_p 2 149 45
 nahore_bok_p 2 75 88
-naraznik_l 11.8 -18 45
-roh_l 4.6 136 45
+naraznik_l 7.29 -18 45
+roh_l 3.41 136 45
 dole_30_l 2 -29 45
 dole_60_l 2 -29 45
 dole_120_l 2 133 45
 dole_150_l 2 149 45
 nahore_bok_l 2 75 88
 nahore_vpredu 2 -4 88
+nahore_vzadu 2 149 88
 """
 MIDDLE = """
 tlacitko 4 20 244
 tlacitko_start 4 20 244
 majak 8 87 261
-cepice 122 51 233
+cepice 83.4 51 233
 laser_0 3 -4 246
 laser_1 3 11 246
 laser_2 3 51 246
@@ -125,7 +126,8 @@ def balance(cans, lift, extra, extra_lifted=""):
 
 
 RPM, WHEEL = 170, 0.065                    # the motors without load at 6 V: the shop's figure
-V, EMPTY, WH = 0.44, 5.0, 2 * 3.2 * 6      # m/s; volts of the two cells when nearly empty; energy
+V, EMPTY, WH = 0.44, 2 * 2.8, 2 * 3.2 * 15 # m/s; volts at which the cells are switched off; energy
+CELL_AMPS = 15                             # what a cell gives for good: the shop's figure
 none = math.pi * WHEEL * RPM / 60
 print(f"without load at {RPM} rpm: {none:.2f} m/s; the program holds {V} m/s,"
       f" {V / none * 100:.0f} %")
@@ -139,7 +141,7 @@ for a in (0.05, 0.1):
 print("tightest turn that keeps both front wheels going forward: double wheel at"
       f" {math.degrees(math.atan(WHEELBASE / HALF_TRACK)):.0f} degrees")
 print()
-print("| two cells nearly empty, 5.0 V, everything at its most | A from the battery |")
+print(f"| two cells nearly empty, {EMPTY} V, everything at its most | A from the battery |")
 print("|---|---|")
 rock = 36 / 0.9 / EMPTY
 loads = (("ROCK 5T, 36 W through a converter of 90 %", rock),
@@ -152,6 +154,7 @@ for what, amps in loads:
 total = sum(a for _, a in loads)
 print(f"| **together** | **{total:.1f}** |")
 print(f"| without the ROCK | {total - rock:.1f} |")
+print(f"| the cells give for good | {CELL_AMPS:.1f} |")
 print()
 ripple = EMPTY * (1 - EMPTY / 12) / (2.2e-6 * 500e3)
 print("converter for the ROCK, 12 V, 2.2 uH, 500 kHz: peak"
@@ -162,6 +165,6 @@ print("| version | cans | lift, mm | mass, kg | tips when braking at |"
       " weight on the double wheel |")
 print("|---|---|---|---|---|---|")
 for name, extra, up in (("big", BIG, BIG_LIFTED), ("middle", MIDDLE, ""), ("cheap", CHEAP, "")):
-    for cans, lift in ((0, 0), (2, 10), (2, 65)):
+    for cans, lift in ((0, 0), (1, 10), (2, 10), (2, 65)):
         m, a, share = balance(cans, lift, extra, up)
         print(f"| {name} | {cans} | {lift} | {m / 1000:.2f} | {a:.2f} g | {share * 100:.0f} % |")

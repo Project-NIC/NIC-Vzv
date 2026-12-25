@@ -32,7 +32,7 @@ Ketchup House at the Robotic Day in Prague.
 - **It beeps when it backs,** with a blue stripe on the floor behind it. White lights in front and
   an orange beacon on the roof belong to it too.
 
-About 30 × 20.5 × 25 cm, 2.5 to 2.7 kg, 0.44 m/s.
+About 30 × 20.5 × 25 cm, 2.0 to 2.2 kg, 0.44 m/s.
 
 ## Three versions, one base
 
@@ -42,7 +42,7 @@ The chassis, the body, the wheels, the lift, the battery, the board and its prog
 |---|---|---|---|
 | sees by | 16 rangefinders | 8 lasers of 64 zones | 4 cameras |
 | decides | the STM32 on the board | the STM32 on the board | ROCK 5T |
-| parts, about | 3 600 CZK | 5 500 CZK | 10 000–14 000 CZK |
+| parts, about | 4 400 CZK | 6 300 CZK | 11 000–15 000 CZK |
 
 ## The parts
 
@@ -51,7 +51,7 @@ The chassis, the body, the wheels, the lift, the battery, the board and its prog
 | our board with an STM32H562 | reads the lines, runs the motors, guards the battery and the robot; without a computer it also plans |
 | ROCK 5T, only the big one | finds the cans, keeps the map, chooses the way |
 | the lift | a screw, a fork, three heights |
-| the battery | 2 LiFePO4 cells, 6.4 V, 38 Wh |
+| the battery | 2 LiFePO4 cells 4680, 6.4 V, 96 Wh; they stand at the back and balance the cans |
 
 ## How it works
 

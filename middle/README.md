@@ -21,7 +21,7 @@ map.**
 
 It is the big one without its computer and cameras. In their place a hat with eight lasers sits on
 the roof, and the STM32 on the board does the deciding. It is 295 mm long, 205 mm wide, 272 mm high
-and weighs about 2.6 kg by the model. About 5 500 CZK ([`PARTS.md`](../PARTS.md#what-they-cost)).
+and weighs about 2.0 kg by the model. About 6 300 CZK ([`PARTS.md`](../PARTS.md#what-they-cost)).
 
 ## The eyes
 

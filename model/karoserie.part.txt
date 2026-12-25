@@ -33,7 +33,7 @@ part "Karoserie" {
   sketch rear_eye_plan on rear { outline = rect(25.6 mm, 11.6 mm, corner: 1 mm) }
   rear_eye = cut(rear_eye_plan, depth: 5 mm)
   // Otvor pro nabíjecí konektor.
-  sketch charge_plan on yz(74 mm) { outline = circle(d: 10.4 mm, center: [115 mm, 40 mm]) }
+  sketch charge_plan on yz(74 mm) { outline = circle(d: 10.4 mm, center: [94 mm, 34 mm]) }
   charge_way = cut(charge_plan, depth: 8 mm)
   // Červený proužek po bocích.
   sketch stripe_plan on yz(71.8 mm) { outline = rect(66 mm, 3 mm, center: [92 mm, 62 mm]) }

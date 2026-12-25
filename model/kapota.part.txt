@@ -7,13 +7,20 @@ part "Kapota" {
 
   param wall = 2.4 mm in 2..3 mm "Tloušťka stěny"
   // Se šikmou zádí jako u velkého vozíku. Plné boky vidí soupeřův dálkoměr.
-  sketch side_plan on yz(-68 mm) { outline = polygon([[3.4 mm, 72.2 mm], [147 mm, 72.2 mm], [147 mm, 98 mm], [131 mm, 118 mm], [3.4 mm, 118 mm]], corner: [0, 0, 6 mm, 8 mm, 0]) }
-  body = extrude(side_plan, 136 mm)
-  corners = fillet(edges(body.back, body.left + body.right), 12 mm)
+  sketch side_plan on yz(-72 mm) { outline = polygon([[3.4 mm, 72.2 mm], [151 mm, 72.2 mm], [151 mm, 105 mm], [138 mm, 118 mm], [3.4 mm, 118 mm]], corner: [0, 0, 6 mm, 8 mm, 0]) }
+  body = extrude(side_plan, 144 mm)
+  corners = fillet(edges(body.back, body.left + body.right), 18 mm)
   hollow = shell(open: body.bottom, wall: wall)
   // Větrání počítače.
-  sketch vent_plan on yz { outline = repeat(slot(from: [62 mm, 84 mm], to: [70 mm, 104 mm], width: 4 mm), at: [[0, 0], [10 mm, 0], [20 mm, 0], [30 mm, 0], [40 mm, 0]]) }
+  sketch vent_plan on yz { outline = repeat(slot(from: [36 mm, 84 mm], to: [44 mm, 104 mm], width: 4 mm), at: [[0, 0], [10 mm, 0], [20 mm, 0], [30 mm, 0], [40 mm, 0]]) }
   vents = cut(vent_plan)
+  // Zadní okénko: vychází jím teplý vzduch, v levné verzi v něm sedí horní dálkoměr.
+  frame rear = place(origin: [0, 151 mm, 88 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch rear_eye_plan on rear { outline = rect(25.6 mm, 11.6 mm, corner: 1 mm) }
+  rear_eye = cut(rear_eye_plan, depth: 5 mm)
+  // Kolíky přes proužek pěny drží články baterie shora.
+  sketch hold_plan on xy(104.5 mm) { outline = repeat(circle(d: 9 mm), at: [[54 mm, 109 mm], [-54 mm, 109 mm]]) }
+  holds = extrude(hold_plan, 12 mm)
   // Tlačítko a průchod kabelů do kabiny.
   cable_hole = hole(body.top, at: [40 mm, 20 mm], d: 12 mm)
   // Tenké čelo má otvor proti kabelům stožáru.

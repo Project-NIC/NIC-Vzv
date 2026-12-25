@@ -1,0 +1,19 @@
+partdown 3
+part "Článek baterie LiFePO4" {
+  material "ABS"
+  mass 330 g
+  bought
+  designation "Válcový článek BYD 4680, 3,2 V, 15 Ah"
+  color "#2f6fb5"
+  // rough: rozměry a hmotnost jsou z obchodu, průměr pólu je odhad.
+  // why: stojí vzadu v rohu, takže zároveň vyvažuje plechovky.
+  sketch cell_plan on xy(22.5 mm) { outline = circle(d: 46.3 mm, center: [45.9 mm, 124.9 mm]) }
+  cell = extrude(cell_plan, 79.6 mm)
+  sketch pole_plan on cell.top { outline = circle(d: 20 mm, center: [45.9 mm, 124.9 mm]) }
+  pole = extrude(pole_plan, 0.6 mm)
+  color cell.top "#c9ccd0"
+  color pole.top "#c9ccd0"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

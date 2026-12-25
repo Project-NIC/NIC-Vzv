@@ -6,15 +6,15 @@ part "Řídicí deska: všechno na jedné" {
   designation "Vlastní deska: STM32H562, budiče, gyroskop, ochrana baterie, zdroje"
   color "#1b2a4a"
   // rough: rozměry desky i součástek jsou odhad, dokud není schéma.
-  sketch plan on xy(54 mm) { outline = rect(120 mm, 40 mm, center: [0, 26 mm], corner: 2 mm) }
+  sketch plan on xy(54 mm) { outline = rect(126 mm, 40 mm, center: [0, 26 mm], corner: 2 mm) }
   body = extrude(plan, 1.6 mm)
-  sketch leg_plan on xy(48 mm) { outline = repeat(circle(d: 5 mm), at: [[-56 mm, 10 mm], [-56 mm, 31 mm], [56 mm, 10 mm], [56 mm, 31 mm]]) }
+  sketch leg_plan on xy(48 mm) { outline = repeat(circle(d: 5 mm), at: [[-57.4 mm, 16 mm], [-56 mm, 31 mm], [45.7 mm, 16 mm], [56 mm, 31 mm]]) }
   legs = extrude(leg_plan, 6.5 mm)
   // Procesor, tři budiče motorů, gyroskop a ochrana baterie.
   sketch chip_plan on body.top { outline = rect(16 mm, 16 mm, center: [-14 mm, 25 mm]) + rect(6 mm, 5 mm, center: [18 mm, 14 mm]) + rect(6 mm, 5 mm, center: [18 mm, 24 mm]) + rect(6 mm, 5 mm, center: [18 mm, 34 mm]) + rect(3 mm, 3 mm, center: [2 mm, 25 mm]) + rect(4 mm, 4 mm, center: [30 mm, 38 mm]) }
   chips = extrude(chip_plan, 1.4 mm)
   // Konektory: vlevo čidla, vpravo motory, stop tlačítko, baterie a napájení počítače.
-  sketch plug_plan on body.top { outline = rect(6 mm, 24 mm, center: [-46 mm, 26 mm]) + rect(18 mm, 5 mm, center: [-32 mm, 10 mm]) + rect(18 mm, 5 mm, center: [-32 mm, 42 mm]) + rect(10 mm, 5 mm, center: [36 mm, 10 mm]) + rect(10 mm, 5 mm, center: [38 mm, 30 mm]) + rect(8 mm, 16 mm, center: [48 mm, 22 mm]) }
+  sketch plug_plan on body.top { outline = rect(6 mm, 24 mm, center: [-46 mm, 26 mm]) + rect(18 mm, 5 mm, center: [-32 mm, 10 mm]) + rect(18 mm, 5 mm, center: [-32 mm, 42 mm]) + rect(10 mm, 5 mm, center: [36 mm, 10 mm]) + rect(10 mm, 5 mm, center: [38 mm, 30 mm]) + rect(8 mm, 16 mm, center: [54 mm, 19.5 mm]) }
   plugs = extrude(plug_plan, 7 mm)
   color chips.top "#15171a"
   color plugs.top "#e8e6df"

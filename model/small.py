@@ -110,7 +110,7 @@ if KIND == "cheap":
             ux, uy = out(a)
             ranger(f"dole_{a}_{side}", m * a, m * (CX + OUTWARD * ux + ASIDE[a] * uy),
                    CY + OUTWARD * uy - ASIDE[a] * ux, LOW, LOW_UP)
-        ranger(f"nahore_bok_{side}", m * 90, m * 69.2, 75, HIGH, HIGH_UP, True)
+        ranger(f"nahore_bok_{side}", m * 90, m * 73.2, 75, HIGH, HIGH_UP, True)
     ranger("nahore_vpredu", 0, -66.4, -2.9, HIGH, HIGH_UP)
     ranger("nahore_vzadu", 180, 0, 148.2, HIGH, HIGH_UP, True)
 else:

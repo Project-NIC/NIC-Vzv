@@ -24,6 +24,10 @@
 - **One driven wheel and a mechanical differential:** a motor for each front wheel does it without
   gears.
 - **Cameras on the fork:** the can would hide the view. They sit on top of the lift.
+- **Steel at the back:** 625 g that do nothing else. Two large cells weigh as much and hold two
+  and a half times the energy of the small ones.
+- **Two cells 40135 of 20 Ah:** cheaper, stronger and a better balance, but 14 cm high. They would
+  stick out of the hood and hide the floor behind the robot from the rear cameras.
 - **Carrying at the full height:** 3.25 s each way in place of 0.5 s, and the robot tips sooner.
 
 ## Electronics
@@ -41,15 +45,14 @@
   the one on the roof has to be small.
 - **A bought battery protection:** no datasheet to be found, so nobody knows when it switches off.
   The BQ41Z50 has one and sits on our board.
-- **Four cells 26650, 12.8 V:** 630 CZK against 180 for two cells 32700 with nearly the same energy,
-  other motors than in the small versions, and only the ROCK needs more than 6 V. One converter
-  makes its 12 V.
+- **Four cells for 12.8 V:** other motors than in the small versions, and only the ROCK needs more
+  than 6 V. One converter makes its 12 V.
 - **The BQ76922 as protection:** it needs at least three cells.
 - **Wheel encoders:** a line comes every 20 cm and shows the way and the speed. The motors with them
   cost about twice as much. Their pins stay on the board.
 - **The yellow plastic motors:** they stop at 0.8 kg·cm, 0.078 Nm
-  ([Adafruit](https://www.adafruit.com/products/3777)), and the robot asks 0.068 Nm of each at
-  0.1 g. Nothing is left. The metal ones cost about 215 CZK more a side,
+  ([Adafruit](https://www.adafruit.com/products/3777)), and the robot asks 0.056 Nm of each at
+  0.1 g. At such a load they only crawl. The metal ones cost about 215 CZK more a side,
   wheel included.
 - **USB between the ROCK and the board:** it wants drivers and a stack on both sides for a few kB a
   second. Two wires do it.

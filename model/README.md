@@ -26,7 +26,7 @@ the front axle is at y = 17.
 | `zdvih_motor`, `sroub`, `matice`, `tyc` | the lift: motor, screw, nut, rod |
 | `motor`, `kolo` | drive motor, front wheel |
 | `zadni_vidlice`, `zadni_kolo`, `osa_kola`, `lozisko`, `servo`, `drzak_serva` | the double wheel at the back: its pivot, one of its wheels, axle, bearing, servo, holder |
-| `pocitac`, `ridici_deska`, `baterie`, `zavazi` | computer, our board, battery, steel weights |
+| `pocitac`, `ridici_deska`, `clanek` | computer, our board, one of the two cells of the battery |
 | `konektor` | connector for the charger |
 | `nosic_kamer`, `luzko_kamery` | what holds the front and the rear cameras, only on the big one |
 | `kamera`, `kamera_csi`, `dalkomer`, `cidla_cary`, `spinac` | cameras, rangefinder, line sensors, switch |
@@ -38,8 +38,13 @@ out the computer and the cameras and adds the eyes of that version: bumpers and 
 rangefinders for the [cheap](../cheap/README.md) one, a hat with eight lasers for the
 [middle](../middle/README.md) one.
 
-The big one is 295 mm long, 205 mm wide and 249 mm high with the lift down; the cheap one 297 ×
-205 × 236 mm, the middle one 295 × 205 × 272 mm. Printed parts are counted
-as solid, so the real robot will be lighter. Bought parts are simple shapes; a note `rough` in a
-file marks a size that is an estimate. Neither the strength nor the tipping has been tried on the
-model.
+**The computer has its connectors to the back,** because only between the cells is there room for
+the plugs of the two front cameras. They go into its two USB 2.0 ports, each on a bus of its own
+([schematic](https://dl.radxa.com/rock5/5t/docs/hw/radxa_rock5t_schematic_v1.2_20250109.pdf),
+sheet 3). Its outline, holes and connectors are from
+[Radxa's drawing](https://docs.radxa.com/en/rock5/rock5t/download) of the board 1.2.
+
+The big one is 295 mm long, 205 mm wide and 249 mm high with the lift down; the cheap one 297 × 205
+× 236 mm, the middle one 295 × 205 × 272 mm. The weights count printed parts as printed, not as
+solid. Bought parts are simple shapes; a note `rough` in a file marks a size that is an estimate.
+Wires are not drawn. Neither the strength nor the tipping has been tried on the model.

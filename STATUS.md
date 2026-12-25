@@ -17,7 +17,7 @@ nothing built.
   wheel at the back ([`PRINCIPLE.md`](PRINCIPLE.md)),
 - one base for all three versions: chassis, body, lift, two cells, one board, one program for the
   STM32,
-- the models: 2.7 kg the big one, 2.6 kg the middle one, 2.5 kg the cheap one; in none of them
+- the models: 2.2 kg the big one, 2.0 kg the other two; in none of them
   anything collides at any height of the lift or angle of the rear wheel
   ([`model/`](model/README.md)),
 - the main parts, the battery and its protection among them ([`PARTS.md`](PARTS.md)),
@@ -32,10 +32,11 @@ nothing built.
 - **The rules:** the whole document, above all the home lines, the end of a match and the opponent's
   cans.
 - **The cab** is mostly open and the rules want a solid body; it may have to be closed.
-- **The power side of the board:** its circuit, the limits of the battery's protection.
-- **The cells' own datasheet:** the big version may take 16 A from them.
+- **The power side of the board:** its circuit, and how long the battery's protection bears more
+  than the 15 A the cells give for good; the big version comes within 0.2 A of it.
+- **The wires in the body** and the fuse at the cells are not in the model.
 - **The third switch of the lift** at 10 mm is in the logic, not yet in the model.
-- **The board's size:** 120 × 40 mm is an estimate until it is drawn.
+- **The board's size:** 126 × 40 mm is an estimate until it is drawn.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
 - **The beeper, the lights and the beacon:** their parts; the beeper is not in the model.
 - **The charger and its connector:** the type.

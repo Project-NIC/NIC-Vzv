@@ -31,7 +31,7 @@ House na Robotickém dni v Praze.
 - **Při couvání pípá,** za sebou svítí na zem modrý proužek. Nechybí bílá světla dopředu a oranžový
   maják na střeše.
 
-Asi 30 × 20,5 × 25 cm, 2,5 až 2,7 kg, 0,44 m/s.
+Asi 30 × 20,5 × 25 cm, 2,0 až 2,2 kg, 0,44 m/s.
 
 ## Tři verze, jeden základ
 
@@ -41,7 +41,7 @@ Podvozek, karoserie, kola, zdvih, baterie, deska i její program jsou stejné.
 |---|---|---|---|
 | čím vidí | 16 dálkoměrů | 8 laserů po 64 bodech | 4 kamery |
 | kdo rozhoduje | STM32 na desce | STM32 na desce | ROCK 5T |
-| díly asi za | 3 600 Kč | 5 500 Kč | 10 000–14 000 Kč |
+| díly asi za | 4 400 Kč | 6 300 Kč | 11 000–15 000 Kč |
 
 ## Díly
 
@@ -50,7 +50,7 @@ Podvozek, karoserie, kola, zdvih, baterie, deska i její program jsou stejné.
 | naše deska s STM32H562 | čte čáry, řídí motory, hlídá baterii i robota; bez počítače i plánuje |
 | ROCK 5T, jen velká verze | hledá plechovky, vede mapu, vybírá cestu |
 | zdvih | šroub, vidlice, tři výšky |
-| baterie | 2 články LiFePO4, 6,4 V, 38 Wh |
+| baterie | 2 články LiFePO4 4680, 6,4 V, 96 Wh; stojí vzadu a vyvažují plechovky |
 
 ## Jak to funguje
 

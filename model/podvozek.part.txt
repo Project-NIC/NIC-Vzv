@@ -7,7 +7,7 @@ part "Podvozek" {
 
   param clearance = 16 mm in 14..20 mm "Světlá výška podlahy"
   param floor_t = 4 mm in 3..5 mm "Tloušťka podlahy"
-  // Rovná podlaha, na které stojí motory, baterie i závaží.
+  // Rovná podlaha, na které stojí motory i baterie.
   sketch floor_plan on xy(clearance) { outline = rect(138 mm, 147.6 mm, center: [0, 73.8 mm], corner: [2 mm, 2 mm, 15 mm, 15 mm]) }
   floor = extrude(floor_plan, floor_t)
   // Čelní stěna drží stožár a je dost vysoká, aby ji soupeř viděl.
@@ -19,21 +19,21 @@ part "Podvozek" {
   cheeks = extrude(cheek_plan, 30 mm)
   sketch shaft_plan on yz { outline = circle(d: 8 mm, center: [17 mm, 32.5 mm]) + circle(d: 3.2 mm, center: [17 mm, 41 mm]) + circle(d: 3.2 mm, center: [17 mm, 24 mm]) }
   shaft_holes = cut(shaft_plan)
-  // Sloupky nesou počítač a příčku nad motory.
-  sketch post_plan on xy(18 mm) { outline = repeat(circle(d: 7 mm), at: [[-51 mm, 53 mm], [51 mm, 53 mm], [-51 mm, 125 mm], [51 mm, 125 mm]]) }
-  posts = extrude(post_plan, 64 mm)
+  // Vysoké sloupky nesou zadní otvory počítače, nízké příčku nad motory.
+  sketch post_plan on xy(18 mm) { outline = repeat(circle(d: 7 mm), at: [[-57.4 mm, 73 mm], [45.7 mm, 65 mm]]) }
+  posts = extrude(post_plan, 62.6 mm)
   sketch short_plan on xy(18 mm) { outline = repeat(circle(d: 7 mm), at: [[-58 mm, 40 mm], [58 mm, 40 mm]]) }
   short_posts = extrude(short_plan, 27 mm)
-  post_screws = hole(posts.top, at: [[-51 mm, 53 mm], [51 mm, 53 mm], [-51 mm, 125 mm], [51 mm, 125 mm]], thread: "M2.5", depth: 10 mm)
+  post_screws = hole(posts.top, at: [[-57.4 mm, 73 mm], [45.7 mm, 65 mm]], thread: "M2.5", depth: 10 mm)
   deck_screws = hole(short_posts.top, at: [[-58 mm, 40 mm], [58 mm, 40 mm]], thread: "M2.5", depth: 10 mm)
-  // Zarážky, aby baterie a závaží nejezdily.
-  sketch tray_plan on xy(18 mm) { outline = rect(3 mm, 56 mm, center: [38 mm, 70 mm]) + rect(3 mm, 56 mm, center: [-38 mm, 70 mm]) + rect(60 mm, 2 mm, center: [0, 36.8 mm]) }
-  tray = extrude(tray_plan, 12 mm)
-  // Přepážka chrání baterii před ocelovým závažím.
-  sketch guard_plan on xy(18 mm) { outline = rect(84 mm, 1.8 mm, center: [0, 103.7 mm]) }
-  guard = extrude(guard_plan, 32 mm)
-  // Šrouby závaží zespodu.
-  weight_screws = hole(floor.bottom, at: [[-35.5 mm, -116 mm], [35.5 mm, -116 mm], [-35.5 mm, -136 mm], [35.5 mm, -136 mm]], d: 4.4 mm)
+  // Články baterie stojí v zadních rozích na osazení, dole je drží límec. Vepředu je výřez pro vodič.
+  sketch rest_plan on xy(18 mm) { outline = (repeat(circle(d: 51 mm), at: [[45.9 mm, 124.9 mm], [-45.9 mm, 124.9 mm]]) & rect(138 mm, 147.6 mm, center: [0, 73.8 mm], corner: [2 mm, 2 mm, 15 mm, 15 mm])) - repeat(circle(d: 34 mm), at: [[45.9 mm, 124.9 mm], [-45.9 mm, 124.9 mm]]) - rect(48.4 mm, 60 mm, center: [0, 124 mm]) - repeat(rect(13 mm, 30 mm), at: [[45.9 mm, 106 mm], [-45.9 mm, 106 mm]]) }
+  rest = extrude(rest_plan, 4.5 mm)
+  sketch collar_plan on xy(18 mm) { outline = (repeat(circle(d: 51 mm), at: [[45.9 mm, 124.9 mm], [-45.9 mm, 124.9 mm]]) & rect(138 mm, 147.6 mm, center: [0, 73.8 mm], corner: [2 mm, 2 mm, 15 mm, 15 mm])) - repeat(circle(d: 47.2 mm), at: [[45.9 mm, 124.9 mm], [-45.9 mm, 124.9 mm]]) - rect(48.4 mm, 60 mm, center: [0, 124 mm]) - repeat(rect(13 mm, 30 mm), at: [[45.9 mm, 106 mm], [-45.9 mm, 106 mm]]) }
+  collar = extrude(collar_plan, 18 mm)
+  // Štít před každým článkem ho drží zepředu a odděluje od kovových konektorů počítače.
+  sketch shield_plan on xy(34 mm) { outline = (repeat(circle(d: 50.4 mm), at: [[45.9 mm, 124.9 mm], [-45.9 mm, 124.9 mm]]) & rect(138 mm, 147.6 mm, center: [0, 73.8 mm], corner: [2 mm, 2 mm, 15 mm, 15 mm])) - repeat(circle(d: 47.2 mm), at: [[45.9 mm, 124.9 mm], [-45.9 mm, 124.9 mm]]) - rect(56 mm, 60 mm, center: [0, 124 mm]) - rect(144 mm, 40 mm, center: [0, 137 mm]) }
+  shields = extrude(shield_plan, 69 mm)
   foot_ways = hole(floor.bottom, at: [[17.6 mm, -107.5 mm], [-17.6 mm, -107.5 mm], [17.6 mm, -140.5 mm], [-17.6 mm, -140.5 mm]], d: 2.8 mm)
   // Otvor pro zadní dvojkolo.
   wheel_way = hole(floor.bottom, at: [0, -124 mm], d: 41 mm)

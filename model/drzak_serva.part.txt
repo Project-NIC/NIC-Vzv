@@ -14,6 +14,9 @@ part "Držák zadního řízení" {
   lip = extrude(lip_plan, 1 mm)
   sketch shelf_plan on xy(51.5 mm) { outline = rect(44 mm, 38 mm, center: [0, 124 mm]) - rect(12.8 mm, 23.4 mm, center: [0, 118.6 mm]) }
   shelf = extrude(shelf_plan, 3 mm)
+  // Zvenku ustoupí článkům baterie.
+  sketch trim_plan on xy(54.5 mm) { outline = repeat(circle(d: 47.3 mm), at: [[45.9 mm, 124.9 mm], [-45.9 mm, 124.9 mm]]) }
+  trims = cut(trim_plan)
   // Patky v rozích pro šrouby zespodu.
   sketch foot_plan on xy(20 mm) { outline = repeat(rect(7.4 mm, 5 mm), at: [[17.6 mm, 107.5 mm], [-17.6 mm, 107.5 mm], [17.6 mm, 140.5 mm], [-17.6 mm, 140.5 mm]]) }
   feet = extrude(foot_plan, 10 mm)

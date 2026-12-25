@@ -96,23 +96,29 @@ second. A trip for two cans has four moves of the lift, so it saves 11 s.
 ## The sums
 
 [`calc/sums.py`](calc/sums.py) gives the numbers on these pages, its output is in
-[`calc/RESULTS.md`](calc/RESULTS.md). The weights come from the model and are partly estimates.
+[`calc/RESULTS.md`](calc/RESULTS.md). The weights come from the model, printed parts as printed,
+and are partly estimates.
 
 | version | cans | lift, mm | mass, kg | tips when braking at | weight on the double wheel |
 |---|---|---|---|---|---|
-| big | 0 | 0 | 2.70 | 0.51 g | 32 % |
-| big | 2 | 10 | 3.03 | 0.29 g | 18 % |
-| big | 2 | 65 | 3.03 | 0.24 g | 18 % |
-| middle | 0 | 0 | 2.57 | 0.51 g | 34 % |
-| middle | 2 | 10 | 2.90 | 0.29 g | 19 % |
-| middle | 2 | 65 | 2.90 | 0.25 g | 19 % |
-| cheap | 0 | 0 | 2.48 | 0.59 g | 33 % |
-| cheap | 2 | 10 | 2.81 | 0.33 g | 18 % |
-| cheap | 2 | 65 | 2.81 | 0.27 g | 18 % |
+| big | 0 | 0 | 2.16 | 0.53 g | 37 % |
+| big | 1 | 10 | 2.33 | 0.43 g | 29 % |
+| big | 2 | 10 | 2.49 | 0.29 g | 19 % |
+| big | 2 | 65 | 2.49 | 0.25 g | 19 % |
+| middle | 0 | 0 | 2.02 | 0.55 g | 39 % |
+| middle | 1 | 10 | 2.19 | 0.44 g | 31 % |
+| middle | 2 | 10 | 2.35 | 0.30 g | 20 % |
+| middle | 2 | 65 | 2.35 | 0.26 g | 20 % |
+| cheap | 0 | 0 | 1.96 | 0.63 g | 39 % |
+| cheap | 1 | 10 | 2.13 | 0.50 g | 31 % |
+| cheap | 2 | 10 | 2.29 | 0.33 g | 20 % |
+| cheap | 2 | 65 | 2.29 | 0.28 g | 20 % |
 
 - At full speed the robot stops in 5 cm at 0.2 g.
-- Two cans at 65 mm tip it at 0.24 g, at 10 mm at 0.29 g. Braking is therefore held to 0.2 g, and
-  the robot carries low.
+- **The battery is the counterweight,** as on a real electric forklift: its two cells, 660 g, stand
+  in the rear corners. The robot carries no dead weight.
+- Two cans at 65 mm tip the big one at 0.25 g, at 10 mm at 0.29 g. Braking is therefore held to
+  0.2 g, and the robot carries low.
 - A 15 mm line passes under a sensor in 34 ms, which is 341 samples.
 
 ## How many cans in a match

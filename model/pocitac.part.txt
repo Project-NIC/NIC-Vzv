@@ -5,17 +5,38 @@ part "Počítač ROCK 5T" {
   bought
   designation "Radxa ROCK 5T, 8 GB"
   color "#1f7a4d"
-  // rough: deska 110 x 82 mm je podle výrobce, chladič, konektory a hmotnost jsou odhad.
-  sketch plan on xy(82 mm) { outline = rect(110 mm, 82 mm, center: [0.0 mm, 90.0 mm], corner: 1 mm) }
-  body = extrude(plan, 1.6000000000000014 mm)
-  sketch sink_plan on body.top { outline = rect(50 mm, 50 mm, center: [0, 87 mm]) }
+  // Obrys, otvory a místa konektorů jsou z výkresu Radxy, deska 1.2.
+  // rough: výšky konektorů, chladič a hmotnost jsou odhad.
+  // why: konektory míří dozadu, protože jen mezi články baterie je místo pro zástrčky kamer.
+  sketch plan on xy(80.6 mm) { outline = rect(110.2 mm, 82.2 mm, center: [-5.8 mm, 53.6 mm], corner: 3 mm) }
+  body = extrude(plan, 1.6 mm)
+  holes = hole(body.top, at: [[-57.4 mm, 73 mm], [-57.4 mm, 16 mm], [45.7 mm, 16 mm], [45.7 mm, 65 mm]], d: 2.7 mm)
+  sketch sink_plan on body.top { outline = rect(45 mm, 45 mm, center: [-12.6 mm, 45.5 mm]) }
   sink = extrude(sink_plan, 22 mm)
-  sketch fin_plan on sink.top { outline = repeat(rect(3 mm, 52 mm, center: [-20 mm, 87 mm]), at: row(from: [0, 0], to: [40 mm, 0], count: 7)) }
+  sketch fin_plan on sink.top { outline = repeat(rect(3 mm, 47 mm, center: [-30.6 mm, 45.5 mm]), at: row(from: [0, 0], to: [36 mm, 0], count: 7)) }
   fins = cut(fin_plan, depth: 14 mm)
-  sketch port_plan on body.top { outline = rect(16 mm, 60 mm, center: [46 mm, 89 mm]) }
+  // Zleva dvakrát síť, dvakrát HDMI, USB 2.0, USB 3.0 a napájení.
+  sketch net_plan on body.top { outline = rect(16.1 mm, 21.3 mm, center: [-51.9 mm, 87.5 mm]) + rect(15.9 mm, 21.3 mm, center: [-32.9 mm, 87.5 mm]) }
+  net = extrude(net_plan, 13.5 mm)
+  sketch port_plan on body.top { outline = rect(7.6 mm, 23.3 mm, center: [-18.7 mm, 86.5 mm]) + rect(7.6 mm, 23.3 mm, center: [-4.8 mm, 86.5 mm]) + rect(12.9 mm, 16.8 mm, center: [10.9 mm, 89.8 mm]) + rect(13.1 mm, 17.2 mm, center: [28.9 mm, 89.6 mm]) }
   ports = extrude(port_plan, 16 mm)
+  sketch jack_plan on body.top { outline = rect(9.9 mm, 13.5 mm, center: [43.2 mm, 91.3 mm]) }
+  jack = extrude(jack_plan, 11 mm)
+  sketch pin_plan on body.top { outline = rect(50.8 mm, 5.1 mm, center: [16.6 mm, 15.9 mm]) }
+  pins = extrude(pin_plan, 8.5 mm)
+  // Zástrčky předních kamer v obou patrech USB 2.0.
+  sketch low_plug_plan on xy(83 mm) { outline = rect(16 mm, 30 mm, center: [10.9 mm, 113.2 mm], corner: 1 mm) }
+  low_plug = extrude(low_plug_plan, 7.5 mm)
+  sketch high_plug_plan on xy(91.2 mm) { outline = rect(16 mm, 30 mm, center: [10.9 mm, 113.2 mm], corner: 1 mm) }
+  high_plug = extrude(high_plug_plan, 7.5 mm)
+  // Přední okraj stojí na dvou sloupcích z naší desky.
+  sketch leg_plan on xy(55.6 mm) { outline = repeat(circle(d: 5 mm), at: [[-57.4 mm, 16 mm], [45.7 mm, 16 mm]]) }
+  legs = extrude(leg_plan, 25 mm)
   color sink.top "#c9ccd0"
+  color net.top "#c9ccd0"
   color ports.top "#c9ccd0"
+  color pins.top "#15171a"
+  color high_plug.top "#15171a"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Pro zrcadlenou kopii.
   frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])

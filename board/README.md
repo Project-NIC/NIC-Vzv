@@ -187,9 +187,9 @@ plays as the cheap version does, with fewer eyes.
 | part | setting | source |
 |---|---|---|
 | 3 × DRV8874 | speed on EN, direction on PH (PMODE low); current limit 1.5 A by 4.87 kΩ on IPROPI with VREF 3.3 V | TI DRV8874 datasheet |
-| BQ41Z50 | 2 LiFePO4 cells; protection, balancing and the count of charge in one chip. At the very first start a charger has to be connected, or it switches off; then the count of cells is set to two | TI SLUSFB5A, 7.2.1 |
-| 2 × LM62460 | 5 V and 3.3 V. With the cells nearly empty, at 5.0 V, the 5 V drops a little below | TI LM62460 datasheet |
-| TPS61288 | only the big version: 12 V for the ROCK, 2.2 µH, 500 kHz. At 36 W and 5.0 V from the cells its switch sees 9.3 A at the peak; its limit is at least 12 A | TI TPS61288 datasheet, 7.3 and 7.5 |
+| BQ41Z50 | 2 LiFePO4 cells; protection, balancing and the count of charge in one chip. At the very first start a charger has to be connected, or it switches off; then the count of cells is set to two. It switches the cells off at 2.8 V each | TI SLUSFB5A, 7.2.1 |
+| 2 × LM62460 | 5 V and 3.3 V. The chip needs 0.45 V more at its input than it gives (typical), so the 5 V holds down to the 5.6 V at which the cells are switched off | TI SNVSBZ4A, 7.8 |
+| TPS61288 | only the big version: 12 V for the ROCK, 2.2 µH, 500 kHz. At 36 W and 5.6 V from the cells its switch sees 8.5 A at the peak; its limit is at least 12 A. The 12 V goes to the pins 12V and GND meant for the ROCK's PoE module, for its power jack faces a cell and no plug fits there | TI TPS61288 datasheet, 7.3 and 7.5; [ROCK 5T schematic 1.2](https://dl.radxa.com/rock5/5t/docs/hw/radxa_rock5t_schematic_v1.2_20250109.pdf), sheet 35 |
 | LSM6DSV16X | SPI, its interrupt on PE5 | ST DS13510 Rev 4 |
 | servo MG90S | 5 V, at least 2 A, switched by the stop button; the signal through a translator to 5 V | no maker's sheet in hand |
 | stop button | two contacts, both closed when released; only small currents flow through it | |
@@ -214,7 +214,7 @@ A pressed stop button does not switch the lights off.
   ([Vishay 83760](https://www.vishay.com/en/product/83760/)); whether they catch on the mat's
   joints; the current of their lights, the load
   resistors and the influence of the hall's lighting.
-- The transistors and the measuring resistor of the battery's protection, and its limits.
+- The transistors and the measuring resistor of the battery's protection, and its limit of current.
 - The current of the rangefinders and the lasers from 3.3 V.
 - The motors' pull at this gear and their blocked current; the shops do not state them.
 - How long the STM32 waits for the ROCK before it goes on alone.
