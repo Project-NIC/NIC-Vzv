@@ -43,6 +43,8 @@ start, stop, 4 switches, battery ----------------+
 - **The computer (ROCK 5T)** of the expensive one finds the cans, plans and gives whole steps:
   "forward two crossings". The controller carries a step out alone and answers when it is done. Its
   program is in [`program/`](program/README.md).
+- **A wireless module** lets a phone see the values and drive the robot, for tuning and for shows.
+  In a match it is pulled out; see [`board/`](board/README.md#wireless).
 
 A delay in the computer costs time, never the line. When it falls silent, the controller goes on
 alone.

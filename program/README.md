@@ -2,7 +2,7 @@
 
 # The program
 
-**What the two programs do, part by part.**
+**What the programs do, part by part.**
 
 ↑ [VZV](../README.md)
 
@@ -11,8 +11,9 @@
 ---
 
 The program on the STM32 drives and guards, and plays the match alone in the two cheaper versions.
-In the expensive one a second program on the ROCK 5T sees and decides for it. The pins, the pace and
-the link between them are on the [board's page](../board/README.md), what a match asks for in
+In the expensive one a second program on the ROCK 5T sees and decides for it. A third, small one in
+the wireless module serves a phone and has no part in a match. The pins, the pace and the link
+between them are on the [board's page](../board/README.md), what a match asks for in
 [`REQUIREMENTS.md`](../REQUIREMENTS.md).
 
 Nothing of this is written yet except the [simulator](../sim/sim.py).
@@ -33,6 +34,7 @@ Linux, Python; the heavy work is done by the chip's video decoder and its neural
 | `plan` | chooses the next step | when a step ends or the map changes |
 | `link` | sends steps to the STM32, receives its state | at least every 50 ms |
 | `match` | start, clock, end | |
+| `page` | shows a phone the pictures and what was found in them; off in a match | when a phone asks |
 | `record` | saves pictures, map, steps and states to the card | all the time |
 
 - **Finding cans:** a small network (YOLO11n) trained on our own photos of the cans, the field and
@@ -85,11 +87,18 @@ at the start it finds out which eyes are fitted and whether a ROCK speaks.
 | `step` | carries out one step from the ROCK and says when it is done |
 | `battery` | sets up the battery protection, counts the charge |
 | `lights` | beeper, blue stripe, headlights, beacon |
-| `guard` | stop button, silence of the ROCK, driver faults, a push against something; it has the last word |
-| `link` | frames over the serial line |
+| `guard` | stop button, silence of the ROCK or the phone, driver faults, a push against something; it has the last word |
+| `link` | frames over the two serial lines, to the ROCK and to the wireless module |
 
 A watchdog in the chip restarts the program when it hangs. The drivers stay asleep until a new
 start comes.
+
+## The program in the wireless module
+
+C, on the ESP32-C3. It joins a Wi-Fi network it knows or makes its own, gives the phone one page and
+carries the frames between that page and the STM32. The page shows the line sensors, the distances,
+the map, the battery and the faults, changes settings and drives the robot. In the expensive version
+it takes the pictures straight from the ROCK.
 
 ## One can, step by step
 

@@ -84,6 +84,14 @@ LEDs, not lasers: people and other robots' cameras are around. The stripe falls 
 the robot, set by its tilt. On a real truck the spot falls some 2.5 to 5 m away; here that would be
 out of the field.
 
+### Wireless
+
+| part | for | price | from |
+|---|---|---|---|
+| plug-in module with an ESP32-C3, microESP-C3 | tuning and driving from a phone; out in a match | 298 CZK | [LaskaKit](https://www.laskakit.cz/laskakit-microesp/) |
+
+The ROCK 5T of the expensive version has Wi-Fi on board as well.
+
 ### The body
 
 Printed from PETG. The cells stand in its rear corners under the hood, so no other weight is needed
@@ -115,4 +123,5 @@ against the cans. All of it is in [`model/`](model/README.md).
 | expensive | 2 735 CZK | 6 640–11 020 CZK | **11 000–15 000 CZK** |
 
 The rest is an estimate: the board and its small parts, the supplies, the gyroscope, the printing
-and everything marked open. The charger and the postage are not in it.
+and everything marked open. The charger, the wireless module and the
+postage are not in it.

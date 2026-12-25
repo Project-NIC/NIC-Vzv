@@ -57,6 +57,10 @@
 - **USB between the ROCK and the board:** it wants drivers and a stack on both sides for a few kB a
   second. Two wires do it.
 - **Ethernet between them:** the STM32H562 has none.
+- **One wireless module wired to both boards:** the ROCK has Wi-Fi on board, and a serial line is
+  too slow for pictures.
+- **The ESP32-C3 Super Mini for the wireless:** half the price, but the shop itself calls its signal
+  weak ([LaskaKit](https://www.laskakit.cz/en/esp32-c3-super-mini-wifi-bluetooth-modul/)).
 - **A ring of 16 line sensors under the cheaper versions:** the four strips of the expensive one do
   the same, and the board and the program stay one.
 

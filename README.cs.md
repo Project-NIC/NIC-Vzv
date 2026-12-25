@@ -56,6 +56,7 @@ vidí a kdo mu velí.
 | ROCK 5T, jen drahá verze | hledá plechovky, vede mapu, vybírá cestu |
 | zdvih | šroub, vidlice, tři výšky |
 | baterie | 2 články LiFePO4 4680, 6,4 V, 96 Wh; stojí vzadu a vyvažují plechovky |
+| bezdrátový modul | ladění a ježdění z mobilu; na zápas se vytáhne |
 
 ## Jak to funguje
 
@@ -86,7 +87,7 @@ Stránky jsou anglicky.
 
 | | hotové | chybí |
 |---|---|---|
-| mechanika | 3D model všech tří; při rychlé kontrole si díly nikde nepřekážejí | kabely, pojistka, třetí spínač zdvihu a pípák v modelu; pevnost dílů |
+| mechanika | 3D model všech tří; při rychlé kontrole si díly nikde nepřekážejí | kabely, pojistka, třetí spínač zdvihu, pípák a bezdrátový modul v modelu; pevnost dílů |
 | díly | hlavní vybrané, s cenami | světla, maják, pípák, nabíječka a její konektor |
 | naše deska | čipy, všechny piny, logika | zapojení a výkres |
 | programy | popsané část po části; simulátor hraje celé zápasy | samotné programy |

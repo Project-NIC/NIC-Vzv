@@ -57,6 +57,7 @@ What the robot sees by and who decides makes the price.
 | ROCK 5T, only the expensive one | finds the cans, keeps the map, chooses the way |
 | the lift | a screw, a fork, three heights |
 | the battery | 2 LiFePO4 cells 4680, 6.4 V, 96 Wh; they stand at the back and balance the cans |
+| wireless module | tuning and driving from a phone; out in a match |
 
 ## How it works
 
@@ -86,7 +87,7 @@ mistakes.
 
 | | done | open |
 |---|---|---|
-| mechanics | a 3D model of all three; a quick check found no parts in each other's way | wires, the fuse, the lift's third switch and the beeper in the model; the strength of the parts |
+| mechanics | a 3D model of all three; a quick check found no parts in each other's way | wires, the fuse, the lift's third switch, the beeper and the wireless module in the model; the strength of the parts |
 | parts | the main ones, with prices | the lights, the beacon, the beeper, the charger and its connector |
 | our board | the chips, every pin, the logic | the circuit and the drawing |
 | programs | described part by part; a simulator plays whole matches | the programs themselves |
