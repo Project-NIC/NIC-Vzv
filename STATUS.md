@@ -26,7 +26,9 @@ nothing built.
 
 - **The can:** the diameter of its body and of its rim, measured on a real one. The rails have about
   1 mm on each side.
-- **The rules:** the whole document, above all the home lines and the end of a match.
+- **The rules:** the whole document, above all the home lines, the end of a match and the opponent's
+  cans.
+- **The cab** is mostly open and the rules want a solid body; it may have to be closed.
 - **The power side of the board:** battery protection, the supplies, its circuit.
 - **The third switch of the lift** at 10 mm is in the logic, not yet in the model.
 - **The line sensors:** 6 mm above the floor is too high, the part sees best at 2.5 mm.

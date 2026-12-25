@@ -49,6 +49,10 @@ Linux, Python; the heavy work is done by the chip's video decoder and its neural
 3. Take the one with the most cans a second. The fork holds two.
 4. Send only one step, then look at the map again.
 
+**The opponent:** the robot looks ahead before every step and waits or plans another way when the
+opponent is there. If they touch all the same, it stops and backs away one crossing. It never drives
+off the mat: a robot that leaves it does not come back.
+
 In the last seconds it takes no new can, puts down what it carries and backs away. The time of the
 way home is counted the whole match, so it always knows when to turn back.
 
@@ -75,7 +79,7 @@ C, without an operating system: a few interrupts and one main loop.
 | `lift` | up and down by the switches, with a time limit |
 | `step` | carries out one step from the ROCK and says when it is done |
 | `battery` | sets up the battery protection, counts the charge |
-| `guard` | stop button, silence of the ROCK, driver faults; it has the last word |
+| `guard` | stop button, silence of the ROCK, driver faults, a push against something; it has the last word |
 | `link` | frames over USB |
 
 A watchdog in the chip restarts the program when it hangs. The drivers stay asleep until the ROCK
@@ -105,6 +109,9 @@ the back.
 
 ## Open
 
-- The rules in full, above all which lines are home and whether the robot must stop at the end.
+- The rules in full: which lines are home (columns A and G are expected, the robots start there),
+  whether the robot must stop by itself after 3 minutes, and whether cans that the opponent has
+  already brought home may be taken.
+- How a touch is recognised: by the gyroscope, or by wheels that turn slower than they should.
 - Two CSI cameras of one kind running at the same time.
 - The photos for the network.

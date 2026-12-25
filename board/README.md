@@ -143,6 +143,7 @@ drivers to sleep.
 | stop pressed | the drivers are already off; it forgets the step |
 | ROCK silent for 200 ms | brakes, then sleep |
 | driver fault | stops that motor, reports which one |
+| pushing against something | stops, backs away one crossing, reports |
 | line lost | brakes, reports the last good crossing |
 | battery low | reports; at the lower limit finishes the step and stops |
 
