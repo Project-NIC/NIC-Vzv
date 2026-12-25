@@ -11,8 +11,9 @@
 ---
 
 The program on the STM32 drives and guards, and plays the match alone in the two cheaper versions.
-In the expensive one a second program on the ROCK 5T sees and decides for it. A third, small one in
-the wireless module serves a phone and has no part in a match. The pins, the pace and the link
+In the expensive one a second program on the ROCK 5T sees and decides for it. For tuning and shows a
+phone can look in and drive: the ROCK serves it, and in the two cheaper versions a third, small
+program in the wireless module. A phone has no part in a match. The pins, the pace and the link
 between them are on the [board's page](../board/README.md), what a match asks for in
 [`REQUIREMENTS.md`](../REQUIREMENTS.md).
 
@@ -34,7 +35,7 @@ Linux, Python; the heavy work is done by the chip's video decoder and its neural
 | `plan` | chooses the next step | when a step ends or the map changes |
 | `link` | sends steps to the STM32, receives its state | at least every 50 ms |
 | `match` | start, clock, end | |
-| `page` | shows a phone the pictures and what was found in them; off in a match | when a phone asks |
+| `page` | gives a phone the [wireless module's page](#the-program-in-the-wireless-module) with the pictures and what was found in them, and passes its frames on; off in a match | when a phone asks |
 | `record` | saves pictures, map, steps and states to the card | all the time |
 
 - **Finding cans:** a small network (YOLO11n) trained on our own photos of the cans, the field and
@@ -95,10 +96,10 @@ start comes.
 
 ## The program in the wireless module
 
-C, on the ESP32-C3. It joins a Wi-Fi network it knows or makes its own, gives the phone one page and
-carries the frames between that page and the STM32. The page shows the line sensors, the distances,
-the map, the battery and the faults, changes settings and drives the robot. In the expensive version
-it takes the pictures straight from the ROCK.
+C, on the ESP32-C3, only in the cheap and the middle version. It joins a Wi-Fi network it knows or
+makes its own, gives the phone one page and carries the frames between that page and the STM32. The
+page shows the line sensors, the distances, the map, the battery and the faults, changes settings
+and drives the robot. In the expensive version the ROCK gives the same page and adds its pictures.
 
 ## One can, step by step
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Writes the model of the cheap or the middle version: cheaper.py cheap|middle FOLDER
 
-Both are the expensive one without its computer and cameras; only their eyes are added here.
+Both are the expensive one without its computer and cameras; only their eyes and the wireless
+module are added here.
 Millimetres; x across, y to the back, z up, the front axle at y = 17.
 """
 import math
@@ -73,6 +74,35 @@ def ranger(name, angle, x, y, z, up, lying=False):
 for f in HERE.glob("*.part.txt"):
     if f.name[:-9] not in EXPENSIVE_ONLY:
         shutil.copy(f, OUT)
+
+# Without the ROCK the Wi-Fi is a module plugged into our board.
+part("modul_wifi", "Bezdrátový modul", """\
+  material "ABS"
+  mass 3 g
+  bought
+  designation "Seeed XIAO ESP32C3"
+  color "#15171a"
+  // Obrys 21 x 17,8 mm a řady 15,24 mm od sebe jsou z podkladů Seeedu.
+  // rough: výšky a hmotnost jsou odhad.
+""", """\
+  sketch pin_plan on xy(64.1 mm) {
+    a = rect(2.5 mm, 17.8 mm, center: [-3.1 mm, 25 mm])
+    b = rect(2.5 mm, 17.8 mm, center: [12.1 mm, 25 mm])
+    outline = a + b
+  }
+  pins = extrude(pin_plan, 2.5 mm)
+  sketch plan on xy(66.6 mm) {
+    outline = rect(17.8 mm, 21 mm, center: [4.5 mm, 25 mm], corner: 2 mm)
+  }
+  board = extrude(plan, 1 mm)
+  sketch can_plan on board.end { outline = rect(12 mm, 11 mm, center: [4.5 mm, 22 mm]) }
+  can = extrude(can_plan, 1.5 mm)
+  sketch usb_plan on board.end { outline = rect(9 mm, 7.3 mm, center: [4.5 mm, 33 mm]) }
+  usb = extrude(usb_plan, 3.2 mm)
+  color can.end "#c9ccd0"
+  color usb.end "#c9ccd0"
+""")
+use("modul_wifi", "modul_wifi")
 
 if KIND == "cheap":
     # A bumper in front of each wheel carries two rangefinders.

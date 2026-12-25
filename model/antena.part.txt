@@ -1,0 +1,14 @@
+partdown 3
+part "Anténa Wi-Fi" {
+  material "ABS"
+  mass 1 g
+  bought
+  designation "Plochá anténa 2,4 GHz, 45 x 10 mm, drátek 27 cm, IPEX1"
+  color "#8a5a2b"
+
+  // Nalepená zevnitř na zadním sloupku kabiny, ve všech verzích stejně: kolem je jen plast.
+  // rough: tloušťka a hmotnost jsou odhad. Drátek vede dírou v kapotě a není nakreslený.
+  sketch plan on yz(53.5 mm) { outline = slot(from: [102.1 mm, 145.9 mm], to: [95 mm, 180.1 mm], width: 10 mm) }
+  body = extrude(plan, 0.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

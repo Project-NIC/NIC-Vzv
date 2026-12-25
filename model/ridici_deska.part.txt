@@ -16,6 +16,11 @@ part "Řídicí deska: všechno na jedné" {
   // Konektory: vlevo čidla, vpravo motory, stop tlačítko, baterie a napájení počítače.
   sketch plug_plan on body.top { outline = rect(6 mm, 24 mm, center: [-46 mm, 26 mm]) + rect(18 mm, 5 mm, center: [-32 mm, 10 mm]) + rect(18 mm, 5 mm, center: [-32 mm, 42 mm]) + rect(10 mm, 5 mm, center: [36 mm, 10 mm]) + rect(10 mm, 5 mm, center: [38 mm, 30 mm]) + rect(8 mm, 16 mm, center: [54 mm, 19.5 mm]) }
   plugs = extrude(plug_plan, 7 mm)
+  // Zásuvka pro bezdrátový modul, dvě řady po 7 dírách. S počítačem zůstane prázdná.
+  sketch socket_plan on body.top { outline = rect(2.5 mm, 17.8 mm, center: [-3.1 mm, 25 mm]) + rect(2.5 mm, 17.8 mm, center: [12.1 mm, 25 mm]) }
+  sockets = extrude(socket_plan, 8.5 mm)
+  color sockets.top "#15171a"
+  color sockets.sides "#15171a"
   color chips.top "#15171a"
   color plugs.top "#e8e6df"
   color plugs.sides "#e8e6df"

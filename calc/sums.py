@@ -43,6 +43,7 @@ dalkomer_vzadu 2 149 40
 cary_vpravo 10 75 9
 cary_vlevo 10 75 9
 konektor 5 94 34
+antena 1 99 163
 """
 LIFTED = """
 sane 102 -74 54
@@ -69,6 +70,7 @@ kamera_zdvih_l 25 -50 206
 nosic_kamer 30.3 -36 150
 """
 CHEAP = """
+modul_wifi 3 26 67
 tlacitko 4 20 208
 tlacitko_start 4 20 208
 majak 8 87 225
@@ -90,6 +92,7 @@ nahore_vpredu 2 -4 88
 nahore_vzadu 2 149 88
 """
 MIDDLE = """
+modul_wifi 3 26 67
 tlacitko 4 20 244
 tlacitko_start 4 20 244
 majak 8 87 261
@@ -153,7 +156,9 @@ for what, amps in loads:
     print(f"| {what} | {amps:.1f} |")
 total = sum(a for _, a in loads)
 print(f"| **together** | **{total:.1f}** |")
-print(f"| without the ROCK | {total - rock:.1f} |")
+radio = 0.335 * 5 / 0.9 / EMPTY
+print("| without the ROCK, with the wireless module of 0.335 A at 5 V, 90 % |"
+      f" {total - rock + radio:.1f} |")
 print(f"| the cells give for good | {CELL_AMPS:.1f} |")
 print()
 ripple = EMPTY * (1 - EMPTY / 12) / (2.2e-6 * 500e3)

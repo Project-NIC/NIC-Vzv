@@ -39,8 +39,10 @@ nothing built.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
 - **The beeper, the lights and the beacon:** their parts; the beeper is not in the model.
 - **The charger and its connector:** the type.
-- **The wireless module** is not in the model; its socket has to be where it can be pulled out.
-  Whether the ROCK's Wi-Fi needs an antenna to be bought.
+- **The hood:** what holds it and the cab is not in the model. It comes off when the wireless module
+  is pulled out before a match.
+- **The ROCK's antenna:** whether it comes with the board, whether its wire reaches the cab, and
+  whether one is enough; the ROCK has two connectors for them.
 - **The eyes of the two cheaper versions:** whether the single rangefinders see the floor in place
   of a can, and how dark the black lines are for the lasers.
 

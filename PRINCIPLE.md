@@ -43,8 +43,9 @@ start, stop, 4 switches, battery ----------------+
 - **The computer (ROCK 5T)** of the expensive one finds the cans, plans and gives whole steps:
   "forward two crossings". The controller carries a step out alone and answers when it is done. Its
   program is in [`program/`](program/README.md).
-- **A wireless module** lets a phone see the values and drive the robot, for tuning and for shows.
-  In a match it is pulled out; see [`board/`](board/README.md#wireless).
+- **Wi-Fi** lets a phone see the values and drive the robot, for tuning and for shows, never in a
+  match. The expensive one uses the ROCK's, the others a module plugged into the board; see
+  [`board/`](board/README.md#wireless).
 
 A delay in the computer costs time, never the line. When it falls silent, the controller goes on
 alone.
@@ -102,18 +103,18 @@ and are partly estimates.
 
 | version | cans | lift, mm | mass, kg | tips when braking at | weight on the double wheel |
 |---|---|---|---|---|---|
-| expensive | 0 | 0 | 2.16 | 0.53 g | 37 % |
+| expensive | 0 | 0 | 2.17 | 0.53 g | 37 % |
 | expensive | 1 | 10 | 2.33 | 0.43 g | 29 % |
-| expensive | 2 | 10 | 2.49 | 0.29 g | 19 % |
-| expensive | 2 | 65 | 2.49 | 0.25 g | 19 % |
-| middle | 0 | 0 | 2.02 | 0.55 g | 39 % |
+| expensive | 2 | 10 | 2.50 | 0.29 g | 19 % |
+| expensive | 2 | 65 | 2.50 | 0.25 g | 19 % |
+| middle | 0 | 0 | 2.03 | 0.55 g | 39 % |
 | middle | 1 | 10 | 2.19 | 0.44 g | 31 % |
-| middle | 2 | 10 | 2.35 | 0.30 g | 20 % |
-| middle | 2 | 65 | 2.35 | 0.26 g | 20 % |
-| cheap | 0 | 0 | 1.96 | 0.63 g | 39 % |
+| middle | 2 | 10 | 2.36 | 0.30 g | 20 % |
+| middle | 2 | 65 | 2.36 | 0.26 g | 20 % |
+| cheap | 0 | 0 | 1.97 | 0.63 g | 39 % |
 | cheap | 1 | 10 | 2.13 | 0.50 g | 31 % |
-| cheap | 2 | 10 | 2.29 | 0.33 g | 20 % |
-| cheap | 2 | 65 | 2.29 | 0.28 g | 20 % |
+| cheap | 2 | 10 | 2.30 | 0.33 g | 20 % |
+| cheap | 2 | 65 | 2.30 | 0.28 g | 20 % |
 
 - At full speed the robot stops in 5 cm at 0.2 g.
 - **The battery is the counterweight,** as on a real electric forklift: its two cells, 660 g, stand

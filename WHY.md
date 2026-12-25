@@ -59,8 +59,12 @@
 - **Ethernet between them:** the STM32H562 has none.
 - **One wireless module wired to both boards:** the ROCK has Wi-Fi on board, and a serial line is
   too slow for pictures.
-- **The ESP32-C3 Super Mini for the wireless:** half the price, but the shop itself calls its signal
-  weak ([LaskaKit](https://www.laskakit.cz/en/esp32-c3-super-mini-wifi-bluetooth-modul/)).
+- **Wi-Fi on our board of the expensive version as well:** two radios and two antennas for one
+  phone. The ROCK passes the values of our board on.
+- **A wireless module with a printed antenna:** it has to stand clear of metal, and our board lies
+  between the motors, the lift and the cells. With a connector the antenna sits in the cab.
+- **The ESP32-C3 Super Mini for the wireless:** cheaper, but the shop itself calls its signal weak
+  ([LaskaKit](https://www.laskakit.cz/en/esp32-c3-super-mini-wifi-bluetooth-modul/)).
 - **A ring of 16 line sensors under the cheaper versions:** the four strips of the expensive one do
   the same, and the board and the program stay one.
 

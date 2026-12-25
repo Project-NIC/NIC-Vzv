@@ -32,11 +32,12 @@ the front axle is at y = 17.
 | `kamera`, `kamera_csi`, `dalkomer`, `cidla_cary`, `spinac` | cameras, rangefinder, line sensors, switch |
 | `tlacitko`, `tlacitko_start` | stop button, start button |
 | `majak`, `svetlo`, `modre_svetlo` | beacon, headlight, blue light for backing |
+| `antena` | the Wi-Fi antenna, inside the cab |
 
 **One base for all.** `python3 cheaper.py cheap FOLDER` or `middle FOLDER` copies the parts, leaves
-out the computer and the cameras and adds the eyes of that version: bumpers and corners with
-rangefinders for the [cheap](../cheap/README.md) one, a hat with eight lasers for the
-[middle](../middle/README.md) one.
+out the computer and the cameras and adds the wireless module and the eyes of that version: bumpers
+and corners with rangefinders for the [cheap](../cheap/README.md) one, a hat with eight lasers for
+the [middle](../middle/README.md) one.
 
 **The computer has its connectors to the back,** because only between the cells is there room for
 the plugs of the two front cameras. They go into its two USB 2.0 ports, each on a bus of its own

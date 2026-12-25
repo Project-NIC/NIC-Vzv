@@ -14,7 +14,7 @@ tightest turn that keeps both front wheels going forward: double wheel at 51 deg
 | lights and beacon, 0.5 A at 5 V, 90 % | 0.5 |
 | the board and its sensors, 1 A at 3.3 V, 90 % | 0.7 |
 | **together** | **14.8** |
-| without the ROCK | 7.6 |
+| without the ROCK, with the wireless module of 0.335 A at 5 V, 90 % | 8.0 |
 | the cells give for good | 15.0 |
 
 converter for the ROCK, 12 V, 2.2 uH, 500 kHz: peak 8.5 A in its switch
@@ -22,15 +22,15 @@ battery: 96 Wh, 3.8 h at 25 W, 12.0 h at 8 W
 
 | version | cans | lift, mm | mass, kg | tips when braking at | weight on the double wheel |
 |---|---|---|---|---|---|
-| expensive | 0 | 0 | 2.16 | 0.53 g | 37 % |
+| expensive | 0 | 0 | 2.17 | 0.53 g | 37 % |
 | expensive | 1 | 10 | 2.33 | 0.43 g | 29 % |
-| expensive | 2 | 10 | 2.49 | 0.29 g | 19 % |
-| expensive | 2 | 65 | 2.49 | 0.25 g | 19 % |
-| middle | 0 | 0 | 2.02 | 0.55 g | 39 % |
+| expensive | 2 | 10 | 2.50 | 0.29 g | 19 % |
+| expensive | 2 | 65 | 2.50 | 0.25 g | 19 % |
+| middle | 0 | 0 | 2.03 | 0.55 g | 39 % |
 | middle | 1 | 10 | 2.19 | 0.44 g | 31 % |
-| middle | 2 | 10 | 2.35 | 0.30 g | 20 % |
-| middle | 2 | 65 | 2.35 | 0.26 g | 20 % |
-| cheap | 0 | 0 | 1.96 | 0.63 g | 39 % |
+| middle | 2 | 10 | 2.36 | 0.30 g | 20 % |
+| middle | 2 | 65 | 2.36 | 0.26 g | 20 % |
+| cheap | 0 | 0 | 1.97 | 0.63 g | 39 % |
 | cheap | 1 | 10 | 2.13 | 0.50 g | 31 % |
-| cheap | 2 | 10 | 2.29 | 0.33 g | 20 % |
-| cheap | 2 | 65 | 2.29 | 0.28 g | 20 % |
+| cheap | 2 | 10 | 2.30 | 0.33 g | 20 % |
+| cheap | 2 | 65 | 2.30 | 0.28 g | 20 % |

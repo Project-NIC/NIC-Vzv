@@ -40,7 +40,7 @@ therefore cannot throw the robot off the line.
                                                      |     +--> driver --> lift motor
     16 line sensors, rangefinders or lasers,         |     +--> 3.3/5 V --> steering servo
     gyroscope, start, 4 switches, battery -----------+
-    wireless module, out in a match <---- UART ------+
+    wireless module, where no ROCK is <--- UART -----+
 
     drive enable: STM32 --> stop, contact 2 (closed) --> 3 drivers awake + the servo's 5 V on
 
@@ -109,7 +109,7 @@ versions; the middle one leaves the high one out.
 | 10 kHz | read the 16 line sensors; note the time when each one meets a line |
 | 1 kHz | speed of both wheels, line following, limits of acceleration |
 | 50 Hz | new angle for the servo |
-| 100 Hz | report to the ROCK and to a phone, when they are there |
+| 100 Hz | report to the ROCK or to the wireless module, whichever is there |
 | 15 to 30 Hz | read the rangefinders or the lasers |
 | 10 Hz | battery: cells, current, temperature |
 | at once | stop, driver fault, lift switches |
@@ -172,19 +172,32 @@ plays as the cheap version does, with fewer eyes.
 For tuning without a cable and for driving from a phone at a show. **Never in a match:** the
 [rules](../REQUIREMENTS.md#what-the-rules-ask) allow no connection from outside.
 
-- **Our board** has a socket for a small module with an ESP32-C3. It gets 5 V and a serial line of
-  its own, so the wire to the ROCK stays as it is. The module carries the same frames as
-  [the link](#the-link) between the STM32 and the phone and decides nothing.
-- **The ROCK 5T** has Wi-Fi on board
-  ([Radxa](https://docs.radxa.com/en/rock5/rock5t/getting-started/introduction)). It shows what a
-  serial line is too slow for: the pictures and what it has found in them.
-- **Each board answers for itself.** When one falls silent, the other is still seen.
-- **The phone needs only a browser.** Both boards join a Wi-Fi network they know, for example the
+**Every robot has one Wi-Fi and one antenna:**
+
+| | cheap, middle | expensive |
+|---|---|---|
+| Wi-Fi | a module plugged into our board | the ROCK 5T's own ([Radxa](https://docs.radxa.com/en/rock5/rock5t/getting-started/introduction)) |
+| the antenna goes into | the module | the ROCK, one of its two connectors ([CNX Software](https://www.cnx-software.com/2025/02/10/radxa-rock-5t-sbc-packs-rock-5-itx-mini-itx-motherboards-features-onto-a-110x80mm-pcb/)) |
+| the phone gets | what the board knows | the same, and the pictures with what was found in them |
+| before a match | the module is pulled out | it is switched off |
+
+- **The module** with an ESP32-C3 gets 5 V and a serial line of its own. It carries the same frames
+  as [the link](#the-link) between the STM32 and the phone and decides nothing.
+- **The ROCK** hands the frames on between the phone and the STM32, by the same link as its own
+  orders. When it falls silent, the phone sees nothing.
+- **The socket** is in the middle of our board. Without a ROCK the 60 mm between the board and the
+  hood are free, under a ROCK it stays empty. The hood has to come off to pull the module out.
+- **The antenna** is stuck inside the cab, halfway up its right rear post, in every version. Around
+  it is plastic; the motors, the lift and the cells are farther away. Its wire goes through the hole
+  in the hood. From the module it takes about 17 cm by the model; the wire has 27 cm, so the hood
+  can be lifted.
+- **The phone needs only a browser.** The robot joins a Wi-Fi network it knows, for example the
   phone's own. When the module finds none, it makes one, with a password.
 - **Driving from the phone:** after 200 ms of silence the robot brakes and stays standing; it does
-  not go on alone. The stop is the button on the roof, not the phone.
-- **Before a match** the module is pulled out of its socket and the ROCK's Wi-Fi switched off. After
-  a start by the button the STM32 takes no orders from this line anyway.
+  not go on alone, even when it is the ROCK that fell silent. The stop is the button on the roof,
+  not the phone.
+- **After a start by the button** the STM32 takes no orders from the module and no *drive* from the
+  ROCK.
 
 ## States
 
@@ -200,7 +213,7 @@ For tuning without a cable and for driving from a phone at a show. **Never in a 
 |---|---|
 | stop pressed | the drivers are already off; it forgets the step |
 | ROCK silent for 200 ms | brakes, then goes on alone |
-| phone silent for 200 ms while it drives | brakes and stays standing |
+| phone, or the ROCK between them, silent for 200 ms while the phone drives | brakes and stays standing |
 | driver fault | stops that motor, reports which one |
 | pushing against something | stops, backs away one crossing, reports |
 | line lost | brakes, reports the last good crossing |
@@ -217,7 +230,7 @@ For tuning without a cable and for driving from a phone at a show. **Never in a 
 | LSM6DSV16X | SPI, its interrupt on PE5 | ST DS13510 Rev 4 |
 | servo MG90S | 5 V, at least 2 A, switched by the stop button; the signal through a translator to 5 V | no maker's sheet in hand |
 | stop button | two contacts, both closed when released; only small currents flow through it | |
-| module with an ESP32-C3 | plugged in by a row of 8 pins; used are its VCC on 5 V (it bears 3.5 to 5.5 V), GND, RX on PD8 and TX on PD9, 3.3 V levels. It takes 0.35 A at the most, when it sends | [LaskaKit](https://www.laskakit.cz/laskakit-microesp/); [ESP32-C3-MINI-1 datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf) v2.3, table 6-4 |
+| module XIAO ESP32C3 | not with a ROCK. Plugged in by two rows of 7 pins; used are 5V, through a diode as Seeed asks, GND, D2 as RX on PD8 and D3 as TX on PD9, 3.3 V levels. Its pin TX stays free: the chip writes messages there when it starts. It takes 0.335 A at the most, when it sends | [Seeed](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/); [ESP32-C3 datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf) v2.5, 3.2 and table 5-7 |
 
 ## Beeper and lights
 
@@ -243,6 +256,6 @@ A pressed stop button does not switch the lights off.
 - The current of the rangefinders and the lasers from 3.3 V.
 - The motors' pull at this gear and their blocked current; the shops do not state them.
 - How long the STM32 waits for the ROCK before it goes on alone.
-- **Wireless:** where the socket is, so that the module can be pulled out and has no metal around;
-  whether the ROCK's Wi-Fi needs an antenna to be bought.
+- **Wireless:** whether the wire of the ROCK's antenna reaches the cab and whether one antenna is
+  enough for it; how the hood is held, for it comes off with every pull of the module.
 - The times 50 ms and 200 ms and the braking 0.2 g are first values, to be tuned.

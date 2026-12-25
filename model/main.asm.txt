@@ -40,6 +40,9 @@ assembly "VZV" {
   joint j_zadni_kolo_l = fixed(zadni_vidlice.left, zadni_kolo_l.axle, same_way: true)
   joint j_tlacitko = fixed(podvozek.o, tlacitko.o, same_way: true)
   joint j_tlacitko_start = fixed(podvozek.o, tlacitko_start.o, same_way: true)
+  // Jedna anténa: patří k počítači, bez něj k modulu na naší desce.
+  use antena = part("antena.part")
+  joint j_antena = fixed(podvozek.o, antena.o, same_way: true)
   // Světla: maják na střeše, bílá dopředu, modrý proužek na zem dozadu.
   use majak = part("majak.part")
   joint j_majak = fixed(podvozek.o, majak.o, same_way: true)

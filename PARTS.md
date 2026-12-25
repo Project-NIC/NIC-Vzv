@@ -54,7 +54,7 @@ gear, so the pull is still to be measured.
 | connector for the charger | on the right side of the body | open | |
 
 **The cells are switched off at 2.8 V each.** Just before that, with everything at its most, the
-expensive version takes 14.8 A and the others 7.6 A ([`calc/`](calc/RESULTS.md)). The cells give
+expensive version takes 14.8 A and the others 8.0 A ([`calc/`](calc/RESULTS.md)). The cells give
 15 A for good; lower, the same power would need more. The expensive version has almost no reserve
 here; the [FC4680P](https://www.batterydesign.net/byd-fc4680p/) for 45 A has the same size.
 
@@ -88,9 +88,15 @@ out of the field.
 
 | part | for | price | from |
 |---|---|---|---|
-| plug-in module with an ESP32-C3, microESP-C3 | tuning and driving from a phone; out in a match | 298 CZK | [LaskaKit](https://www.laskakit.cz/laskakit-microesp/) |
+| plug-in module Seeed XIAO ESP32C3 | tuning and driving the two cheaper ones from a phone; out in a match | 239 CZK | [Rotorama](https://www.rotorama.cz/product/seeed-studio-xiao-esp32c3) |
+| flat antenna 45 × 10 mm, wire 27 cm, IPEX1 | for the module | 19 CZK | [LaskaKit](https://www.laskakit.cz/wifi-45x10mm-antena-2-4g--5db-u-fl--ipex1--konektor/) |
+| antenna of the ROCK 5T | the same on the expensive one, by the ROCK's own Wi-Fi | in its package | [Radxa](https://docs.radxa.com/en/rock5/rock5t/getting-started/quick-start) |
 
-The ROCK 5T of the expensive version has Wi-Fi on board as well.
+Every robot has one Wi-Fi and one antenna; what goes where is on the
+[board's page](board/README.md#wireless). An antenna comes with the module too, but its wire is 8 cm
+long ([Seeed](https://files.seeedstudio.com/318020748/Res/318020748_M01-0601770R0A_Datasheet.pdf))
+and does not reach the cab. Radxa's list of what is in the package calls the board ROCK 5B+, so the
+shop has to be asked about the ROCK's antenna.
 
 ### The body
 
@@ -123,4 +129,5 @@ against the cans. All of it is in [`model/`](model/README.md).
 | expensive | 2 735 CZK | 6 640–11 020 CZK | **11 000–15 000 CZK** |
 
 The rest is an estimate: the board and its small parts, the supplies, the gyroscope, the printing
-and everything marked open. The charger, the wireless module and the postage are not in it.
+and everything marked open. The charger, the wireless module with its antenna and the postage are
+not in it.
