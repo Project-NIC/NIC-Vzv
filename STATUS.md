@@ -22,15 +22,17 @@ nothing built.
 - the main parts, the battery and its protection among them ([`PARTS.md`](PARTS.md)),
 - the pins of the STM32 and the logic of the board ([`board/`](board/README.md)),
 - what the programs do ([`program/`](program/README.md)),
-- how many cans a match gives on paper ([`sim/`](sim/sim.py)).
+- how many cans a match gives on paper ([`sim/`](sim/sim.py)),
+- what the rules of 2026 ask, read whole ([`REQUIREMENTS.md`](REQUIREMENTS.md)).
 
 ## What is open
 
 - **The can:** the diameter of its body and of its rim, measured on a real one. The rails have about
   1 mm on each side. Whether it has a paper label or is shiny decides how the lasers see it.
-- **The rules:** the whole document, above all the home lines, the end of a match and the opponent's
-  cans.
-- **The cab** is mostly open and the rules want a solid body; it may have to be closed.
+- **What the rules want and the model does not have:** a free place of 10 × 7 cm for a sticker on
+  the top side, a cab that is not see-through, rails without sharp ends. Whether the small stop
+  button is big enough for the referee. The numbers are in
+  [`REQUIREMENTS.md`](REQUIREMENTS.md#the-robot).
 - **The power side of the board:** its circuit, and how long the battery's protection bears more
   than the 15 A the cells give for good; the expensive version comes within 0.2 A of it.
 - **The wires in the body** and the fuse at the cells are not in the model.

@@ -150,5 +150,5 @@ The opponent lifts the full way in all rows.
   place of 6 to 6.
 - **Alone it always gets all 12,** except for the slow robot with the full lift.
 - **What the simulator leaves out:** the robots do not stand in each other's way, the robot always
-  knows where the cans are, none is dropped. A real match will be worse, most of all for the two
-  cheaper versions, which see less far.
+  knows where the cans are, none is dropped and none is taken from a home line. A real match will be
+  worse, most of all for the two cheaper versions, which see less far.

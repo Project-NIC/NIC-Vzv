@@ -92,7 +92,7 @@ Stránky jsou anglicky.
 | naše deska | čipy, všechny piny, logika | zapojení a výkres |
 | programy | popsané část po části; simulátor hraje celé zápasy | samotné programy |
 | výpočty | váha, převážení, baterie | jakékoli měření, nic není postavené |
-| soutěž | pravidla podle výňatků z webu | celá pravidla a změřená plechovka; rozhodnou o kabině a vidlici |
+| soutěž | celá pravidla 2026, v tabulce vedle toho, co VZV má | místo na nálepku na střeše, jestli stačí malé stop tlačítko, otevřená kabina; změřená plechovka kvůli vidlici |
 
 Podrobněji je to ve [`STATUS.md`](STATUS.md).
 

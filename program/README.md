@@ -127,9 +127,6 @@ the back.
 
 ## Open
 
-- The rules in full: which lines are home (columns A and G are expected, the robots start there),
-  whether the robot must stop by itself after 3 minutes, and whether cans that the opponent has
-  already brought home may be taken.
 - How a touch is recognised: by the gyroscope, or by wheels that turn slower than they should.
 - Two CSI cameras of one kind running at the same time.
 - The photos for the network.

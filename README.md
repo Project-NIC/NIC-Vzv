@@ -92,7 +92,7 @@ mistakes.
 | our board | the chips, every pin, the logic | the circuit and the drawing |
 | programs | described part by part; a simulator plays whole matches | the programs themselves |
 | sums | weight, tipping, battery | every measurement, for nothing is built |
-| the contest | the rules as far as excerpts on the web go | the whole rules and a measured can; they decide the cab and the fork |
+| the contest | the whole rules of 2026, in a table beside what VZV has | a place for the sticker on the roof, whether the small stop button is enough, the open cab; a measured can for the fork |
 
 More of it is in [`STATUS.md`](STATUS.md).
 
