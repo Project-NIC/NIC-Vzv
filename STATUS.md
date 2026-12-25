@@ -35,8 +35,8 @@ nothing built.
 - **The board's size:** 120 × 28 mm is an estimate until it is drawn.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
 - **The beeper, the lights and the beacon:** their parts; the beeper is not in the model.
-- **The middle version** ([`middle/`](middle/README.md)) is only an idea on paper.
-- **The cheap version** ([`cheap/`](cheap/README.md)) is only an idea on paper; first its
+- **The middle version** ([`middle/`](middle/README.md)) is an idea on paper with a rough model.
+- **The cheap version** ([`cheap/`](cheap/README.md)) is an idea on paper with a rough model; first its
   rangefinders have to be tried.
 
 ## What awaits measurement

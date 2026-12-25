@@ -29,6 +29,9 @@ the front axle is at y = 17.
 | `tlacitko`, `tlacitko_start` | stop button, start button |
 | `majak`, `svetlo`, `modre_svetlo` | beacon, headlight, blue light for backing |
 
+The [cheap](../cheap/README.md) and the [middle](../middle/README.md) version share one chassis, and
+[`small.py`](small.py) writes the files of either: `python3 small.py cheap FOLDER`.
+
 The robot is 295 mm long, 205 mm wide and 249 mm high with the lift down. Printed parts are counted
 as solid, so the real robot will be lighter. Bought parts are simple shapes; a note `rough` in a
 file marks a size that is an estimate. Neither the strength nor the tipping has been tried on the

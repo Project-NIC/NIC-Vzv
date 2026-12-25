@@ -10,7 +10,16 @@
 
 ---
 
-> ⚠️ An idea worked out on paper. Nothing is modelled, drawn or built.
+> ⚠️ An idea worked out on paper, with a rough model for its shape. Nothing is drawn or built.
+
+<div align="center">
+
+<img src="../pictures/VZV-cheap.png" width="600" alt="The cheap VZV from four sides"/>
+
+</div>
+
+The model is 278 mm long, 204 mm wide and 227 mm high, the two cans in its pocket not counted. The
+sizes of the bought parts are estimates. [`model/small.py`](../model/small.py) writes it.
 
 The big VZV sees the whole field and plans ahead. The cheap one knows only what stands around it,
 and finds its cans while it drives. It takes about 2 500 CZK in place of 10 000 to 15 000.
@@ -136,6 +145,8 @@ times are the best that could be, not a forecast.
 
 ## Open
 
+- A can in the pocket stands before the front low rangefinder. It shows that the pocket is loaded,
+  but what is low straight ahead is then not seen.
 - **Whether the low rangefinders see the floor** in place of a can, and how far they can be trusted.
   This decides the whole version and is to be tried first.
 - Whether 16 of them close together disturb each other.

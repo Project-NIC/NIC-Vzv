@@ -11,7 +11,16 @@ map.**
 
 ---
 
-> ⚠️ An idea worked out on paper. Nothing is modelled, drawn or built.
+> ⚠️ An idea worked out on paper, with a rough model for its shape. Nothing is drawn or built.
+
+<div align="center">
+
+<img src="../pictures/VZV-middle.png" width="600" alt="The middle VZV from four sides"/>
+
+</div>
+
+The model is 284 mm long, 204 mm wide and 272 mm high, the two cans in its pocket not counted. The
+sizes of the bought parts are estimates. [`model/small.py`](../model/small.py) writes it.
 
 It drives, pushes the cans and is powered as the [cheap version](../cheap/README.md), with the same
 chip and the same ring of line sensors. Only its eyes are different. It has no camera and no
