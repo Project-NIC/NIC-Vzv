@@ -123,5 +123,4 @@ against the cans. All of it is in [`model/`](model/README.md).
 | expensive | 2 735 CZK | 6 640–11 020 CZK | **11 000–15 000 CZK** |
 
 The rest is an estimate: the board and its small parts, the supplies, the gyroscope, the printing
-and everything marked open. The charger, the wireless module and the
-postage are not in it.
+and everything marked open. The charger, the wireless module and the postage are not in it.
