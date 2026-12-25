@@ -2,7 +2,7 @@
 
 # Contributing
 
-**How a change comes into VZV.**
+**How a change comes into NIC-VZV.**
 
 ↑ [NIC-VZV](README.md)
 
@@ -10,7 +10,7 @@
 
 ---
 
-VZV is a concept, and its pages are the design. A change is welcome: open an issue with what you
+NIC-VZV is a concept, and its pages are the design. A change is welcome: open an issue with what you
 found, or a pull request against `main`. It is read, and taken in with credit in its commit.
 
 ## What helps most
