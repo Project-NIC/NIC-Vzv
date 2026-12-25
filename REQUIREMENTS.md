@@ -44,21 +44,22 @@ line checked against it.**
 
 ## What we ask
 
-The beeper, the lights and the beacon belong to every version: a forklift has them.
+It holds for every version. The beeper, the lights and the beacon belong to them all: a forklift has
+them.
 
 | | value | how we know |
 |---|---|---|
 | cans carried at once | 2 | tried on the real cans |
 | speed | 0.44 m/s | measured over two squares |
 | stop from full speed | 5 cm, nothing tips over, two cans up | tried on a tilted board, then driving |
-| sight | all around the robot, no gap | a can carried around the robot is seen all the time |
+| sight | all around the robot; the cheap version may have gaps of 5 degrees | a can carried around the robot is seen all the time |
 | line and crossing | none missed in 100 crossings | counted from the record |
 | stop button | motors and servo without power in any state of the programs | tried with the programs stopped |
-| computer silent | the robot brakes and lets the motors go within 0.2 s | the USB cable pulled out while driving |
-| battery | a whole day of matches with charging between them | about 1.7 h at 25 W, computed |
+| computer silent, the big version | the robot brakes within 0.2 s and goes on alone | the cable to the computer pulled out while driving |
+| battery | a whole day of matches with charging between them | about 1.5 h at 25 W, computed |
 | backing | beeps all the time it goes backwards | heard over a talking hall |
 | light at the back | a blue stripe on the floor about 50 cm behind, seen before the robot comes | seen in a lit hall |
 | light in front | white | seen in a lit hall |
 | orange beacon on the roof | runs while the robot may move by itself | stops with the stop button |
 | touching the opponent | stops and backs away by itself | tried against a dummy robot |
-| size | 29.5 × 20.5 × 25 cm, lift down | from the model |
+| size | the longest version 29.7 × 20.5 cm, the highest 27.2 cm, lift down | from the model |

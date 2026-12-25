@@ -12,40 +12,53 @@
 
 ## In one paragraph
 
-VZV is a small forklift. Four cameras look all around, a computer keeps a map of the field and picks
-the cans worth the drive, and a small controller drives along the lines, crossing by crossing. The
-fork slides around a can, two rails lift it under its top rim, and it holds two cans one behind the
-other. Nothing grips, so nothing has to close, and the cans are put down by lowering the fork.
+VZV is a small forklift. It drives along the lines, crossing by crossing, keeps a map of the field
+and picks the cans worth the drive. The fork slides around a can, two rails lift it under its top
+rim, and it holds two cans one behind the other. Nothing grips, so nothing has to close, and the
+cans are put down by lowering the fork.
 
-## The blocks
+## One base, three pairs of eyes
+
+**The chassis, the body, the wheels, the lift, the battery, the board and its program are the same
+in all versions.** They differ in what they see by and who decides:
+
+| | cheap | middle | big |
+|---|---|---|---|
+| sees by | 16 rangefinders | 8 lasers of 64 zones, 4 rangefinders | 4 cameras, 5 rangefinders |
+| decides | the STM32 | the STM32 | ROCK 5T |
+| more in | [`cheap/`](cheap/README.md) | [`middle/`](middle/README.md) | this page |
 
 ```
-4 cameras ----------+
-5 rangefinders -----+--> ROCK 5T <---- USB ----> STM32 --+--> driver --> left wheel
-start, stop --------+    sees and                moves   +--> driver --> right wheel
-                         decides                 and     +--> driver --> lift
-16 line sensors, 2 encoders, gyroscope --------> guards  +--> servo ---> rear wheel
-4 switches, battery protection ---------------->
+the big one only:
+4 cameras, stop -----> ROCK 5T <---- UART ---> STM32 --+--> driver --> left wheel
+                       sees and                moves   +--> driver --> right wheel
+                       decides                 and     +--> driver --> lift
+                                               guards  +--> servo ---> rear wheel
+16 line sensors, eyes of the version, gyroscope, ^
+start, stop, 4 switches, battery ----------------+
 ```
 
-- **The computer (ROCK 5T)** finds the cans, plans and gives whole steps: "forward two crossings".
-  Its program is in [`program/`](program/README.md).
-- **The controller (STM32H562)** carries a step out alone and answers when it is done. It keeps to
-  the line, runs the motors and guards the robot. It is on our own board, in
-  [`board/`](board/README.md).
+- **The controller (STM32H562)** keeps to the line, runs the motors and guards the robot. It is on
+  our own board, in [`board/`](board/README.md). Without a computer it also plans.
+- **The computer (ROCK 5T)** of the big one finds the cans, plans and gives whole steps: "forward
+  two crossings". The controller carries a step out alone and answers when it is done. Its program
+  is in [`program/`](program/README.md).
 
-A delay in the computer costs time, never the line.
+A delay in the computer costs time, never the line. When it falls silent, the controller goes on
+alone.
 
 ## Where it is
 
 1. **The line sensors:** 5 in front, 3 at the back, 4 on each side. The front and back ones keep the
    robot on its line. Every cross line passes under them one after another; the times give the place
    along the line and the heading. The side ones see a line beside the robot and help when turning.
-2. **The encoders** measure the way between two crossings and start again at each one.
+2. **Between two crossings** the robot knows its speed from the times of the last line and the
+   voltage it gives the motors. The next line corrects it.
 3. **The gyroscope** measures a turn, the lines correct it.
-4. **The cameras** see several lines and crossings at once and check the whole.
+4. **The cameras or the lasers** see lines around the robot and check the whole; the rangefinders of
+   the cheap one do not see them.
 
-## What it sees
+## What the big one sees
 
 Two cameras look back from the roof, two look forward from the top of the lift and go up with it, so
 that raised cans do not hide the view. Each sees 120 degrees across the diagonal; together they
@@ -57,8 +70,8 @@ left, right and back.
 
 ## How it moves
 
-- **Two front wheels, each with its own motor.** In a bend they turn at different speeds, so no
-  differential gear is needed.
+- **Two front wheels, each with its own plain DC motor.** In a bend they turn at different speeds,
+  so no differential gear is needed.
 - **A double wheel at the back,** two small wheels with rubber tyres side by side on one pivot,
   turned by one servo. It is not driven. Each of the two turns freely: when the servo turns them on
   a standing robot they roll against each other, and in a turn on the spot neither slides.
@@ -67,7 +80,8 @@ left, right and back.
 
 ## How it lifts
 
-A motor turns a screw, the screw moves the carriage with the fork and the front cameras. The screw
+A motor turns a screw, the screw moves the carriage with the fork; in the big one
+the front cameras go up with it. The screw
 holds the load by itself. Three switches mark the heights:
 
 | height | for |
@@ -84,10 +98,22 @@ second. A trip for two cans has four moves of the lift, so it saves 11 s.
 [`calc/sums.py`](calc/sums.py) gives the numbers on these pages, its output is in
 [`calc/RESULTS.md`](calc/RESULTS.md). The weights come from the model and are partly estimates.
 
+| version | cans | lift, mm | mass, kg | tips when braking at | weight on the double wheel |
+|---|---|---|---|---|---|
+| big | 0 | 0 | 2.70 | 0.51 g | 32 % |
+| big | 2 | 10 | 3.03 | 0.29 g | 18 % |
+| big | 2 | 65 | 3.03 | 0.24 g | 18 % |
+| middle | 0 | 0 | 2.57 | 0.51 g | 34 % |
+| middle | 2 | 10 | 2.90 | 0.29 g | 19 % |
+| middle | 2 | 65 | 2.90 | 0.25 g | 19 % |
+| cheap | 0 | 0 | 2.48 | 0.59 g | 33 % |
+| cheap | 2 | 10 | 2.81 | 0.33 g | 18 % |
+| cheap | 2 | 65 | 2.81 | 0.27 g | 18 % |
+
 - At full speed the robot stops in 5 cm at 0.2 g.
-- Two cans at 65 mm tip it at 0.24 g, at 10 mm at 0.28 g. Braking is therefore held to 0.2 g, and
+- Two cans at 65 mm tip it at 0.24 g, at 10 mm at 0.29 g. Braking is therefore held to 0.2 g, and
   the robot carries low.
-- A 15 mm line passes under a sensor in 34 ms, which is 339 samples.
+- A 15 mm line passes under a sensor in 34 ms, which is 341 samples.
 
 ## How many cans in a match
 
@@ -115,5 +141,6 @@ The opponent lifts the full way in all rows.
 - **The low lift is worth two cans** against an opponent that drives as well as we do: 8 to 4 in
   place of 6 to 6.
 - **Alone it always gets all 12,** except for the slow robot with the full lift.
-- **What the simulator leaves out:** the robots do not stand in each other's way, the cameras always
-  see right, no can is dropped. A real match will be worse.
+- **What the simulator leaves out:** the robots do not stand in each other's way, the robot always
+  knows where the cans are, none is dropped. A real match will be worse, most of all for the two
+  smaller versions, which see less far.

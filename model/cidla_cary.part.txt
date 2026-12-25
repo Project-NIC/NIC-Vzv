@@ -8,10 +8,13 @@ part "Lišta čidel čáry" {
   param n: count = 5 in 3..5 "Počet čidel"
   // rough: čidlo 10 x 6 x 7 mm, deska je odhad.
   let half = (n - 1) * 8 mm
-  sketch plan on xy(-3 mm) { outline = rect(2 * half + 14 mm, 10 mm, corner: 1 mm) }
+  sketch plan on xy(-5.9 mm) { outline = rect(2 * half + 14 mm, 10 mm, corner: 1 mm) }
   board = extrude(plan, 3 mm)
-  sketch eye_plan on xy(-3 mm) { outline = repeat(rect(10.2 mm, 5.8 mm), at: row(from: [-half, 0], to: [half, 0], count: n)) }
+  sketch eye_plan on xy(-5.9 mm) { outline = repeat(rect(10.2 mm, 5.8 mm), at: row(from: [-half, 0], to: [half, 0], count: n)) }
   sensors = extrude(eye_plan, 7 mm, down: true)
+  // Rozpěrky: čidlo je 3 mm nad zemí, nejlíp vidí z 2,5 mm.
+  sketch leg_plan on xy(-3 mm) { outline = repeat(rect(4 mm, 8 mm), at: [[-half - 4 mm, 0], [half + 4 mm, 0]]) }
+  legs = extrude(leg_plan, 3 mm)
   frame top_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Pro zrcadlenou kopii.

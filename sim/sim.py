@@ -8,7 +8,7 @@ import argparse, heapq, math, random, statistics
 from multiprocessing import Pool
 
 N, CELL = 7, 0.20
-V, ACC = 0.44, 1.96            # top speed (130 rpm, 65 mm wheels), 0.2 g
+V, ACC = 0.44, 1.96            # the speed the program holds, 0.2 g
 HALF_TRACK = 0.088             # half the distance of the front wheels
 SERVO = 0.30                   # rear wheel to 90 degrees, with a reserve
 SETTLE = 0.20                  # finding the line after a turn
@@ -168,22 +168,14 @@ def table(rows, n):
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("-n", type=int, default=100)
-    a.add_argument("--cheap", type=float, metavar="SPEED",
-                   help="the cheap version: cans pushed, top speed in m/s")
     a = a.parse_args()
     n = a.n
-    if a.cheap:
-        V = a.cheap
-        print("| speed, m/s | our times | our cans, mean | fewest | theirs, mean | our last, s |")
-        print("|---|---|---|---|---|---|")
-        table([(f"{V} | x {slow}", 0.0, slow, 0) for slow in (1.0, 1.5, 2.0)], n)
-    else:
-        print(f"a turn by 90 degrees {turn(1):.1f} s, two squares {drive(.4):.1f} s,"
-              f" {n} matches each")
-        print()
-        print("| lift, mm | our times | opponent | our cans, mean | fewest | theirs, mean |"
-              " our last, s |")
-        print("|---|---|---|---|---|---|---|")
-        names = {0: "none", 1: "as quick as ours at best", 2: "half as quick"}
-        table([(f"{lift * 1000:.0f} | x {slow} | {names[opp]}", lift, slow, opp)
-               for opp in (0, 1, 2) for lift in (0.065, 0.010) for slow in (1.0, 1.5)], n)
+    print(f"a turn by 90 degrees {turn(1):.1f} s, two squares {drive(.4):.1f} s,"
+          f" {n} matches each")
+    print()
+    print("| lift, mm | our times | opponent | our cans, mean | fewest | theirs, mean |"
+          " our last, s |")
+    print("|---|---|---|---|---|---|---|")
+    names = {0: "none", 1: "as quick as ours at best", 2: "half as quick"}
+    table([(f"{lift * 1000:.0f} | x {slow} | {names[opp]}", lift, slow, opp)
+           for opp in (0, 1, 2) for lift in (0.065, 0.010) for slow in (1.0, 1.5)], n)

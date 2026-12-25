@@ -10,16 +10,17 @@
 
 ---
 
-One program runs on the ROCK 5T, it sees and decides. The other runs on the STM32, it drives and
-guards. The pins, the pace and the link between them are on the [board's page](../board/README.md),
-what a match asks for in [`REQUIREMENTS.md`](../REQUIREMENTS.md).
+The program on the STM32 drives and guards, and plays the match alone in the two smaller versions.
+In the big one a second program on the ROCK 5T sees and decides for it. The pins, the pace and the
+link between them are on the [board's page](../board/README.md), what a match asks for in
+[`REQUIREMENTS.md`](../REQUIREMENTS.md).
 
 Nothing of this is written yet except the [simulator](../sim/sim.py).
 
 The field looks the same from both ends. The program on the ROCK therefore calls its own start
 "home" and does not need to know whether it stands at A4 or G4.
 
-## The program on the ROCK
+## The program on the ROCK, only in the big version
 
 Linux, Python; the heavy work is done by the chip's video decoder and its neural unit.
 
@@ -27,7 +28,7 @@ Linux, Python; the heavy work is done by the chip's video decoder and its neural
 |---|---|---|
 | `cameras` | takes pictures from 2 CSI and 2 USB cameras, each with its time | 30/s |
 | `detect` | finds cans, the opponent and lines in a picture | 10/s from each camera |
-| `range` | reads the 5 rangefinders | 20/s |
+| `range` | takes the 5 rangefinders from the STM32 | 20/s |
 | `map` | keeps what stands on each crossing, how sure it is and how old it is | with every new picture |
 | `plan` | chooses the next step | when a step ends or the map changes |
 | `link` | sends steps to the STM32, receives its state | at least every 50 ms |
@@ -69,24 +70,30 @@ way home is counted the whole match, so it always knows when to turn back.
 
 ## The program on the STM32
 
-C, without an operating system: a few interrupts and one main loop.
+C, without an operating system: a few interrupts and one main loop. It is the same in all versions;
+at the start it finds out which eyes are fitted and whether a ROCK speaks.
 
 | part | job |
 |---|---|
 | `sense` | the ADC fills a buffer by itself; notes the time when each line sensor meets a line |
 | `wheels` | speed of both wheels, limits of acceleration |
 | `line` | keeps the robot on the line, joins the sensors with the gyroscope |
+| `eyes` | reads the rangefinders or the lasers, whichever are fitted |
+| `map`, `plan` | the same work as on the ROCK, in small: what stands on each crossing and which can comes next. They rest while a ROCK gives the orders |
 | `steer` | the angle of the rear wheel, waits until the servo gets there |
 | `lift` | up and down by the switches, with a time limit |
 | `step` | carries out one step from the ROCK and says when it is done |
 | `battery` | sets up the battery protection, counts the charge |
+| `lights` | beeper, blue stripe, headlights, beacon |
 | `guard` | stop button, silence of the ROCK, driver faults, a push against something; it has the last word |
-| `link` | frames over USB |
+| `link` | frames over the serial line |
 
-A watchdog in the chip restarts the program when it hangs. The drivers stay asleep until the ROCK
-gives a new start.
+A watchdog in the chip restarts the program when it hangs. The drivers stay asleep until a new
+start comes.
 
 ## One can, step by step
+
+In the big version; in the others the STM32 gives itself the same steps.
 
 1. The ROCK sees a can two crossings ahead and one to the right. It sends "forward 2 crossings".
 2. The STM32 drives, meets two cross lines and reports "done".

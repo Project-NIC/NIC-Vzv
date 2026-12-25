@@ -10,31 +10,36 @@
 
 ---
 
-One board of our own, about 120 × 28 mm, carries the STM32, the three motor drivers, the gyroscope,
-the battery's protection and the supplies. This page covers its logic. The power side is chosen, see
+One board of our own, about 120 × 40 mm, the same in all three versions. It carries the STM32, the
+three motor drivers, the gyroscope, the battery's protection and the supplies. A version only leaves
+some parts and connectors empty. This page covers its logic. The power side is chosen, see
 [`PARTS.md`](../PARTS.md), its circuit is not drawn yet.
 
-## Who does what
+## One program, with or without a computer
 
-| | ROCK 5T | STM32H562VGT6 |
+**The STM32 can play the whole match alone.** In the cheap and the middle version it does. In the
+big one the ROCK 5T sees more and plans better, so it gives the orders and the STM32 carries them
+out. The program is the same: when frames from a ROCK come, it obeys them; when none come, it
+decides by its own eyes.
+
+| | ROCK 5T, only the big one | STM32H562VGT6 |
 |---|---|---|
-| job | sees and decides | moves and guards |
-| inputs | 4 cameras, 5 rangefinders, start button, stop button (contact 1) | 16 line sensors, 2 encoders, gyroscope, 4 switches, battery |
-| outputs | orders to the STM32 | 2 drive motors, lift motor, rear steering servo |
+| job | sees and decides | moves and guards; without a ROCK also decides |
+| inputs | 4 cameras, stop button (contact 1) | 16 line sensors, rangefinders or lasers, gyroscope, 4 switches, battery, start button |
+| outputs | orders to the STM32 | 2 drive motors, lift motor, rear steering servo, lights, beeper |
 | pace | tens of milliseconds | 0.1 to 1 ms |
 
 The ROCK gives a whole step, for example "forward two crossings". The STM32 carries it out alone,
-follows the line, counts the crossings and reports back. A delay in the ROCK or on the USB
+follows the line, counts the crossings and reports back. A delay in the ROCK or on the link
 therefore cannot throw the robot off the line.
 
 ## Blocks
 
-    4 cameras ----------+
-    5 rangefinders -----+--> ROCK 5T <---- USB ----> STM32 --+--> driver --> left motor
-    start, stop --------+                              ^     +--> driver --> right motor
-                                                       |     +--> driver --> lift motor
-    16 line sensors, 2 encoders, gyroscope,            |     +--> 3.3/5 V --> steering servo
-    4 switches, battery protection --------------------+
+    4 cameras, stop -----> ROCK 5T <---- UART ---> STM32 --+--> driver --> left motor
+                           only the big one          ^     +--> driver --> right motor
+                                                     |     +--> driver --> lift motor
+    16 line sensors, rangefinders or lasers,         |     +--> 3.3/5 V --> steering servo
+    gyroscope, start, 4 switches, battery -----------+
 
     drive enable: STM32 --> stop, contact 2 (closed) --> 3 drivers awake + the servo's 5 V on
 
@@ -43,8 +48,8 @@ program. A pull-down resistor holds them off when a wire breaks or the STM32 is 
 
 ## Pins of the STM32 (LQFP100)
 
-The chip is the STM32H562VGT6, the same in all three versions, so the base of the program is common.
-Of its 80 I/O pins this version uses 54. Each one is checked by a script against ST's datasheet
+The chip is the STM32H562VGT6. Of its 80 I/O pins the board uses 65 in every version and 11 more on
+the connector for the eyes; four are free. Each one is checked by a script against ST's datasheet
 DS14258 Rev 6, tables 14 to 16 (the package's pins and their functions).
 
 | function | pins | count | peripheral |
@@ -53,8 +58,8 @@ DS14258 Rev 6, tables 14 to 16 (the package's pins and their functions).
 | speed: left, right, lift | PA8, PA9, PA10 | 3 | TIM1 CH1–CH3 |
 | direction: left, right, lift | PD0, PD1, PD2 | 3 | output |
 | drive enable | PD3 | 1 | output, through the stop button |
-| encoder left | PD12, PD13 | 2 | TIM4 CH1, CH2 |
-| encoder right | PC6, PC7 | 2 | TIM3 CH1, CH2 |
+| encoder left, not fitted | PD12, PD13 | 2 | TIM4 CH1, CH2 |
+| encoder right, not fitted | PC6, PC7 | 2 | TIM3 CH1, CH2 |
 | steering servo | PB10 | 1 | TIM2 CH3, through a 3.3/5 V translator |
 | stop sensed behind the button | PE0 | 1 | interrupt 0 |
 | fault: left, right, lift | PE2, PE3, PE4 | 3 | interrupt 2, 3, 4 |
@@ -62,33 +67,37 @@ DS14258 Rev 6, tables 14 to 16 (the package's pins and their functions).
 | battery protection, alert | PE6 | 1 | interrupt 6 |
 | lift: down, driving height, up | PE7, PE8, PE9 | 3 | interrupt 7, 8, 9 |
 | can in the fork | PE10 | 1 | interrupt 10 |
+| rangefinders, common interrupt | PE11 | 1 | interrupt 11 |
+| start button | PC13 | 1 | interrupt 13 |
 | gyroscope LSM6DSV16X | PB12, PB13, PB14, PB15 | 4 | SPI2 |
-| battery protection BQ76922 | PB6, PB7 | 2 | I2C1 |
-| USB to the ROCK | PA11, PA12 | 2 | USB |
+| battery protection BQ41Z50 | PB6, PB7 | 2 | I2C1 |
+| rangefinders VL53L0X | PB8, PB9 | 2 | I2C4 |
+| switching on the first five of them | PD4, PD7, PD11, PD14, PD15 | 5 | output |
+| link to the ROCK | PD5, PD6 | 2 | USART2 |
+| USB for service from a PC | PA11, PA12 | 2 | USB |
 | programming and trace | PA13, PA14, PB3 | 3 | SWD, SWO |
 | beeper, blue stripe, headlights | PD8, PD9, PD10 | 3 | output |
-| beacon | PB8 | 1 | TIM16 CH1, through the translator |
+| beacon | PC8 | 1 | TIM8 CH3, through the translator |
 | status light on the board | PB2 | 1 | output |
 
-- Everything that interrupts is on port E, and the number of the pin is the number of the interrupt.
-  Every one has a line of its own.
-- The gyroscope and the battery protection are on separate buses, so a slow answer from the battery
-  does not hold the steering.
+- The number of a pin that interrupts is the number of its interrupt, and every one has a line of
+  its own.
+- The gyroscope, the battery and the rangefinders each have a bus of their own, so a slow answer
+  from one does not hold the others.
 - No crystal: the chip runs from its own oscillators, and its clock recovery system keeps the USB's
   clock right by the computer's own frames (DS14258).
 
-**The smaller versions** leave out the lift, the encoders and the battery protection,
-and use free pins for their eyes:
+### The eyes
 
-| version | function | pins |
-|---|---|---|
-| cheap | 16 × VL53L0X: bus | PB6, PB7 (I2C1) |
-| | their common interrupt | PE6 |
-| | switching each of them on | PC8–PC11, PD4–PD7, PD11, PD14, PD15, PE11–PE15 |
-| middle | 8 × VL53L8CX: bus | PC10, PC11, PC12 (SPI3) |
-| | their selects | PD11, PD14, PD15, PE11–PE15 |
-| | 4 × VL53L0X: bus, interrupt | PB6, PB7 (I2C1), PE6 |
-| | switching each of them on | PD4–PD7 |
+One connector with 11 pins of the chip serves all versions:
+
+| pins | cheap | middle | big |
+|---|---|---|---|
+| PC10, PC11, PC12 | switching on 3 rangefinders | the lasers' bus, SPI3 | free |
+| PE12–PE15, PC9, PA15, PB4, PB5 | switching on 8 rangefinders | selects of 8 × VL53L8CX | free |
+
+The four low rangefinders of the base and the high one in front hang on the first five wires in all
+versions; the middle one leaves the high one out.
 
 ## What runs when
 
@@ -97,11 +106,12 @@ and use free pins for their eyes:
 | 10 kHz | read the 16 line sensors; note the time when each one meets a line |
 | 1 kHz | speed of both wheels, line following, limits of acceleration |
 | 50 Hz | new angle for the servo |
-| 100 Hz | report to the ROCK |
+| 100 Hz | report to the ROCK, when there is one |
+| 15 to 30 Hz | read the rangefinders or the lasers |
 | 10 Hz | battery: cells, current, temperature |
 | at once | stop, driver fault, lift switches |
 
-At 0.44 m/s the 15 mm line passes under a sensor in 34 ms, which is 339 samples.
+At 0.44 m/s the 15 mm line passes under a sensor in 34 ms, which is 341 samples.
 
 ## Driving
 
@@ -112,7 +122,11 @@ At 0.44 m/s the 15 mm line passes under a sensor in 34 ms, which is 339 samples.
 - **Turn on the spot:** stop, double wheel to 90 degrees, wait for it, then the wheels turn against
   each other. The gyroscope measures the turn, the lines correct it.
 - **Crossing:** the front, side and rear sensors meet the cross line one after another. Their times
-  give the position and the heading; the distance from the encoders starts again from zero.
+  give the position and the heading.
+- **Speed without encoders:** the voltage of the battery is known, so the program sets the motor's
+  voltage for the speed it wants. The four side sensors stand 16 mm apart one behind the other: the
+  times in which a cross line passes them show the true speed at every line and correct the setting.
+  Encoders can be added later, their pins and connectors are kept.
 - **Braking** is held to 0.2 g, about 5 cm from full speed, so that lifted cans do not tip the
   robot. The masses behind this number are estimates.
 
@@ -126,7 +140,10 @@ At 0.44 m/s the 15 mm line passes under a sensor in 34 ms, which is 339 samples.
 
 ## The link
 
-USB, seen by the ROCK as a serial port. One frame for everything, both ways:
+**A serial line (UART): two wires and ground** between the board and the 40-pin header of the
+[ROCK 5T](https://docs.radxa.com/en/rock5/rock5t), 3.3 V on both sides, 1.5 Mbit/s. DMA moves the
+data on both ends, so it costs hardly any computing. The usual report of about 64 B takes 0.4 ms,
+the longest frame 3.4 ms. One frame for everything, both ways:
 
 | field | size | meaning |
 |---|---|---|
@@ -142,23 +159,24 @@ USB, seen by the ROCK as a serial port. One frame for everything, both ways:
 | state | to the ROCK | step done or running, position, lift, battery, faults |
 | samples | to the ROCK | raw sensors, for tuning |
 
-The ROCK sends at least one frame every 50 ms. After 200 ms of silence the STM32 brakes and puts the
-drivers to sleep.
+The ROCK sends at least one frame every 50 ms. After 200 ms of silence the STM32 brakes. When the
+ROCK stays silent, it goes on alone by its rangefinders: it brings home the cans it carries and then
+plays as the cheap version does, with fewer eyes.
 
 ## States
 
 | state | drivers | leaves when |
 |---|---|---|
 | start | asleep | sensors, gyroscope and battery answer |
-| ready | awake, standing | a step comes |
+| ready | awake, standing | a step comes, from the ROCK or its own plan |
 | moving | awake | the step is done |
-| stopped | asleep | the button is released **and** the ROCK sends a new start |
-| fault | asleep | the cause is gone and the ROCK confirms it |
+| stopped | asleep | the button is released **and** a new start comes, from the button or the ROCK |
+| fault | asleep | the cause is gone and a new start comes |
 
 | event | what the STM32 does |
 |---|---|
 | stop pressed | the drivers are already off; it forgets the step |
-| ROCK silent for 200 ms | brakes, then sleep |
+| ROCK silent for 200 ms | brakes, then goes on alone |
 | driver fault | stops that motor, reports which one |
 | pushing against something | stops, backs away one crossing, reports |
 | line lost | brakes, reports the last good crossing |
@@ -169,9 +187,11 @@ drivers to sleep.
 | part | setting | source |
 |---|---|---|
 | 3 × DRV8874 | speed on EN, direction on PH (PMODE low); current limit 1.5 A by 4.87 kΩ on IPROPI with VREF 3.3 V | TI DRV8874 datasheet |
-| BQ76922 | 4 LiFePO4 cells, I2C at 400 kHz; its settings are written once, before the cells are connected, from a supply of 10 to 12 V | TI SLUSE86A |
+| BQ41Z50 | 2 LiFePO4 cells; protection, balancing and the count of charge in one chip. At the very first start a charger has to be connected, or it switches off; then the count of cells is set to two | TI SLUSFB5A, 7.2.1 |
+| 2 × LM62460 | 5 V and 3.3 V. With the cells nearly empty, at 5.0 V, the 5 V drops a little below | TI LM62460 datasheet |
+| TPS61288 | only the big version: 12 V for the ROCK, 2.2 µH, 500 kHz. At 36 W and 5.0 V from the cells its switch sees 9.3 A at the peak; its limit is at least 12 A | TI TPS61288 datasheet, 7.3 and 7.5 |
 | LSM6DSV16X | SPI, its interrupt on PE5 | ST DS13510 Rev 4 |
-| servo MG90S | 5 V from its own supply of at least 2 A, switched by the stop button; the signal through a translator to 5 V | no maker's sheet in hand |
+| servo MG90S | 5 V, at least 2 A, switched by the stop button; the signal through a translator to 5 V | no maker's sheet in hand |
 | stop button | two contacts, both closed when released; only small currents flow through it | |
 
 ## Beeper and lights
@@ -190,8 +210,12 @@ A pressed stop button does not switch the lights off.
 
 - The parts of the beeper, the lights and the beacon, and the current they take from the 5 V.
 - The can's body and rim diameter decide the fork.
-- **Line sensors:** they sit 6 mm above the floor, the TCRT5000's best distance is 2.5 mm
-  ([Vishay 83760](https://www.vishay.com/en/product/83760/)); the current of their lights, the load
+- **Line sensors:** they sit 3 mm above the floor, the TCRT5000's best distance is 2.5 mm
+  ([Vishay 83760](https://www.vishay.com/en/product/83760/)); whether they catch on the mat's
+  joints; the current of their lights, the load
   resistors and the influence of the hall's lighting.
-- The encoder's pulses per turn; no maker's sheet is in hand.
+- The transistors and the measuring resistor of the battery's protection, and its limits.
+- The current of the rangefinders and the lasers from 3.3 V.
+- The motors' pull at this gear and their blocked current; the shops do not state them.
+- How long the STM32 waits for the ROCK before it goes on alone.
 - The times 50 ms and 200 ms and the braking 0.2 g are first values, to be tuned.

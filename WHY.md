@@ -17,6 +17,8 @@
 - **Hydraulics:** a pump, valves and oil for 330 g of cans; a screw does it.
 - **A ball at the back:** simpler, but it slides, and the robot is to steer like a forklift.
 - **One wide rear wheel:** it grinds on the spot when the servo turns it.
+- **A pocket in place of the lift on the smaller versions:** the cans would slide on the floor and
+  drop out when the robot brakes. The lift costs about 300 CZK and keeps one chassis for all.
 - **Two steered wheels far apart,** as on a big forklift: in a turn on the spot each needs another
   angle, 25 degrees from straight across for wheels 10 cm apart. That takes a linkage.
 - **One driven wheel and a mechanical differential:** a motor for each front wheel does it without
@@ -27,8 +29,7 @@
 ## Electronics
 
 - **Raspberry Pi:** weaker at finding things in pictures than the ROCK 5T, which costs little more.
-- **A small backup computer for the time when cameras fail:** the rangefinders and the line sensors
-  go straight into the main system.
+- **A small backup computer for the time when cameras fail:** the STM32 on the board can play alone.
 - **An STM32 in a 48-pin package (G431, H503):** too few analog pins for 16 line sensors.
 - **The STM32H523 in a 64-pin package:** all of its 49 pins were taken before the beeper and the
   lights came. The STM32H562 with 80 pins has more memory and costs the same.
@@ -38,8 +39,23 @@
 - **Separate modules with wires between them:** wires are what breaks on such a robot.
 - **The motors' current through the stop button:** small buttons mostly bear 3 A at most, and
   the one on the roof has to be small.
-- **A bought battery protection:** 700 to 840 CZK and no datasheet to be found, so nobody knows when
-  it switches off. The BQ76922 has one and sits on our board.
+- **A bought battery protection:** no datasheet to be found, so nobody knows when it switches off.
+  The BQ41Z50 has one and sits on our board.
+- **Four cells 26650, 12.8 V:** 630 CZK against 180 for two cells 32700 with nearly the same energy,
+  other motors than in the small versions, and only the ROCK needs more than 6 V. One converter
+  makes its 12 V.
+- **The BQ76922 as protection:** it needs at least three cells.
+- **Wheel encoders:** a line comes every 20 cm and shows the way and the speed. The motors with them
+  cost about twice as much. Their pins stay on the board.
+- **The yellow plastic motors:** they stop at 0.8 kg·cm, 0.078 Nm
+  ([Adafruit](https://www.adafruit.com/products/3777)), and the robot asks 0.068 Nm of each at
+  0.1 g. Nothing is left. The metal ones cost about 215 CZK more a side,
+  wheel included.
+- **USB between the ROCK and the board:** it wants drivers and a stack on both sides for a few kB a
+  second. Two wires do it.
+- **Ethernet between them:** the STM32H562 has none.
+- **A ring of 16 line sensors under the smaller versions:** the four strips of the big one do the
+  same, and the board and the program stay one.
 
 ## Eyes of the small versions
 

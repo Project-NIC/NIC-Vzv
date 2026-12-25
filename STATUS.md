@@ -15,35 +15,38 @@ nothing built.
 
 - the form: a fixed fork with two rails, a screw lift, two driven front wheels, a steered double
   wheel at the back ([`PRINCIPLE.md`](PRINCIPLE.md)),
-- the model: 50 bodies, 2.78 kg, nothing collides at any height of the lift or angle of the rear
-  wheel ([`model/`](model/README.md)),
-- the main parts ([`PARTS.md`](PARTS.md)),
+- one base for all three versions: chassis, body, lift, two cells, one board, one program for the
+  STM32,
+- the models: 2.7 kg the big one, 2.6 kg the middle one, 2.5 kg the cheap one; in none of them
+  anything collides at any height of the lift or angle of the rear wheel
+  ([`model/`](model/README.md)),
+- the main parts, the battery and its protection among them ([`PARTS.md`](PARTS.md)),
 - the pins of the STM32 and the logic of the board ([`board/`](board/README.md)),
-- what the two programs do ([`program/`](program/README.md)),
+- what the programs do ([`program/`](program/README.md)),
 - how many cans a match gives on paper ([`sim/`](sim/sim.py)).
 
 ## What is open
 
 - **The can:** the diameter of its body and of its rim, measured on a real one. The rails have about
-  1 mm on each side.
+  1 mm on each side. Whether it has a paper label or is shiny decides how the lasers see it.
 - **The rules:** the whole document, above all the home lines, the end of a match and the opponent's
   cans.
 - **The cab** is mostly open and the rules want a solid body; it may have to be closed.
-- **The power side of the board:** battery protection, the supplies, its circuit.
+- **The power side of the board:** its circuit, the limits of the battery's protection.
+- **The cells' own datasheet:** the big version may take 16 A from them.
 - **The third switch of the lift** at 10 mm is in the logic, not yet in the model.
-- **The line sensors:** 6 mm above the floor is too high, the part sees best at 2.5 mm.
-- **The board's size:** 120 × 28 mm is an estimate until it is drawn.
+- **The board's size:** 120 × 40 mm is an estimate until it is drawn.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
 - **The beeper, the lights and the beacon:** their parts; the beeper is not in the model.
-- **The middle version** ([`middle/`](middle/README.md)) is an idea on paper with a rough model.
-- **The cheap version** ([`cheap/`](cheap/README.md)) is an idea on paper with a rough model; first
-  its rangefinders have to be tried.
+- **The charger and its connector:** the type.
+- **The eyes of the smaller versions:** whether the single rangefinders see the floor in place of a
+  can, and how dark the black lines are for the lasers.
 
 ## What awaits measurement
 
 - two CSI cameras of one kind running together on the ROCK 5T,
 - the time of the network for one picture,
-- the blocked current of the motors and of the servo,
+- the pull and the blocked current of the motors, the blocked current of the servo,
 - the braking at which the robot really tips,
 - what the robot's own parts hide from the cameras.
 
@@ -51,10 +54,8 @@ nothing built.
 
 ```
 python3 calc/sums.py
-python3 calc/ring.py
 python3 calc/eyes.py
 python3 sim/sim.py
-python3 sim/sim.py --cheap 0.3
 ```
 
 They need Python 3 and nothing else.

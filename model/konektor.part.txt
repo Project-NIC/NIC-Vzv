@@ -1,0 +1,14 @@
+partdown 3
+part "Nabíjecí konektor" {
+  material "ABS"
+  mass 5 g
+  bought
+  designation "Konektor pro nabíječku 7,3 V"
+  color "#1c1e21"
+  // rough: typ konektoru není vybraný, rozměry jsou odhad.
+  sketch plan on yz(58 mm) { outline = circle(d: 10 mm, center: [115 mm, 40 mm]) }
+  body = extrude(plan, 14 mm)
+  sketch rim_plan on yz(72 mm) { outline = circle(d: 14 mm, center: [115 mm, 40 mm]) }
+  rim = extrude(rim_plan, 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

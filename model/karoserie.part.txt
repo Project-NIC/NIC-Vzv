@@ -32,6 +32,9 @@ part "Karoserie" {
   frame rear = place(origin: [0, 151 mm, 40 mm], z: [0, 1, 0], x: [1, 0, 0])
   sketch rear_eye_plan on rear { outline = rect(25.6 mm, 11.6 mm, corner: 1 mm) }
   rear_eye = cut(rear_eye_plan, depth: 5 mm)
+  // Otvor pro nabíjecí konektor.
+  sketch charge_plan on yz(74 mm) { outline = circle(d: 10.4 mm, center: [115 mm, 40 mm]) }
+  charge_way = cut(charge_plan, depth: 8 mm)
   // Červený proužek po bocích.
   sketch stripe_plan on yz(71.8 mm) { outline = rect(66 mm, 3 mm, center: [92 mm, 62 mm]) }
   stripe = extrude(stripe_plan, 0.8 mm)

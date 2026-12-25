@@ -1,17 +1,17 @@
 partdown 3
-part "Baterie LiFePO4 4S" {
+part "Baterie LiFePO4 2S" {
   material "ABS"
-  mass 360 g
+  mass 290 g
   bought
-  designation "4 válcové články 26650, 3,2 V, 3300 mAh, v sérii"
-  color "#2f8f5b"
-  // rough: článek 26 x 65 mm a 87 g je z obchodu, pásky jsou odhad.
-  sketch cell_plan on yz(-32.5 mm) { outline = repeat(circle(d: 26 mm), at: [[62.4 mm, 33.2 mm], [88.6 mm, 33.2 mm], [62.4 mm, 59.4 mm], [88.6 mm, 59.4 mm]]) }
-  cells = extrude(cell_plan, 65 mm)
+  designation "2 válcové články 32700, 3,2 V, 6 Ah, v sérii"
+  color "#2f6fb5"
+  // rough: článek 32 x 70 mm a 145 g je z obchodů, pásky jsou odhad.
+  sketch cell_plan on yz(-35 mm) { outline = repeat(circle(d: 32 mm), at: [[54 mm, 36.1 mm], [86.2 mm, 36.1 mm]]) }
+  cells = extrude(cell_plan, 70 mm)
   // Pásky na koncích článků drží celý blok pohromadě.
-  sketch strap_plan on yz(-33.1 mm) { outline = rect(40 mm, 40 mm, center: [75.5 mm, 46.3 mm], corner: 4 mm) }
+  sketch strap_plan on yz(-35.6 mm) { outline = rect(50 mm, 14 mm, center: [70.1 mm, 36.1 mm], corner: 4 mm) }
   strap = extrude(strap_plan, 0.6 mm)
-  sketch other_plan on yz(32.5 mm) { outline = rect(40 mm, 40 mm, center: [75.5 mm, 46.3 mm], corner: 4 mm) }
+  sketch other_plan on yz(35 mm) { outline = rect(50 mm, 14 mm, center: [70.1 mm, 36.1 mm], corner: 4 mm) }
   other_strap = extrude(other_plan, 0.6 mm)
   color strap.sides "#c9ccd0"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

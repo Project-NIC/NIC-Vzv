@@ -27,10 +27,10 @@ part "Podvozek" {
   post_screws = hole(posts.top, at: [[-51 mm, 53 mm], [51 mm, 53 mm], [-51 mm, 125 mm], [51 mm, 125 mm]], thread: "M2.5", depth: 10 mm)
   deck_screws = hole(short_posts.top, at: [[-58 mm, 40 mm], [58 mm, 40 mm]], thread: "M2.5", depth: 10 mm)
   // Zarážky, aby baterie a závaží nejezdily.
-  sketch tray_plan on xy(18 mm) { outline = rect(3 mm, 40 mm, center: [36 mm, 75.5 mm]) + rect(3 mm, 40 mm, center: [-36 mm, 75.5 mm]) + rect(60 mm, 2 mm, center: [0, 48 mm]) }
+  sketch tray_plan on xy(18 mm) { outline = rect(3 mm, 56 mm, center: [38 mm, 70 mm]) + rect(3 mm, 56 mm, center: [-38 mm, 70 mm]) + rect(60 mm, 2 mm, center: [0, 36.8 mm]) }
   tray = extrude(tray_plan, 12 mm)
   // Přepážka chrání baterii před ocelovým závažím.
-  sketch guard_plan on xy(18 mm) { outline = rect(84 mm, 2 mm, center: [0, 103 mm]) }
+  sketch guard_plan on xy(18 mm) { outline = rect(84 mm, 1.8 mm, center: [0, 103.7 mm]) }
   guard = extrude(guard_plan, 32 mm)
   // Šrouby závaží zespodu.
   weight_screws = hole(floor.bottom, at: [[-35.5 mm, -116 mm], [35.5 mm, -116 mm], [-35.5 mm, -136 mm], [35.5 mm, -136 mm]], d: 4.4 mm)

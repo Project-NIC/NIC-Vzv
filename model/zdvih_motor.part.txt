@@ -3,7 +3,7 @@ part "Motorek zdvihu N20" {
   material "1018 steel"
   mass 14 g
   bought
-  designation "Motorek N20 s převodovkou, 12 V"
+  designation "Motorek N20 s převodovkou, 6 V"
   color "#b9bcc0"
   // rough: 12 x 10 mm je běžný průřez N20, výška a spojka jsou odhad.
   sketch plan on xy(188.2 mm) { outline = rect(12 mm, 10 mm, center: [0, -12 mm], corner: 1 mm) }
