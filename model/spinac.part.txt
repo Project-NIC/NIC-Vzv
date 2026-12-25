@@ -1,0 +1,14 @@
+partdown 3
+part "Spínač: plechovka je na doraz" {
+  material "ABS"
+  mass 2 g
+  bought
+  designation "Mikrospínač s páčkou"
+  color "#c8372d"
+  // rough: rozměry jsou odhad.
+  sketch plan on xy(32 mm) { outline = rect(13 mm, 5 mm, center: [18 mm, -28 mm]) }
+  body = extrude(plan, 6.5 mm)
+  sketch lever_plan on xy(34 mm) { outline = rect(3 mm, 3 mm, center: [18 mm, -31.6 mm]) }
+  lever = extrude(lever_plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

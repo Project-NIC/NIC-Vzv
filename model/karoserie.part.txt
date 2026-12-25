@@ -1,0 +1,44 @@
+partdown 3
+part "Karoserie" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  color "#f4b70f"
+
+  param wall = 2.4 mm in 2..3 mm "Tloušťka stěny"
+  let axle_y = 17 mm
+  let axle_z = 32.5 mm
+  // Obvod je vpředu otevřený, tam je čelní stěna podvozku.
+  sketch ring_plan on xy(14 mm) {
+    outer = rect(144 mm, 151 mm, center: [0, 75.5 mm], corner: [1 mm, 1 mm, 18 mm, 18 mm])
+    inner = rect(144 mm - 2 * wall, 170 mm, center: [0, 151 mm - wall - 85 mm], corner: [0.5 mm, 0.5 mm, 15.6 mm, 15.6 mm])
+    outline = outer - inner
+  }
+  ring = extrude(ring_plan, 58 mm)
+  // Blatníky nad hnacími koly.
+  sketch fender_plan on yz(70.5 mm) {
+    band = circle(d: 78 mm, center: [axle_y, axle_z]) - circle(d: 73 mm, center: [axle_y, axle_z])
+    outline = band & rect(90 mm, 60 mm, center: [axle_y, axle_z + 36 mm])
+  }
+  fender = extrude(fender_plan, 32 mm)
+  other_fender = mirror(fender, across: yz)
+  // Otvory pro hřídele motorů.
+  sketch shaft_plan on yz { outline = circle(d: 26 mm, center: [axle_y, axle_z]) }
+  shaft_ways = cut(shaft_plan)
+  // Okénka bočních dálkoměrů.
+  sketch eye_plan on yz { outline = slot(from: [76 mm, 48 mm], to: [86 mm, 48 mm], width: 8 mm) }
+  eyes = cut(eye_plan)
+  // Zadní dálkoměr sedí v okénku, zároveň se stěnou.
+  frame rear = place(origin: [0, 151 mm, 40 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch rear_eye_plan on rear { outline = rect(25.6 mm, 11.6 mm, corner: 1 mm) }
+  rear_eye = cut(rear_eye_plan, depth: 5 mm)
+  // Červený proužek po bocích.
+  sketch stripe_plan on yz(71.8 mm) { outline = rect(66 mm, 3 mm, center: [92 mm, 62 mm]) }
+  stripe = extrude(stripe_plan, 0.8 mm)
+  other_stripe = mirror(stripe, across: yz)
+  color stripe.end "#c8372d"
+  color other_stripe.stripe.end "#c8372d"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

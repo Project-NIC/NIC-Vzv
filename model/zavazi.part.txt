@@ -1,0 +1,15 @@
+partdown 3
+part "Protizávaží" {
+  material "1018 steel"
+  made by saw then drill then coat
+  designation "Plochá ocel 50 x 20 mm, délka {length:mm}"
+  color "#55595e"
+  // why: bez závaží by ho dvě plechovky při brzdění snadno převážily.
+  param length = 40 mm in 25..42 mm "Délka závaží"
+  sketch plan on xy(20 mm) { outline = rect(20 mm, length, center: [35.5 mm, 126 mm], corner: 1 mm) }
+  block = extrude(plan, 50 mm)
+  bolts = hole(block.bottom, at: [[35.5 mm, -116 mm], [35.5 mm, -136 mm]], thread: "M4", depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

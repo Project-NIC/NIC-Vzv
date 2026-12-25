@@ -1,0 +1,22 @@
+partdown 3
+part "Vidlice zadního kola" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  color "#f4b70f"
+  // Osa otáčení prochází přesně středem kola, proto se kolo natočí na místě.
+  sketch cheek_plan on yz(7 mm) { outline = path([-5 mm, 16 mm], arc([5 mm, 16 mm], through: [0, 11 mm]), line([5 mm, 36 mm]), line([-5 mm, 36 mm]), line([-5 mm, 16 mm])) }
+  cheek = extrude(cheek_plan, 2.5 mm)
+  other_cheek = mirror(cheek, across: yz)
+  sketch bridge_plan on xy(33 mm) { outline = circle(d: 21 mm) }
+  bridge = extrude(bridge_plan, 3 mm)
+  // Osazení se opírá jen o vnitřní kroužek ložiska.
+  sketch shoulder_plan on xy(36 mm) { outline = circle(d: 11 mm) }
+  shoulder = extrude(shoulder_plan, 2.5 mm)
+  sketch stem_plan on xy(38.5 mm) { outline = circle(d: 7.95 mm) }
+  stem = extrude(stem_plan, 7.7 mm)
+  sketch axle_plan on yz { outline = circle(d: 3.2 mm, center: [0, 16 mm]) }
+  axle_ways = cut(axle_plan)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

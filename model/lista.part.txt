@@ -1,0 +1,15 @@
+partdown 3
+part "Lišta pod lem plechovky" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  or made by machine, material "Aluminum 6061"
+  color "#ee6a1f"
+
+  param half_gap = 26.7 mm in 25..29 mm "Polovina mezery mezi lištami"
+  // Horní hrana zachytí plechovku pod lemem, konec se rozevírá jako trychtýř.
+  sketch plan on xy(30 mm) { outline = polygon([[34 mm, -46 mm], [34 mm, -144 mm], [32.5 mm, -144 mm], [half_gap, -120 mm], [half_gap, -46 mm]]) }
+  rail = extrude(plan, 39 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

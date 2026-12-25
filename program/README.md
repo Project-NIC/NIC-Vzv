@@ -1,0 +1,110 @@
+<div align="center">
+
+# The program
+
+**What the two programs do, part by part.**
+
+↑ [VZV](../README.md)
+
+</div>
+
+---
+
+One program runs on the ROCK 5T, it sees and decides. The other runs on the STM32, it drives and
+guards. The pins, the pace and the link between them are on the [board's page](../board/README.md),
+what a match asks for in [`REQUIREMENTS.md`](../REQUIREMENTS.md).
+
+Nothing of this is written yet except the [simulator](../sim/sim.py).
+
+The field looks the same from both ends. The program on the ROCK therefore calls its own start
+"home" and does not need to know whether it stands at A4 or G4.
+
+## The program on the ROCK
+
+Linux, Python; the heavy work is done by the chip's video decoder and its neural unit.
+
+| part | job | pace |
+|---|---|---|
+| `cameras` | takes pictures from 2 CSI and 2 USB cameras, each with its time | 30/s |
+| `detect` | finds cans, the opponent and lines in a picture | 10/s from each camera |
+| `range` | reads the 5 rangefinders | 20/s |
+| `map` | keeps what stands on each crossing, how sure it is and how old it is | with every new picture |
+| `plan` | chooses the next step | when a step ends or the map changes |
+| `link` | sends steps to the STM32, receives its state | at least every 50 ms |
+| `match` | start, clock, end | |
+| `record` | saves pictures, map, steps and states to the card | all the time |
+
+- **Finding cans:** a small network (YOLO11n) trained on our own photos of the cans, the field and
+  other robots. Radxa gives [18.74 ms](https://docs.radxa.com/en/rock4/rock4d/application-dev/npu/rknn-custom-yolo)
+  for a picture with its own trained YOLO11n (that page is for the ROCK 4D, another chip); 40
+  pictures a second would need 0.75 s of every second at that pace. Our own time on the RK3588 is *open*.
+- **From a picture to the map:** the height and the angle of each camera are known, so a point on
+  the floor has one place. The lift raises the front cameras, their height is taken from its state.
+- **Cameras fail:** the robot goes on with the rangefinders and the known places D3 and D5.
+
+### How it plans
+
+1. Take the cans it is sure of and leave out those near the opponent.
+2. For each can and each pair of cans, count the time: way, turns, lift, way home.
+3. Take the one with the most cans a second. The fork holds two.
+4. Send only one step, then look at the map again.
+
+In the last seconds it takes no new can, puts down what it carries and backs away. The time of the
+way home is counted the whole match, so it always knows when to turn back.
+
+### The match
+
+| state | what happens | leaves when |
+|---|---|---|
+| check | cameras, STM32, battery, lift down | everything answers |
+| wait | stands still, light shines | the start button |
+| collect | plans and drives | the time for the last way home |
+| finish | puts the cans on the home line, backs away | the cans are free |
+| end | stands | power off |
+
+## The program on the STM32
+
+C, without an operating system: a few interrupts and one main loop.
+
+| part | job |
+|---|---|
+| `sense` | the ADC fills a buffer by itself; notes the time when each line sensor meets a line |
+| `wheels` | speed of both wheels, limits of acceleration |
+| `line` | keeps the robot on the line, joins the sensors with the gyroscope |
+| `steer` | the angle of the rear wheel, waits until the servo gets there |
+| `lift` | up and down by the switches, with a time limit |
+| `step` | carries out one step from the ROCK and says when it is done |
+| `battery` | sets up the battery protection, counts the charge |
+| `guard` | stop button, silence of the ROCK, driver faults; it has the last word |
+| `link` | frames over USB |
+
+A watchdog in the chip restarts the program when it hangs. The drivers stay asleep until the ROCK
+gives a new start.
+
+## One can, step by step
+
+1. The ROCK sees a can two crossings ahead and one to the right. It sends "forward 2 crossings".
+2. The STM32 drives, meets two cross lines and reports "done".
+3. "Turn right". The rear wheel goes to 90 degrees and the robot turns until the sensors find the
+   line.
+4. "Forward to the can". The fork slides around it; the switch in the fork says that it is in.
+5. "Lift to the driving height". The can is about 10 mm off the floor.
+6. The way home, "lower", "back 2 crossings". The rails leave the can standing on the line.
+
+A second can is taken the same way: the fork goes down, slides around it and pushes the first one to
+the back.
+
+## Without the robot
+
+- **A simulator on a PC:** [`sim/sim.py`](../sim/sim.py) plays whole matches with the planning
+  above and counts the cans; its results are in
+  [`PRINCIPLE.md`](../PRINCIPLE.md#how-many-cans-in-a-match).
+- **A stand-in for the STM32** that answers over the same link, so that the ROCK's program runs
+  without the robot.
+- **Recordings:** a saved match can be played again through `detect` and `map`.
+
+## Open
+
+- The rules in full, above all which lines are home and whether the robot must stop at the end.
+- Two CSI cameras of one kind running at the same time.
+- The photos for the network.

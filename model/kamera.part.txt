@@ -1,0 +1,19 @@
+partdown 3
+part "Kamera USB 2 Mpx" {
+  material "ABS"
+  mass 25 g
+  bought
+  designation "USB kamera 2 Mpx, 120 stupňů, deska 38 x 38 mm"
+  color "#33363b"
+  // rough: deska 38 x 38 mm je z obchodu, krabička, objektiv a hmotnost jsou odhad.
+  sketch plan on xy { outline = rect(42 mm, 16 mm, corner: 3 mm) }
+  body = extrude(plan, 42 mm)
+  sketch lens_plan on body.front { outline = circle(d: 16 mm, center: [0, 21 mm]) }
+  lens = extrude(lens_plan, 10 mm)
+  sketch glass_plan on lens.end { outline = circle(d: 11 mm, center: [0, 21 mm]) }
+  glass = cut(glass_plan, depth: 1.5 mm)
+  color glass.floor "#3f78c2"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 8 mm, 21 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

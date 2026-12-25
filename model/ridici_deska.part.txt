@@ -1,0 +1,23 @@
+partdown 3
+part "Řídicí deska: všechno na jedné" {
+  material "ABS"
+  mass 35 g
+  made by "osazená deska"
+  designation "Vlastní deska: STM32H523, budiče, gyroskop, měření proudu a napětí"
+  color "#1b2a4a"
+  // rough: rozměry desky i součástek jsou odhad, dokud není schéma.
+  sketch plan on xy(51 mm) { outline = rect(120 mm, 28 mm, center: [0, 20 mm], corner: 2 mm) }
+  body = extrude(plan, 1.6 mm)
+  sketch leg_plan on xy(48 mm) { outline = repeat(circle(d: 5 mm), at: [[-56 mm, 10 mm], [-56 mm, 30 mm], [56 mm, 10 mm], [56 mm, 30 mm]]) }
+  legs = extrude(leg_plan, 3.5 mm)
+  // Procesor, dva budiče motorů a gyroskop.
+  sketch chip_plan on body.top { outline = rect(10 mm, 10 mm, center: [-14 mm, 20 mm]) + rect(8 mm, 8 mm, center: [18 mm, 14 mm]) + rect(8 mm, 8 mm, center: [18 mm, 26 mm]) + rect(3 mm, 3 mm, center: [0, 20 mm]) }
+  chips = extrude(chip_plan, 1.4 mm)
+  // Konektory: vlevo čidla, vpravo motory, stop tlačítko a napájení.
+  sketch plug_plan on body.top { outline = rect(6 mm, 16 mm, center: [-46 mm, 20 mm]) + rect(18 mm, 5 mm, center: [-32 mm, 10 mm]) + rect(18 mm, 5 mm, center: [-32 mm, 30 mm]) + rect(10 mm, 5 mm, center: [36 mm, 10 mm]) + rect(10 mm, 5 mm, center: [36 mm, 30 mm]) + rect(8 mm, 12 mm, center: [47 mm, 20 mm]) }
+  plugs = extrude(plug_plan, 7 mm)
+  color chips.top "#15171a"
+  color plugs.top "#e8e6df"
+  color plugs.sides "#e8e6df"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

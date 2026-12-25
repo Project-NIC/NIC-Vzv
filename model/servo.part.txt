@@ -1,0 +1,16 @@
+partdown 3
+part "Servo řízení MG90S" {
+  material "ABS"
+  mass 14 g
+  bought
+  designation "Servo MG90S s kovovými převody, 180 stupňů"
+  color "#3567b0"
+  // rough: 22,8 x 12,2 x 28,5 mm je z obchodu, poloha uší a hřídele je odhad.
+  sketch plan on xy(49.5 mm) { outline = rect(12.2 mm, 22.8 mm, center: [0, 118.6 mm], corner: 0.5 mm) }
+  body = extrude(plan, 25.5 mm)
+  sketch ear_plan on xy(54.5 mm) { outline = rect(12.2 mm, 32.2 mm, center: [0, 118.6 mm], corner: 0.5 mm) }
+  ears = extrude(ear_plan, 2.5 mm)
+  sketch horn_plan on xy(46.5 mm) { outline = circle(d: 11 mm, center: [0, 124 mm]) }
+  horn = extrude(horn_plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Motor s převodovkou 25 mm" {
+  material "1018 steel"
+  mass 100 g
+  bought
+  designation "GA25-370, 12 V, 130 ot/min, s enkodérem"
+  color "#9a9da1"
+  // rough: délka 64 mm s enkodérem je odhad, průměr 25 mm sedí s označením.
+  sketch can_plan on yz(2 mm) { outline = circle(d: 25 mm, center: [17 mm, 32.5 mm]) }
+  can = extrude(can_plan, 63.8 mm)
+  sketch shaft_plan on yz(65 mm) { outline = circle(d: 4 mm, center: [17 mm, 32.5 mm]) }
+  shaft = extrude(shaft_plan, 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

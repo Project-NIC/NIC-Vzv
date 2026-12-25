@@ -1,0 +1,18 @@
+partdown 3
+part "Laserový dálkoměr" {
+  material "ABS"
+  mass 2 g
+  bought
+  designation "VL53L0X, modul"
+  color "#5b2d86"
+  // rough: modul 11 x 25 mm je odhad.
+  sketch plan on xz { outline = rect(11 mm, 25 mm, corner: 1 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch chip_plan on board.front { outline = rect(4.4 mm, 2.4 mm) }
+  chip = extrude(chip_plan, 1 mm)
+  color chip.end "#15171a"
+  frame back = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

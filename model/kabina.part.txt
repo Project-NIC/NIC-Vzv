@@ -1,0 +1,36 @@
+partdown 3
+part "Kabina" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  color "#2e3135"
+
+  // Rám kabiny nese kamery nad stožárem.
+  sketch frame_plan on yz(54 mm) {
+    outer = polygon([[8 mm, 118 mm], [113 mm, 118 mm], [93 mm, 212 mm], [12 mm, 212 mm]], corner: 4 mm)
+    inner = polygon([[17 mm, 122 mm], [102 mm, 122 mm], [85 mm, 206 mm], [20 mm, 206 mm]], corner: 5 mm)
+    outline = outer - inner
+  }
+  side = extrude(frame_plan, 7 mm)
+  other_side = mirror(side, across: yz)
+  // Střecha s průhledy.
+  sketch roof_plan on xy(209 mm) {
+    plate = rect(130 mm, 100 mm, center: [0, 51 mm], corner: 8 mm)
+    gaps = repeat(slot(from: [-36 mm, 45 mm], to: [36 mm, 45 mm], width: 7 mm), at: [[0, 0], [0, 12 mm], [0, 24 mm]])
+    outline = plate - gaps
+  }
+  roof = extrude(roof_plan, 5 mm)
+  // Klínová lůžka v zadních rozích střechy, kamery koukají úhlopříčně a 35 stupňů dolů.
+  frame corner_3 = place(origin: [39.3934 mm, 95.6066 mm, 0], z: [0.70710678, -0.70710678, 0], x: [0.70710678, 0.70710678, 0])
+  sketch wedge_3 on corner_3 { outline = polygon([[-8.192 mm, 213 mm], [8.192 mm, 213 mm], [8.192 mm, 215 mm], [-8.192 mm, 226.472 mm]]) }
+  seat_3 = extrude(wedge_3, 30 mm)
+  frame corner_4 = place(origin: [-60.6066 mm, 74.3934 mm, 0], z: [0.70710678, 0.70710678, 0], x: [-0.70710678, 0.70710678, 0])
+  sketch wedge_4 on corner_4 { outline = polygon([[-8.192 mm, 213 mm], [8.192 mm, 213 mm], [8.192 mm, 215 mm], [-8.192 mm, 226.472 mm]]) }
+  seat_4 = extrude(wedge_4, 30 mm)
+  // Vpředu na střeše jsou malá tlačítka stop a start.
+  button_holes = hole(roof.bottom, at: [[0, -20 mm], [32 mm, -20 mm]], d: 13 mm)
+  cable_hole = hole(roof.bottom, at: [-32 mm, -20 mm], d: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

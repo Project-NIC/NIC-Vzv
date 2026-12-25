@@ -1,0 +1,18 @@
+partdown 3
+part "Kamera CSI, 120 stupňů" {
+  material "ABS"
+  mass 10 g
+  bought
+  designation "OV5647, 120 stupňů, plochý kabel"
+  color "#33363b"
+  // rough: deska asi 25 x 24 mm, krabička, objektiv a hmotnost jsou odhad.
+  sketch plan on xy { outline = rect(30 mm, 14 mm, corner: 3 mm) }
+  body = extrude(plan, 30 mm)
+  sketch lens_plan on body.front { outline = circle(d: 14 mm, center: [0, 15 mm]) }
+  lens = extrude(lens_plan, 6 mm)
+  sketch glass_plan on lens.end { outline = circle(d: 9 mm, center: [0, 15 mm]) }
+  glass = cut(glass_plan, depth: 1.5 mm)
+  color glass.floor "#3f78c2"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

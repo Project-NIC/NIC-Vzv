@@ -1,0 +1,50 @@
+partdown 3
+part "Saně s vidlicí" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  color "#eef0ec"
+
+  param reach = 108 mm in 100..110 mm "Dosah ramen"
+  // Pouzdra kloužou po ocelových tyčích.
+  sketch sleeve_plan on xy(10 mm) { a = rect(16 mm, 14 mm, center: [39 mm, -12 mm], corner: 2 mm)
+    outline = a + mirror(a, across: y) }
+  sleeves = extrude(sleeve_plan, 80 mm)
+  // Most spojuje obě strany a nese matici šroubu.
+  sketch bridge_plan on xy(87 mm) { outline = rect(94 mm, 18 mm, center: [0, -13 mm], corner: 1.5 mm) }
+  bridge = extrude(bridge_plan, 12 mm)
+  // Dva sloupky jezdí před stožárem a nesou kamery nahoře, při zdvihu vyjedou nad střechu.
+  sketch post_plan on yz(28 mm) { outline = polygon([[-20 mm, 87 mm], [-20 mm, 99 mm], [-25.5 mm, 99 mm], [-25.5 mm, 212 mm], [-32.5 mm, 212 mm], [-32.5 mm, 87 mm]]) }
+  post = extrude(post_plan, 12 mm)
+  other_post = mirror(post, across: yz)
+  // Hlavy jsou natočené 40 stupňů do stran a koukají 35 stupňů dolů.
+  frame head = place(origin: [43.9586 mm, -20.6438 mm, 0], z: [-0.76604444, -0.64278761, 0], x: [0.64278761, -0.76604444, 0])
+  sketch eye_plan on head { outline = polygon([[-3 mm, 189.5 mm], [-3 mm, 212 mm], [21.7 mm, 212 mm], [5.945 mm, 189.5 mm]]) }
+  eye_mount = extrude(eye_plan, 26 mm)
+  other_eye_mount = mirror(eye_mount, across: yz)
+  // Příčka drží sloupky u sebe, aby se kamery netřásly.
+  sketch tie_plan on xy(198 mm) { outline = rect(60 mm, 7 mm, center: [0, -29 mm]) }
+  tie = extrude(tie_plan, 10 mm)
+  // Paty ramen vyrůstají z pouzder.
+  sketch heel_plan on xy(14 mm) { a = rect(13 mm, 26 mm, center: [40.5 mm, -30 mm], corner: 1 mm)
+    outline = a + mirror(a, across: y) }
+  heels = extrude(heel_plan, 46 mm)
+  // Půlměsícová ramena jako na obrázku, jsou pevná.
+  let arm = formula(is: path([34 mm, -36 mm], line([34 mm, -36 mm - reach]), line([39 mm, -36 mm - reach]), arc([47 mm, -36 mm], through: [52 mm, -88 mm]), line([34 mm, -36 mm])))
+  sketch low_plan on xy(14 mm) { outline = arm() + mirror(arm(), across: y) }
+  low_band = extrude(low_plan, 12 mm)
+  sketch high_plan on xy(48 mm) { outline = arm() + mirror(arm(), across: y) }
+  high_band = extrude(high_plan, 12 mm)
+  // Sloupek mezi rameny je na obrázku také.
+  sketch strut_plan on xy(20 mm) { a = circle(d: 7 mm, center: [43 mm, -84 mm])
+    outline = a + mirror(a, across: y) }
+  strut = extrude(strut_plan, 34 mm)
+  // Příčka je doraz pro zadní plechovku a vyztužuje spodek.
+  sketch stop_plan on xy(28 mm) { outline = rect(74 mm, 6 mm, center: [0, -28 mm]) }
+  stop = extrude(stop_plan, 4 mm)
+  sketch rod_plan on xy { outline = repeat(circle(d: 6.4 mm), at: [[-38 mm, -12 mm], [38 mm, -12 mm]]) }
+  rod_ways = cut(rod_plan)
+  sketch nut_plan on xy(99 mm) { outline = circle(d: 10.4 mm, center: [0, -12 mm]) }
+  nut_way = cut(nut_plan, depth: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

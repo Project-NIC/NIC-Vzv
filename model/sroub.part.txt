@@ -1,0 +1,13 @@
+partdown 3
+part "Závitová tyč T8" {
+  material "304 stainless"
+  bought
+  designation "T8, stoupání 2 mm, délka 168 mm"
+  color "#c3c6ca"
+  // rough: závit je nakreslený jako hladká tyč.
+  sketch plan on xy(9.6 mm) { outline = circle(d: 8 mm, center: [0, -12 mm]) }
+  rod = extrude(plan, 168 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

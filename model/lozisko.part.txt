@@ -1,0 +1,12 @@
+partdown 3
+part "Ložisko 608" {
+  material "1018 steel"
+  mass 12 g
+  bought
+  designation "Kuličkové ložisko 608, 8 x 22 x 7 mm"
+  color "#b9bcc0"
+  // why: váhu zádi nese ložisko, servo jen otáčí.
+  sketch plan on xy(38.5 mm) { outline = circle(d: 22 mm, center: [0, 124 mm]) - circle(d: 8 mm, center: [0, 124 mm]) }
+  ring = extrude(plan, 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

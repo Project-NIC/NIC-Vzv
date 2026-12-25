@@ -1,0 +1,33 @@
+partdown 3
+part "Stožár" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  color "#2e3135"
+
+  param top_z = 188 mm in 180..200 mm "Výška stožáru"
+  // Bočnice mají zvenku drážku, aby byly lehké a tuhé.
+  sketch rail_plan on xy(5 mm) {
+    a = rect(8 mm, 24 mm, center: [56 mm, -12 mm]) - rect(5 mm, 14 mm, center: [58.5 mm, -12 mm])
+    outline = a + mirror(a, across: y)
+  }
+  rails = extrude(rail_plan, top_z - 5 mm)
+  // Hlava drží tyče, šroub a motorek zdvihu.
+  sketch head_plan on xy(top_z - 12 mm) { outline = rect(120 mm, 24 mm, center: [0, -12 mm]) }
+  head = extrude(head_plan, 12 mm)
+  // Patka drží spodní konce tyčí a šroubu.
+  sketch foot_plan on xy(5 mm) { outline = rect(120 mm, 24 mm, center: [0, -12 mm]) - rect(110 mm, 12 mm, center: [0, -26 mm]) }
+  foot = extrude(foot_plan, 4.4 mm)
+  rod_holes = hole(head.top, at: [[-38 mm, -12 mm], [38 mm, -12 mm]], d: 6.1 mm)
+  screw_hole = hole(head.top, at: [0, -12 mm], d: 12 mm)
+  // Přírubky pro šrouby k čelní stěně.
+  sketch tab_plan on xy(20 mm) { a = rect(10 mm, 3 mm, center: [64 mm, -1.5 mm])
+    outline = a + mirror(a, across: y) }
+  tabs = extrude(tab_plan, 50 mm)
+  sketch bolt_plan on xz { a = repeat(circle(d: 3.4 mm), at: [[65 mm, 28 mm], [65 mm, 62 mm]])
+    outline = a + mirror(a, across: y) }
+  bolts = cut(bolt_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

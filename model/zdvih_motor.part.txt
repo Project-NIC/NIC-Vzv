@@ -1,0 +1,16 @@
+partdown 3
+part "Motorek zdvihu N20" {
+  material "1018 steel"
+  mass 14 g
+  bought
+  designation "Motorek N20 s převodovkou, 12 V"
+  color "#b9bcc0"
+  // rough: 12 x 10 mm je běžný průřez N20, výška a spojka jsou odhad.
+  sketch plan on xy(188.2 mm) { outline = rect(12 mm, 10 mm, center: [0, -12 mm], corner: 1 mm) }
+  body = extrude(plan, 25 mm)
+  sketch coupler_plan on xy(178 mm) { outline = circle(d: 10 mm, center: [0, -12 mm]) }
+  coupler = extrude(coupler_plan, 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

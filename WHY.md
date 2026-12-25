@@ -1,0 +1,43 @@
+<div align="center">
+
+# Why not
+
+**The graveyard: what was weighed and set aside, and why.**
+
+↑ [VZV](README.md)
+
+</div>
+
+---
+
+## Mechanics
+
+- **Jaws that grip the can:** more parts, a motor of their own and time for closing. Two rails under
+  the rim do the same with the lift alone.
+- **Hydraulics:** a pump, valves and oil for 330 g of cans; a screw does it.
+- **A ball at the back:** simpler, but the robot is to steer like a forklift.
+- **One driven wheel and a mechanical differential:** a motor for each front wheel does it without
+  gears.
+- **Cameras on the fork:** the can would hide the view. They sit on top of the lift.
+- **Carrying at the full height:** 3.25 s each way in place of 0.5 s, and the robot tips sooner.
+
+## Electronics
+
+- **Raspberry Pi:** weaker at finding things in pictures than the ROCK 5T, which costs little more.
+- **A small backup computer for the time when cameras fail:** the rangefinders and the line sensors
+  go straight into the main system.
+- **An STM32 in a 48-pin package (G431, H503):** too few analog pins for 16 line sensors.
+- **An interrupt for every line sensor:** the converter reads all of them 10 000 times a second by
+  itself, and tells how dark the floor is, not only that something changed.
+- **The TB6612 driver:** 1.2 A for good. A motor of this kind takes 1.8 to 2.2 A when blocked.
+- **Separate modules with wires between them:** wires are what breaks on such a robot.
+- **The motors' current through the stop button:** small buttons mostly bear 3 A at most, and
+  the one on the roof has to be small.
+- **A bought battery protection:** 700 to 840 CZK and no datasheet to be found, so nobody knows when
+  it switches off. The BQ76922 has one and sits on our board.
+
+## Cameras
+
+- **Four USB cameras of one kind:** dearer. Two of them at the back can be small CSI ones.
+- **100 degrees across the diagonal:** that is only about 87 degrees across the width, and four of
+  them leave gaps.

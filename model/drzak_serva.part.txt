@@ -1,0 +1,22 @@
+partdown 3
+part "Držák zadního řízení" {
+  material "PETG"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  color "#4a4f55"
+  // Dvě stěny stojí na podlaze, mezi nimi je lůžko ložiska a police pro servo.
+  sketch wall_plan on xy(20 mm) { a = rect(3 mm, 38 mm, center: [22.3 mm, 124 mm])
+    outline = a + mirror(a, across: y) }
+  walls = extrude(wall_plan, 34.5 mm)
+  sketch seat_plan on xy(40 mm) { outline = rect(44 mm, 30 mm, center: [0, 124 mm]) - circle(d: 22.1 mm, center: [0, 124 mm]) }
+  seat = extrude(seat_plan, 5.5 mm)
+  sketch lip_plan on xy(45.5 mm) { outline = circle(d: 27 mm, center: [0, 124 mm]) - circle(d: 18 mm, center: [0, 124 mm]) }
+  lip = extrude(lip_plan, 1 mm)
+  sketch shelf_plan on xy(51.5 mm) { outline = rect(44 mm, 38 mm, center: [0, 124 mm]) - rect(12.8 mm, 23.4 mm, center: [0, 118.6 mm]) }
+  shelf = extrude(shelf_plan, 3 mm)
+  // Patky v rozích pro šrouby zespodu.
+  sketch foot_plan on xy(20 mm) { outline = repeat(rect(7.4 mm, 5 mm), at: [[17.6 mm, 107.5 mm], [-17.6 mm, 107.5 mm], [17.6 mm, 140.5 mm], [-17.6 mm, 140.5 mm]]) }
+  feet = extrude(foot_plan, 10 mm)
+  foot_screws = hole(feet.start, at: [[17.6 mm, -107.5 mm], [-17.6 mm, -107.5 mm], [17.6 mm, -140.5 mm], [-17.6 mm, -140.5 mm]], thread: "M2.5", depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

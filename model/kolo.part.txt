@@ -1,0 +1,24 @@
+partdown 3
+part "Hnací kolo 65 mm" {
+  material "ABS"
+  mass 38 g
+  bought
+  designation "Kolo 65 mm s nábojem na hřídel 4 mm"
+  color "#2e3135"
+  // rough: šířka 26 mm a hmotnost jsou odhad.
+  sketch tyre_plan on yz { outline = circle(d: 65 mm) - spin(rect(3 mm, 2.4 mm, center: [32.5 mm, 0]), count: 24) }
+  tyre = extrude(tyre_plan, 26 mm)
+  sketch dish_plan on tyre.end { outline = circle(d: 44 mm) }
+  dish = cut(dish_plan, depth: 5 mm)
+  sketch hub_plan on dish.floor { outline = circle(d: 16 mm) }
+  hub = extrude(hub_plan, 4 mm)
+  sketch spoke_plan on dish.floor { outline = spin(circle(d: 8 mm, center: [15 mm, 0]), count: 5) }
+  spokes = cut(spoke_plan, depth: 4 mm)
+  bore = hole(tyre.start, at: [0, 0], d: 4.1 mm, depth: 12 mm)
+  color dish.floor "#f4b70f"
+  color hub.end "#f4b70f"
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

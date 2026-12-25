@@ -1,0 +1,17 @@
+partdown 3
+part "Matice T8" {
+  material "360 brass"
+  bought
+  designation "Matice T8 s přírubou, stoupání 2 mm"
+  color "#c9a13b"
+  // rough: rozměry příruby jsou odhad.
+  sketch flange_plan on xy(99 mm) { outline = circle(d: 22 mm, center: [0, -12 mm]) }
+  flange_disc = extrude(flange_plan, 3.5 mm)
+  sketch body_plan on xy(89 mm) { outline = circle(d: 10.2 mm, center: [0, -12 mm]) }
+  body = extrude(body_plan, 11 mm)
+  sketch bore_plan on xy { outline = circle(d: 8.2 mm, center: [0, -12 mm]) }
+  bore = cut(bore_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

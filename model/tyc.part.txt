@@ -1,0 +1,12 @@
+partdown 3
+part "Vodicí tyč 6 mm" {
+  material "304 stainless"
+  bought
+  designation "Broušená tyč 6 mm, délka 178 mm"
+  color "#c3c6ca"
+  sketch plan on xy(9.5 mm) { outline = circle(d: 6 mm, center: [38 mm, -12 mm]) }
+  rod = extrude(plan, 178 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Stop tlačítko" {
+  material "ABS"
+  mass 4 g
+  bought
+  designation "Malé tlačítko 8 x 8 mm s aretací, dva přepínací kontakty"
+  color "#d8262b"
+  // rough: tělo 8 x 8 mm je z nabídky výrobce, destička, výšky a čepička jsou odhad.
+  sketch board_plan on xy(196.6 mm) { outline = rect(20 mm, 16 mm, center: [0 mm, 20 mm], corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch body_plan on xy(198.2 mm) { outline = rect(8 mm, 8 mm, center: [0 mm, 20 mm]) }
+  body = extrude(body_plan, 9 mm)
+  sketch cap_plan on xy(207.2 mm) { outline = circle(d: 12 mm, center: [0 mm, 20 mm]) }
+  cap = extrude(cap_plan, 12.8 mm)
+  soft = fillet(edges(cap.top, cap.sides), 1.5 mm)
+  color board.top "#1b2a4a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

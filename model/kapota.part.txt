@@ -1,0 +1,25 @@
+partdown 3
+part "Kapota" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  color "#2e3135"
+
+  param wall = 2.4 mm in 2..3 mm "Tloušťka stěny"
+  // Se šikmou zádí jako u velkého vozíku. Plné boky vidí soupeřův dálkoměr.
+  sketch side_plan on yz(-68 mm) { outline = polygon([[3.4 mm, 72.2 mm], [147 mm, 72.2 mm], [147 mm, 98 mm], [131 mm, 118 mm], [3.4 mm, 118 mm]], corner: [0, 0, 6 mm, 8 mm, 0]) }
+  body = extrude(side_plan, 136 mm)
+  corners = fillet(edges(body.back, body.left + body.right), 12 mm)
+  hollow = shell(open: body.bottom, wall: wall)
+  // Větrání počítače.
+  sketch vent_plan on yz { outline = repeat(slot(from: [62 mm, 84 mm], to: [70 mm, 104 mm], width: 4 mm), at: [[0, 0], [10 mm, 0], [20 mm, 0], [30 mm, 0], [40 mm, 0]]) }
+  vents = cut(vent_plan)
+  // Tlačítko a průchod kabelů do kabiny.
+  cable_hole = hole(body.top, at: [40 mm, 20 mm], d: 12 mm)
+  // Tenké čelo má otvor proti kabelům stožáru.
+  sketch wire_plan on xz { outline = slot(from: [-19 mm, 82 mm], to: [19 mm, 82 mm], width: 7 mm) }
+  wire_way = cut(wire_plan, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

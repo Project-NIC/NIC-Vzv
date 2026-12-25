@@ -1,0 +1,16 @@
+partdown 3
+part "Zadní řízené kolo 32 mm" {
+  material "ABS"
+  mass 10 g
+  bought
+  designation "Kolečko 32 mm s pryží, šířka 12 mm, na osu 3 mm"
+  color "#2e3135"
+  // rough: šířka a hmotnost jsou odhad.
+  sketch plan on yz(-6 mm) { outline = circle(d: 32 mm) }
+  tyre = extrude(plan, 12 mm)
+  sketch dish_plan on tyre.end { outline = circle(d: 22 mm) }
+  dish = cut(dish_plan, depth: 1 mm)
+  bore = hole(tyre.start, at: [0, 0], d: 3.1 mm)
+  color dish.floor "#f4b70f"
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
