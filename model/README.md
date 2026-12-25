@@ -4,7 +4,7 @@
 
 **The robot part by part, and where each thing sits.**
 
-↑ [VZV](../README.md)
+↑ [NIC-VZV](../README.md)
 
 </div>
 

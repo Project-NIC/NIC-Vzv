@@ -4,7 +4,7 @@
 
 **What the contest asks in numbers, what VZV has, and what we ask of it.**
 
-↑ [VZV](README.md)
+↑ [NIC-VZV](README.md)
 
 </div>
 

@@ -4,7 +4,7 @@
 
 **The parts chosen, and what each is for.**
 
-↑ [VZV](README.md)
+↑ [NIC-VZV](README.md)
 
 </div>
 

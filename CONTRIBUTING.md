@@ -4,7 +4,7 @@
 
 **How a change comes into VZV.**
 
-↑ [VZV](README.md)
+↑ [NIC-VZV](README.md)
 
 </div>
 

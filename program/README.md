@@ -4,7 +4,7 @@
 
 **What the programs do, part by part.**
 
-↑ [VZV](../README.md)
+↑ [NIC-VZV](../README.md)
 
 </div>
 

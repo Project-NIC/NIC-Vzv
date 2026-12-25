@@ -1,4 +1,4 @@
-"""VZV: a match of Ketchup House on paper. How many cans can be brought home in 3 minutes.
+"""NIC-VZV: a match of Ketchup House on paper. How many cans can be brought home in 3 minutes.
 
 Own coordinates: home is column 0 (A), the start is (0, 3), the opponent starts at (6, 3).
 The robot's place is the middle of its front axle. Lengths in metres, times in seconds.

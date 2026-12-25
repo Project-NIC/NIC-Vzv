@@ -4,7 +4,7 @@
 
 ★ N.I.C. ★
 
-# VZV
+# NIC-VZV
 
 **English** · [Čeština](README.cs.md) · [Русский](README.ru.md)
 

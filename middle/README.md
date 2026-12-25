@@ -5,7 +5,7 @@
 **The common base with a ring of eight lasers on the roof: it sees the floor around itself as a
 map.**
 
-↑ [VZV](../README.md)
+↑ [NIC-VZV](../README.md)
 
 </div>
 

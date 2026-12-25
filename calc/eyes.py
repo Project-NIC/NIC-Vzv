@@ -1,4 +1,4 @@
-"""VZV: what the ring of eight VL53L8CX and the single rangefinders see.
+"""NIC-VZV: what the ring of eight VL53L8CX and the single rangefinders see.
 
 Each one has 8 x 8 zones over 45 x 45 degrees. They look down from the roof.
 """

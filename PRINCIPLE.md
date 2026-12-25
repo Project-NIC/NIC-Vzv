@@ -4,7 +4,7 @@
 
 **How VZV works: what it sees, how it decides, how it moves.**
 
-↑ [VZV](README.md)
+↑ [NIC-VZV](README.md)
 
 </div>
 

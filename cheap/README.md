@@ -4,7 +4,7 @@
 
 **The common base with 16 rangefinders around it: no cameras, no computer, one chip does it all.**
 
-↑ [VZV](../README.md)
+↑ [NIC-VZV](../README.md)
 
 </div>
 

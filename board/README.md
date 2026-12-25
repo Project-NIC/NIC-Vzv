@@ -4,7 +4,7 @@
 
 **What the STM32 reads, what it drives, and what happens when something goes wrong.**
 
-↑ [VZV](../README.md)
+↑ [NIC-VZV](../README.md)
 
 </div>
 

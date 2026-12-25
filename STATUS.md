@@ -5,7 +5,7 @@
 **Concept 0.1:** the mechanics modelled, the board's circuit worked out, the programs described, a
 match simulated; nothing built.
 
-↑ [VZV](README.md)
+↑ [NIC-VZV](README.md)
 
 </div>
 
