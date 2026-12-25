@@ -58,6 +58,7 @@
 | [`PARTS.md`](PARTS.md) | выбранные детали с ценами |
 | [`board/`](board/README.md) | логика платы: выводы, темп, связь, состояния, отказы |
 | [`program/`](program/README.md) | что делают обе программы |
+| [`cheap/`](cheap/README.md) | дешёвая версия: без камер, около 2 500 крон |
 | [`model/`](model/README.md) | 3D-модель |
 | [`calc/`](calc/sums.py), [`sim/`](sim/sim.py) | расчёты и симулятор |
 | [`WHY.md`](WHY.md) | от чего отказались и почему |

@@ -34,6 +34,8 @@ nothing built.
 - **The line sensors:** 6 mm above the floor is too high, the part sees best at 2.5 mm.
 - **The board's size:** 120 × 28 mm is an estimate until it is drawn.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
+- **The cheap version** ([`cheap/`](cheap/README.md)) is only an idea on paper; first its
+  rangefinders have to be tried.
 
 ## What awaits measurement
 
@@ -47,7 +49,9 @@ nothing built.
 
 ```
 python3 calc/sums.py
+python3 calc/ring.py
 python3 sim/sim.py
+python3 sim/sim.py --cheap 0.3
 ```
 
-Both need Python 3 and nothing else.
+They need Python 3 and nothing else.

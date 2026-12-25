@@ -11,8 +11,10 @@
 **Malý samostatný vysokozdvižný vozík, který sbírá plechovky** — najde je čtyřmi kamerami, jezdí po
 čarách hřiště a vozí je domů po dvou. Vzniká pro soutěž Ketchup House na Robotickém dni v Praze.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](https://opensource.org/licenses/MIT)
-[![License: CERN-OHL-P v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-red.svg)](https://ohwr.org/cern_ohl_p_v2.txt)
+[![License:
+MIT](https://img.shields.io/badge/License-MIT-red.svg)](https://opensource.org/licenses/MIT)
+[![License: CERN-OHL-P
+v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-red.svg)](https://ohwr.org/cern_ohl_p_v2.txt)
 ![Version: 0.1 — concept](https://img.shields.io/badge/version-0.1%20concept-blue.svg)
 
 </div>
@@ -41,9 +43,10 @@
 
 ## Jak to funguje
 
-Počítač posílá vždy jeden krok, třeba „dopředu o dvě křižovatky“, a deska ho odjede sama.
-V simulátoru sveze robot bez soupeře všech 12 plechovek za 74 s; proti soupeři, který jezdí stejně
-dobře, ale plechovky zvedá výš, to končí 8 : 4. Skutečný zápas bude horší, simulátor s chybami nepočítá.
+Počítač posílá vždy jeden krok, třeba „dopředu o dvě křižovatky“, a deska ho odjede sama. V
+simulátoru sveze robot bez soupeře všech 12 plechovek za 74 s; proti soupeři, který jezdí stejně
+dobře, ale plechovky zvedá výš, to končí 8 : 4. Skutečný zápas bude horší, simulátor s chybami
+nepočítá.
 
 ## Kde co najdete
 
@@ -56,6 +59,7 @@ Stránky jsou anglicky.
 | [`PARTS.md`](PARTS.md) | vybrané díly s cenami |
 | [`board/`](board/README.md) | logika desky: piny, tempo, spojení, stavy, poruchy |
 | [`program/`](program/README.md) | co dělají oba programy |
+| [`cheap/`](cheap/README.md) | levná verze: bez kamer, asi za 2 500 Kč |
 | [`model/`](model/README.md) | 3D model |
 | [`calc/`](calc/sums.py), [`sim/`](sim/sim.py) | výpočty a simulátor |
 | [`WHY.md`](WHY.md) | co jsme zavrhli a proč |

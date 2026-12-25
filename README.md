@@ -58,6 +58,7 @@ simulator leaves out mistakes.
 | [`PARTS.md`](PARTS.md) | the parts chosen, with prices |
 | [`board/`](board/README.md) | the logic of the board: pins, pace, link, states, faults |
 | [`program/`](program/README.md) | what the two programs do |
+| [`cheap/`](cheap/README.md) | the cheap version: no cameras, about 2 500 CZK |
 | [`model/`](model/README.md) | the 3D model |
 | [`calc/`](calc/sums.py), [`sim/`](sim/sim.py) | the sums and the simulator |
 | [`WHY.md`](WHY.md) | what was set aside and why |

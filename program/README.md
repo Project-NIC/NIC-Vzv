@@ -35,9 +35,10 @@ Linux, Python; the heavy work is done by the chip's video decoder and its neural
 | `record` | saves pictures, map, steps and states to the card | all the time |
 
 - **Finding cans:** a small network (YOLO11n) trained on our own photos of the cans, the field and
-  other robots. Radxa gives [18.74 ms](https://docs.radxa.com/en/rock4/rock4d/application-dev/npu/rknn-custom-yolo)
-  for a picture with its own trained YOLO11n (that page is for the ROCK 4D, another chip); 40
-  pictures a second would need 0.75 s of every second at that pace. Our own time on the RK3588 is *open*.
+  other robots. Radxa gives [18.74
+  ms](https://docs.radxa.com/en/rock4/rock4d/application-dev/npu/rknn-custom-yolo) for a picture
+  with its own trained YOLO11n (that page is for the ROCK 4D, another chip); 40 pictures a second
+  would need 0.75 s of every second at that pace. Our own time on the RK3588 is *open*.
 - **From a picture to the map:** the height and the angle of each camera are known, so a point on
   the floor has one place. The lift raises the front cameras, their height is taken from its state.
 - **Cameras fail:** the robot goes on with the rangefinders and the known places D3 and D5.

@@ -41,7 +41,7 @@ the light in the hall changes the line sensors, how the cans slide. What is open
 ## The code
 
 - **The scripts,** in `calc/` and `sim/`, are Python without any library; each has its output beside
-  it in `RESULTS.md`, and a page quotes that output.
+  it in a page in capitals, and a page quotes that output.
 - A change to the design and a change to the scripts go together.
 
 ## Licence
