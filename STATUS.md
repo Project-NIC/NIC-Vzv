@@ -34,6 +34,10 @@ match simulated; nothing built.
   the top side, a cab that is not see-through, rails without sharp ends. Whether the small stop
   button is big enough for the referee. The numbers are in
   [`REQUIREMENTS.md`](REQUIREMENTS.md#the-robot).
+- **A fork that can be changed:** in the model it is one piece with the lift's carriage. As a part
+  of its own, held by screws, it could give way to a blade or a scoop, and the same robot could
+  enter other contests; by its size it fits most of them
+  ([`REQUIREMENTS.md`](REQUIREMENTS.md#the-sizes-in-all-the-contests)).
 - **The board:** its drawing; the kind of cells written into the battery's protection; how long the
   cells bear more than 15 A; and what else its page lists
   ([`board/BOARD.md`](board/BOARD.md#open)).
