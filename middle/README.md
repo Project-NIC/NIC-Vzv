@@ -19,7 +19,7 @@ map.**
 
 </div>
 
-The model is 284 mm long, 204 mm wide and 272 mm high, the two cans in its pocket not counted. The
+The model is 298 mm long, 204 mm wide and 272 mm high, the two cans in its pocket not counted. The
 sizes of the bought parts are estimates. [`model/small.py`](../model/small.py) writes it.
 
 It drives, pushes the cans and is powered as the [cheap version](../cheap/README.md), with the same
@@ -68,7 +68,7 @@ with its firmware after every start.
 
 | part | price, CZK |
 |---|---|
-| the cheap version | 2 500 |
+| the cheap version | 2 600 |
 | without 12 of its 16 VL53L0X | −705 |
 | 8 × VL53L8CX module, about [$15 each](https://www.aliexpress.us/item/3256808954202508.html) | 2 640 |
 | **together** | **about 4 500** |

@@ -169,11 +169,11 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("-n", type=int, default=100)
     a.add_argument("--cheap", type=float, metavar="SPEED",
-                   help="the cheap version: cans pushed, no servo, top speed in m/s")
+                   help="the cheap version: cans pushed, top speed in m/s")
     a = a.parse_args()
     n = a.n
     if a.cheap:
-        V, SERVO = a.cheap, 0.0
+        V = a.cheap
         print("| speed, m/s | our times | our cans, mean | fewest | theirs, mean | our last, s |")
         print("|---|---|---|---|---|---|")
         table([(f"{V} | x {slow}", 0.0, slow, 0) for slow in (1.0, 1.5, 2.0)], n)

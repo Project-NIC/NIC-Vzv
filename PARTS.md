@@ -40,8 +40,8 @@ Prices are rough and were looked up at the shops named; dollars are counted at 2
 |---|---|---|---|
 | 2 × GA25-370, 12 V, 130 rpm, encoder | the front wheels | 620 CZK | [data of a shop](https://mostelectronic.com/shop/motors-drives-2/dc-motors-motors-drives-2/ga25-370-130rpm-encoder-motor/) |
 | 2 × wheel 65 mm with a hub | | 250 CZK | |
-| servo MG90S, metal gears | turns the rear wheel | 90–320 CZK | [Koptery](https://www.koptery.cz/ostatni/mg90s-micro-servo/) |
-| wheel 32 mm, bearing 608 | the rear wheel; the bearing carries the weight, not the servo | open | |
+| servo MG90S, metal gears | turns the double wheel at the back | 90–320 CZK | [Koptery](https://www.koptery.cz/ostatni/mg90s-micro-servo/) |
+| 2 × wheel 32 mm with rubber, 8 mm wide, axle 3 mm, bearing 608 | the double wheel at the back; the bearing carries the weight, not the servo | open | |
 | GA12-N20, 12 V, about 600 rpm | the lift | 120 CZK | [LaskaKit](https://www.laskakit.cz/en/ga12-n20-12v-motor-s-prevodovkou/) |
 | screw T8, 2 mm a turn, with a nut | the lift | 170 CZK | [DeluxCNC](https://deluxcnc.eu/en/sliding-screws/769-trapezoidal-screw-t82mm.html) |
 | 2 × ground rod 6 mm, 178 mm long | guide the lift | open | |

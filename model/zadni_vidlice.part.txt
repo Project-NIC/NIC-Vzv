@@ -1,13 +1,12 @@
 partdown 3
-part "Vidlice zadního kola" {
+part "Čep zadního dvojkola" {
   material "PETG"
   made by print(walls: 4, infill: 40)
   or made by print(process: "SLS"), material "PA12"
   color "#f4b70f"
-  // Osa otáčení prochází přesně středem kola, proto se kolo natočí na místě.
-  sketch cheek_plan on yz(7 mm) { outline = path([-5 mm, 16 mm], arc([5 mm, 16 mm], through: [0, 11 mm]), line([5 mm, 36 mm]), line([-5 mm, 36 mm]), line([-5 mm, 16 mm])) }
-  cheek = extrude(cheek_plan, 2.5 mm)
-  other_cheek = mirror(cheek, across: yz)
+  // Stěna stojí mezi koly. Osa otáčení je přesně uprostřed, kola se při natáčení odvalí proti sobě.
+  sketch cheek_plan on yz(-2 mm) { outline = path([-5 mm, 16 mm], arc([5 mm, 16 mm], through: [0, 11 mm]), line([5 mm, 36 mm]), line([-5 mm, 36 mm]), line([-5 mm, 16 mm])) }
+  cheek = extrude(cheek_plan, 4 mm)
   sketch bridge_plan on xy(33 mm) { outline = circle(d: 21 mm) }
   bridge = extrude(bridge_plan, 3 mm)
   // Osazení se opírá jen o vnitřní kroužek ložiska.
@@ -19,4 +18,6 @@ part "Vidlice zadního kola" {
   axle_ways = cut(axle_plan)
   frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame axle = place(origin: [0, 0, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame right = place(origin: [2.6 mm, 0, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame left = place(origin: [-2.6 mm, 0, 16 mm], z: [-1, 0, 0], x: [0, 1, 0])
 }

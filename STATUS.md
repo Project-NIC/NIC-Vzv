@@ -13,9 +13,9 @@ nothing built.
 
 ## What is closed
 
-- the form: a fixed fork with two rails, a screw lift, two driven front wheels, a steered rear wheel
-  ([`PRINCIPLE.md`](PRINCIPLE.md)),
-- the model: 50 bodies, 2.80 kg, nothing collides at any height of the lift or angle of the rear
+- the form: a fixed fork with two rails, a screw lift, two driven front wheels, a steered double
+  wheel at the back ([`PRINCIPLE.md`](PRINCIPLE.md)),
+- the model: 52 bodies, 2.81 kg, nothing collides at any height of the lift or angle of the rear
   wheel ([`model/`](model/README.md)),
 - the main parts ([`PARTS.md`](PARTS.md)),
 - the pins of the STM32 and the logic of the board ([`board/`](board/README.md)),
@@ -36,8 +36,8 @@ nothing built.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
 - **The beeper, the lights and the beacon:** their parts; the beeper is not in the model.
 - **The middle version** ([`middle/`](middle/README.md)) is an idea on paper with a rough model.
-- **The cheap version** ([`cheap/`](cheap/README.md)) is an idea on paper with a rough model; first its
-  rangefinders have to be tried.
+- **The cheap version** ([`cheap/`](cheap/README.md)) is an idea on paper with a rough model; first
+  its rangefinders have to be tried.
 
 ## What awaits measurement
 

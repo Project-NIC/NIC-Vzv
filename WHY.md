@@ -15,7 +15,10 @@
 - **Jaws that grip the can:** more parts, a motor of their own and time for closing. Two rails under
   the rim do the same with the lift alone.
 - **Hydraulics:** a pump, valves and oil for 330 g of cans; a screw does it.
-- **A ball at the back:** simpler, but the robot is to steer like a forklift.
+- **A ball at the back:** simpler, but it slides, and the robot is to steer like a forklift.
+- **One wide rear wheel:** it grinds on the spot when the servo turns it.
+- **Two steered wheels far apart,** as on a big forklift: in a turn on the spot each needs another
+  angle, 25 degrees from straight across for wheels 10 cm apart. That takes a linkage.
 - **One driven wheel and a mechanical differential:** a motor for each front wheel does it without
   gears.
 - **Cameras on the fork:** the can would hide the view. They sit on top of the lift.

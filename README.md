@@ -28,8 +28,8 @@ in Prague.
   lift.
 - **It drives by the lines.** 16 sensors under the robot meet every line; a delay in the computer
   never throws it off.
-- **It steers like a forklift:** two driven wheels in front, one steered at the back. It turns on
-  the spot.
+- **It steers like a forklift:** two driven wheels in front, a steered double wheel at the back. It
+  turns on the spot.
 - **It beeps when it backs,** with a blue stripe on the floor behind it. White lights in front and
   an orange beacon on the roof belong to it too.
 
@@ -61,7 +61,7 @@ simulator leaves out mistakes.
 | [`board/`](board/README.md) | the logic of the board: pins, pace, link, states, faults |
 | [`program/`](program/README.md) | what the two programs do |
 | [`middle/`](middle/README.md) | the middle version: a ring of lasers in place of cameras, about 4 500 CZK |
-| [`cheap/`](cheap/README.md) | the cheap version: no cameras, about 2 500 CZK |
+| [`cheap/`](cheap/README.md) | the cheap version: no cameras, about 2 600 CZK |
 | [`model/`](model/README.md) | the 3D model |
 | [`calc/`](calc/sums.py), [`sim/`](sim/sim.py) | the sums and the simulator |
 | [`WHY.md`](WHY.md) | what was set aside and why |

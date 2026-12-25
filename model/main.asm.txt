@@ -25,7 +25,7 @@ assembly "VZV" {
   joint j_pocitac = fixed(podvozek.o, pocitac.o, same_way: true)
   joint j_zdvih_motor = fixed(podvozek.o, zdvih_motor.o, same_way: true)
   joint j_sroub = fixed(podvozek.o, sroub.o, same_way: true)
-  // Zadní kolo natáčí servo, pohánějí ho jen přední motory.
+  // Zadní dvojkolo natáčí servo, pohon mají jen přední kola.
   use drzak_serva = part("drzak_serva.part")
   joint j_drzak_serva = fixed(podvozek.o, drzak_serva.o, same_way: true)
   use lozisko = part("lozisko.part")
@@ -35,8 +35,12 @@ assembly "VZV" {
   use zadni_vidlice = part("zadni_vidlice.part")
   frame m_rizeni = place(origin: [0, 124 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
   joint rizeni = revolute(m_rizeni, zadni_vidlice.pivot, same_way: true, limit: -90..90 deg, at: 0 deg)
-  use zadni_kolo = part("zadni_kolo.part")
-  joint j_zadni_kolo = fixed(zadni_vidlice.axle, zadni_kolo.axle, same_way: true)
+  use osa_kola = part("osa_kola.part")
+  joint j_osa_kola = fixed(zadni_vidlice.axle, osa_kola.axle, same_way: true)
+  use zadni_kolo_p = part("zadni_kolo.part")
+  joint j_zadni_kolo_p = fixed(zadni_vidlice.right, zadni_kolo_p.axle, same_way: true)
+  use zadni_kolo_l = part("zadni_kolo.part")
+  joint j_zadni_kolo_l = fixed(zadni_vidlice.left, zadni_kolo_l.axle, same_way: true)
   joint j_tlacitko = fixed(podvozek.o, tlacitko.o, same_way: true)
   joint j_tlacitko_start = fixed(podvozek.o, tlacitko_start.o, same_way: true)
   // Světla: maják na střeše, bílá dopředu, modrý proužek na zem dozadu.

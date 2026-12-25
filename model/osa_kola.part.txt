@@ -1,0 +1,12 @@
+partdown 3
+part "Osa dvojkola" {
+  material "1018 steel"
+  mass 1.3 g
+  bought
+  designation "Ocelová osa 3 mm, délka 23 mm"
+  color "#b9bcc0"
+  // rough: jak budou kolečka zajištěna, není rozhodnuto.
+  sketch plan on yz(-11.5 mm) { outline = circle(d: 3 mm) }
+  rod = extrude(plan, 23 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

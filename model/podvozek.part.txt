@@ -35,8 +35,8 @@ part "Podvozek" {
   // Šrouby závaží zespodu.
   weight_screws = hole(floor.bottom, at: [[-35.5 mm, -116 mm], [35.5 mm, -116 mm], [-35.5 mm, -136 mm], [35.5 mm, -136 mm]], d: 4.4 mm)
   foot_ways = hole(floor.bottom, at: [[17.6 mm, -107.5 mm], [-17.6 mm, -107.5 mm], [17.6 mm, -140.5 mm], [-17.6 mm, -140.5 mm]], d: 2.8 mm)
-  // Otvor pro zadní řízené kolo.
-  wheel_way = hole(floor.bottom, at: [0, -124 mm], d: 38 mm)
+  // Otvor pro zadní dvojkolo.
+  wheel_way = hole(floor.bottom, at: [0, -124 mm], d: 41 mm)
   // Průchody pro kabely ke stožáru.
   sketch wire_plan on xz { outline = slot(from: [-19 mm, 74 mm], to: [19 mm, 74 mm], width: 7 mm) + slot(from: [-60 mm, 84 mm], to: [-50 mm, 84 mm], width: 6 mm) }
   wire_ways = cut(wire_plan, depth: 4 mm)

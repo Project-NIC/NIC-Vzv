@@ -26,7 +26,7 @@
 - **Vidí dokola.** Dvě kamery koukají ze střechy dozadu, dvě z vršku zdvihu dopředu.
 - **Jezdí podle čar.** Každou čáru potká 16 čidel pod robotem; zpoždění v počítači ho z ní nikdy
   nevyhodí.
-- **Zatáčí jako vysokozdvih:** vpředu dvě poháněná kola, vzadu jedno řízené. Otočí se na místě.
+- **Zatáčí jako vysokozdvih:** vpředu dvě poháněná kola, vzadu řízené dvojkolo. Otočí se na místě.
 - **Při couvání pípá,** za sebou svítí na zem modrý proužek. Nechybí bílá světla dopředu a oranžový
   maják na střeše.
 
@@ -60,7 +60,7 @@ Stránky jsou anglicky.
 | [`board/`](board/README.md) | logika desky: piny, tempo, spojení, stavy, poruchy |
 | [`program/`](program/README.md) | co dělají oba programy |
 | [`middle/`](middle/README.md) | prostřední verze: místo kamer obruč laserů, asi za 4 500 Kč |
-| [`cheap/`](cheap/README.md) | levná verze: bez kamer, asi za 2 500 Kč |
+| [`cheap/`](cheap/README.md) | levná verze: bez kamer, asi za 2 600 Kč |
 | [`model/`](model/README.md) | 3D model |
 | [`calc/`](calc/sums.py), [`sim/`](sim/sim.py) | výpočty a simulátor |
 | [`WHY.md`](WHY.md) | co jsme zavrhli a proč |

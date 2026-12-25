@@ -1,13 +1,13 @@
 partdown 3
-part "Zadní řízené kolo 32 mm" {
+part "Kolečko dvojkola 32 mm" {
   material "ABS"
-  mass 10 g
+  mass 7 g
   bought
-  designation "Kolečko 32 mm s pryží, šířka 12 mm, na osu 3 mm"
+  designation "Kolečko 32 mm s pryží, šířka 8 mm, na osu 3 mm"
   color "#2e3135"
   // rough: šířka a hmotnost jsou odhad.
-  sketch plan on yz(-6 mm) { outline = circle(d: 32 mm) }
-  tyre = extrude(plan, 12 mm)
+  sketch plan on yz { outline = circle(d: 32 mm) }
+  tyre = extrude(plan, 8 mm)
   sketch dish_plan on tyre.end { outline = circle(d: 22 mm) }
   dish = cut(dish_plan, depth: 1 mm)
   bore = hole(tyre.start, at: [0, 0], d: 3.1 mm)

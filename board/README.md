@@ -77,7 +77,7 @@ DS14258 Rev 6, tables 14 to 16 (the package's pins and their functions).
 - No crystal: the chip runs from its own oscillators, and its clock recovery system keeps the USB's
   clock right by the computer's own frames (DS14258).
 
-**The smaller versions** leave out the lift, the encoders, the servo and the battery protection,
+**The smaller versions** leave out the lift, the encoders and the battery protection,
 and use free pins for their eyes:
 
 | version | function | pins |
@@ -107,8 +107,9 @@ At 0.44 m/s the 15 mm line passes under a sensor in 34 ms, which is 339 samples.
 
 - **Two front motors, no differential.** For a speed `v` and a turning rate `w` the wheels run at
   `v - 88 mm * w` and `v + 88 mm * w` (the wheels are 176 mm apart).
-- **The rear wheel** is set to `atan(107 mm * w / v)`, 107 mm being the distance between the axles.
-- **Turn on the spot:** stop, rear wheel to 90 degrees, wait for it, then the wheels turn against
+- **The double wheel at the back** is set to `atan(107 mm * w / v)`, 107 mm being the distance
+  between the axles.
+- **Turn on the spot:** stop, double wheel to 90 degrees, wait for it, then the wheels turn against
   each other. The gyroscope measures the turn, the lines correct it.
 - **Crossing:** the front, side and rear sensors meet the cross line one after another. Their times
   give the position and the heading; the distance from the encoders starts again from zero.

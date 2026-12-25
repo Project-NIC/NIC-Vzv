@@ -18,11 +18,11 @@
 
 </div>
 
-The model is 278 mm long, 204 mm wide and 227 mm high, the two cans in its pocket not counted. The
+The model is 298 mm long, 204 mm wide and 227 mm high, the two cans in its pocket not counted. The
 sizes of the bought parts are estimates. [`model/small.py`](../model/small.py) writes it.
 
 The big VZV sees the whole field and plans ahead. The cheap one knows only what stands around it,
-and finds its cans while it drives. It takes about 2 500 CZK in place of 10 000 to 15 000.
+and finds its cans while it drives. It takes about 2 600 CZK in place of 10 000 to 15 000.
 
 ## What is different
 
@@ -33,7 +33,6 @@ and finds its cans while it drives. It takes about 2 500 CZK in place of 10 000 
 | line sensors | 16 in four strips | 16 in a ring |
 | wheel encoders | yes | no, the lines measure the way |
 | cans | lifted by a fork | pushed along the floor in a pocket for two |
-| rear wheel | steered by a servo | a ball |
 | battery | 12.8 V, 42 Wh | 6.4 V, 38 Wh |
 
 ## The ring of line sensors
@@ -69,7 +68,8 @@ line 15 mm wide; a sensor sees it when it is less than 7.5 mm from its middle:
 
 - **12 low, every 30 degrees.** The gaps between the cones are 5 degrees, that is 3.5 cm at a
   distance of 40 cm. A can is wider.
-- **4 high, one to each side,** above the height of a can. The rules want every robot at least 1.5
+- **4 high, one to each side,** 102 mm above the floor, so that the front one looks over the cans in
+  the pocket. The rules want every robot at least 1.5
   times as high as a can, so what only the low ones see is a can, and what the high ones see too is
   the opponent.
 
@@ -93,12 +93,17 @@ STM32H562VGT6: 1 MB of flash, 640 KB of RAM, 80 pins
 
 ## Movement and power
 
-- Two geared DC motors for 3 to 6 V with 65 mm wheels, each on a DRV8874 driver, and a ball at the
-  back. A blocked motor shows in the current that the driver measures.
+- Two geared DC motors for 3 to 6 V with 65 mm wheels, each on a DRV8874 driver. A blocked motor
+  shows in the current that the driver measures.
 - Two LiFePO4 cells 32700, 6 Ah, in series. The drivers work from 4.5 V and run straight from the
   battery; the program keeps the motors within 6 V when the battery is full.
 - The BQ76922 of the big one needs at least three cells, so here a small ready-made protection for
   two cells does the job.
+- **The back is that of the big one:** a double wheel with rubber tyres, turned by a servo, 107 mm
+  behind the front axle.
+- **The cells stand beside the double wheel,** so about 40 % of the weight lies on it and its rubber
+  holds. By the masses in the model, a part of them estimates, the robot tips forward only when it
+  brakes at about 0.6 g; it is allowed 0.2 g.
 - The stop button works as on the big one: its contact puts the drivers to sleep.
 
 ## Beeper and lights
@@ -122,9 +127,10 @@ gently, or a can slides out; if that is not enough, a small servo closes the poc
 | 16 × QRE1113GR | 240 | [LCSC](https://www.lcsc.com/product-detail/C232862.html) |
 | 16 × VL53L0X module | 940 | as in [`PARTS.md`](../PARTS.md) |
 | 2 × LiFePO4 32700 | 180 | [Mivvy](https://www.mivvyenergy.cz/en/lifepo4-cells), "from 89 CZK" |
-| **together** | **1 675** | |
+| servo MG90S | 90 | as in [`PARTS.md`](../PARTS.md), the lowest price |
+| **together** | **1 765** | |
 
-With the board, the gyroscope, the small parts and the printing about 2 500 CZK is expected; that
+With the board, the gyroscope, the small parts and the printing about 2 600 CZK is expected; that
 part is an estimate. The charger is not in it.
 
 ## How it would do
@@ -133,12 +139,12 @@ part is an estimate. The charger is not in it.
 
 | speed, m/s | our times | our cans, mean | fewest | theirs, mean | our last, s |
 |---|---|---|---|---|---|
-| 0.3 | x 1.0 | 12.0 | 12 | 0.0 | 62 |
-| 0.3 | x 1.5 | 12.0 | 12 | 0.0 | 93 |
-| 0.3 | x 2.0 | 12.0 | 12 | 0.0 | 124 |
-| 0.44 | x 1.0 | 12.0 | 12 | 0.0 | 53 |
-| 0.44 | x 1.5 | 12.0 | 12 | 0.0 | 80 |
-| 0.44 | x 2.0 | 12.0 | 12 | 0.0 | 107 |
+| 0.3 | x 1.0 | 12.0 | 12 | 0.0 | 70 |
+| 0.3 | x 1.5 | 12.0 | 12 | 0.0 | 106 |
+| 0.3 | x 2.0 | 12.0 | 12 | 0.0 | 141 |
+| 0.44 | x 1.0 | 12.0 | 12 | 0.0 | 62 |
+| 0.44 | x 1.5 | 12.0 | 12 | 0.0 | 93 |
+| 0.44 | x 2.0 | 12.0 | 12 | 0.0 | 123 |
 
 **The simulator tells the robot where the cans are,** and this one has to look for them. So the
 times are the best that could be, not a forecast.
@@ -152,6 +158,6 @@ times are the best that could be, not a forecast.
 - Whether 16 of them close together disturb each other.
 - How a can slides in the pocket when the robot turns and brakes.
 - The blocked current of the motors; no maker's datasheet was found.
-- The protection of the two cells and the charger.
+- The protection of the two cells and the charger; 5 V for the servo from a battery of 6.4 V.
 - The parts and the price of the beeper and the lights.
 - The gyroscope: the LSM6DSV16X of the big one, or a cheaper one.

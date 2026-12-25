@@ -59,8 +59,11 @@ left, right and back.
 
 - **Two front wheels, each with its own motor.** In a bend they turn at different speeds, so no
   differential gear is needed.
-- **One rear wheel turned by a servo,** as on a real forklift. It is not driven.
-- **On the spot:** the rear wheel turns to 90 degrees, then the front wheels run against each other.
+- **A double wheel at the back,** two small wheels with rubber tyres side by side on one pivot,
+  turned by one servo. It is not driven. Each of the two turns freely: when the servo turns them on
+  a standing robot they roll against each other, and in a turn on the spot neither slides.
+- **On the spot:** the double wheel turns to 90 degrees, then the front wheels run against each
+  other.
 
 ## How it lifts
 
