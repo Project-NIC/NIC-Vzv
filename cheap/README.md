@@ -91,6 +91,11 @@ STM32H562VGT6: 1 MB of flash, 640 KB of RAM, 80 pins
   two cells does the job.
 - The stop button works as on the big one: its contact puts the drivers to sleep.
 
+## Beeper and lights
+
+As on the big one: a beeper and a blue stripe on the floor while it goes backwards, white
+headlights in front.
+
 ## The cans
 
 The pocket in front takes two cans one behind the other. They slide on the floor, their walls turn
@@ -136,4 +141,5 @@ times are the best that could be, not a forecast.
 - How a can slides in the pocket when the robot turns and brakes.
 - The blocked current of the motors; no maker's datasheet was found.
 - The protection of the two cells and the charger.
+- The parts and the price of the beeper and the lights.
 - The gyroscope: the LSM6DSV16X of the big one, or a cheaper one.

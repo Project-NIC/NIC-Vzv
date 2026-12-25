@@ -64,6 +64,20 @@ Prices are rough and were looked up at the shops named; dollars are counted at 2
 The stop button can be this small because no motor current runs through it, only the signal that
 keeps the drivers awake. Pressed, it breaks both contacts. It is rated 0.1 A at 30 V.
 
+## Lights and sound
+
+In every version, as on a real forklift.
+
+| part | for | price | from |
+|---|---|---|---|
+| beeper with its own tone | on while the robot goes backwards | open | |
+| blue LED behind a slit and a lens | a stripe on the floor behind the robot | open | |
+| white LED | the headlights | open | |
+
+LEDs, not lasers: people and other robots' cameras are around. The stripe falls about 50 cm behind
+the robot, set by its tilt. On a real truck the spot falls some 2.5 to 5 m away; here that would be
+out of the field.
+
 ## The body
 
 Printed from PETG, with two steel blocks 50 × 20 × 40 mm at the back, 312 g each, against the weight

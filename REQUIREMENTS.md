@@ -12,9 +12,9 @@
 
 The task is Ketchup House at the Robotic Day in Prague: collect cans of tomato purée on a grid of
 black lines and bring home more of them than the opponent. The rules below were read only from
-search excerpts of the [rules of 2026](https://robotickyden.cz/2026/rules/2026-Ketchup_House-ENv1.pdf);
-where a year is given, from the rules of that year
-([2022](http://roboticday.org/2022/rules/2022-Ketchup_House-ENv1.pdf),
+search excerpts of the [rules of
+2026](https://robotickyden.cz/2026/rules/2026-Ketchup_House-ENv1.pdf); where a year is given, from
+the rules of that year ([2022](http://roboticday.org/2022/rules/2022-Ketchup_House-ENv1.pdf),
 [2024](https://robotickyden.cz/2024/rules/2024-Ketchup_House-ENv1.pdf)), "FAQ" being the
 organisers' answers of [2019](http://robotickyden.cz/2019/2019-faq_cz/) and
 [2025](https://robotickyden.cz/2025/faq-2025/). **The whole document is still to be read and every
@@ -44,6 +44,8 @@ line checked against it.**
 
 ## What we ask
 
+The beeper and the lights belong to every version: a forklift has them.
+
 | | value | how we know |
 |---|---|---|
 | cans carried at once | 2 | tried on the real cans |
@@ -54,5 +56,8 @@ line checked against it.**
 | stop button | motors and servo without power in any state of the programs | tried with the programs stopped |
 | computer silent | the robot brakes and lets the motors go within 0.2 s | the USB cable pulled out while driving |
 | battery | a whole day of matches with charging between them | about 1.7 h at 25 W, computed |
+| backing | beeps all the time it goes backwards | heard over a talking hall |
+| light at the back | a blue stripe on the floor about 50 cm behind, seen before the robot comes | seen in a lit hall |
+| light in front | white | seen in a lit hall |
 | touching the opponent | stops and backs away by itself | tried against a dummy robot |
 | size | 29.5 × 20.5 × 25 cm, lift down | from the model |

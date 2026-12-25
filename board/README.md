@@ -157,8 +157,18 @@ drivers to sleep.
 | servo MG90S | 5 V from its own supply of at least 2 A, switched by the stop button; the signal through a translator to 5 V | no maker's sheet in hand |
 | stop button | two contacts, both closed when released; only small currents flow through it | |
 
+## Beeper and lights
+
+The STM32 knows best when the robot goes backwards, so it switches the beeper and the blue stripe
+itself: on just before the wheels turn back, off when they stop. The headlights shine from the
+start of the match to its end. A pressed stop button does not switch the lights off.
+
+That takes three more outputs, and this package has no pin left; see *Open*.
+
 ## Open
 
+- **Three pins for the beeper, the blue and the white light.** The STM32H562VGT6 of the cheap
+  version has 80 pins in place of 49 and costs about the same.
 - The can's body and rim diameter decide the fork.
 - **Line sensors:** they sit 6 mm above the floor, the TCRT5000's best distance is 2.5 mm
   ([Vishay 83760](https://www.vishay.com/en/product/83760/)); the current of their lights, the load

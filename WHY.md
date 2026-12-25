@@ -36,6 +36,17 @@
 - **A bought battery protection:** 700 to 840 CZK and no datasheet to be found, so nobody knows when
   it switches off. The BQ76922 has one and sits on our board.
 
+## Eyes of the small versions
+
+- **A turning radar at 60 GHz:** one with a single beam gives one distance, and its beam is 65 × 53
+  degrees wide; for 10 degrees it needs a lens or a dish of 3.5 cm, for 6 degrees one of 6 cm. Eight
+  lasers of 64 zones see more finely and nothing turns.
+- **A radar with several antennas:** tells directions 15 to 30 degrees apart at best, for about
+  $200.
+- **A turning lidar with one level line:** from the roof it looks over the cans, lower down the
+  robot itself stands in its way.
+- **One laser of 64 zones that turns:** it measures 15 times a second, so the picture smears.
+
 ## Cameras
 
 - **Four USB cameras of one kind:** dearer. Two of them at the back can be small CSI ones.

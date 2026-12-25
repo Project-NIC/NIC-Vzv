@@ -30,6 +30,7 @@ in Prague.
   never throws it off.
 - **It steers like a forklift:** two driven wheels in front, one steered at the back. It turns on
   the spot.
+- **It beeps when it backs,** with a blue stripe on the floor behind it and white lights in front.
 
 29.5 × 20.5 × 25 cm, about 2.8 kg, 0.44 m/s, roughly 10 000–15 000 CZK in parts.
 
@@ -58,6 +59,7 @@ simulator leaves out mistakes.
 | [`PARTS.md`](PARTS.md) | the parts chosen, with prices |
 | [`board/`](board/README.md) | the logic of the board: pins, pace, link, states, faults |
 | [`program/`](program/README.md) | what the two programs do |
+| [`middle/`](middle/README.md) | the middle version: a ring of lasers in place of cameras, about 4 500 CZK |
 | [`cheap/`](cheap/README.md) | the cheap version: no cameras, about 2 500 CZK |
 | [`model/`](model/README.md) | the 3D model |
 | [`calc/`](calc/sums.py), [`sim/`](sim/sim.py) | the sums and the simulator |

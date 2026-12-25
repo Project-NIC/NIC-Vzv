@@ -11,10 +11,8 @@
 **Malý samostatný vysokozdvižný vozík, který sbírá plechovky** — najde je čtyřmi kamerami, jezdí po
 čarách hřiště a vozí je domů po dvou. Vzniká pro soutěž Ketchup House na Robotickém dni v Praze.
 
-[![License:
-MIT](https://img.shields.io/badge/License-MIT-red.svg)](https://opensource.org/licenses/MIT)
-[![License: CERN-OHL-P
-v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-red.svg)](https://ohwr.org/cern_ohl_p_v2.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](https://opensource.org/licenses/MIT)
+[![License: CERN-OHL-P v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-red.svg)](https://ohwr.org/cern_ohl_p_v2.txt)
 ![Version: 0.1 — concept](https://img.shields.io/badge/version-0.1%20concept-blue.svg)
 
 </div>
@@ -29,6 +27,7 @@ v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-red.svg)](https://ohw
 - **Jezdí podle čar.** Každou čáru potká 16 čidel pod robotem; zpoždění v počítači ho z ní nikdy
   nevyhodí.
 - **Zatáčí jako vysokozdvih:** vpředu dvě poháněná kola, vzadu jedno řízené. Otočí se na místě.
+- **Při couvání pípá,** za sebou svítí na zem modrý proužek a dopředu má bílá světla.
 
 29,5 × 20,5 × 25 cm, asi 2,8 kg, 0,44 m/s, díly zhruba za 10 000–15 000 Kč.
 
@@ -59,6 +58,7 @@ Stránky jsou anglicky.
 | [`PARTS.md`](PARTS.md) | vybrané díly s cenami |
 | [`board/`](board/README.md) | logika desky: piny, tempo, spojení, stavy, poruchy |
 | [`program/`](program/README.md) | co dělají oba programy |
+| [`middle/`](middle/README.md) | prostřední verze: místo kamer obruč laserů, asi za 4 500 Kč |
 | [`cheap/`](cheap/README.md) | levná verze: bez kamer, asi za 2 500 Kč |
 | [`model/`](model/README.md) | 3D model |
 | [`calc/`](calc/sums.py), [`sim/`](sim/sim.py) | výpočty a simulátor |

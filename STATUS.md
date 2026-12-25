@@ -34,6 +34,9 @@ nothing built.
 - **The line sensors:** 6 mm above the floor is too high, the part sees best at 2.5 mm.
 - **The board's size:** 120 × 28 mm is an estimate until it is drawn.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
+- **The beeper and the lights** are not in the model, and the STM32 needs three more pins for them
+  ([`board/`](board/README.md#open)).
+- **The middle version** ([`middle/`](middle/README.md)) is only an idea on paper.
 - **The cheap version** ([`cheap/`](cheap/README.md)) is only an idea on paper; first its
   rangefinders have to be tried.
 
@@ -50,6 +53,7 @@ nothing built.
 ```
 python3 calc/sums.py
 python3 calc/ring.py
+python3 calc/eyes.py
 python3 sim/sim.py
 python3 sim/sim.py --cheap 0.3
 ```
