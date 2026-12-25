@@ -18,8 +18,8 @@ Ketchup House na Robotickém dni v Praze.
 
 </div>
 
-> ⚠️ **Koncept 0.1:** mechanika je v modelu, logika desky a programy jsou popsané a zápas je
-> odsimulovaný na počítači. Nic není postavené ani změřené; viz
+> ⚠️ **Koncept 0.1:** mechanika je v modelu, zapojení desky je navržené, programy jsou popsané a
+> zápas je odsimulovaný na počítači. Nic není postavené ani změřené; viz
 > [co je hotové a co chybí](#co-je-hotové-a-co-chybí).
 
 ## Co to je
@@ -42,7 +42,7 @@ vidí a kdo mu velí.
 | | [levná](cheap/README.md) | [prostřední](middle/README.md) | [drahá](PRINCIPLE.md#what-the-expensive-one-sees) |
 |---|---|---|---|
 | | <img src="pictures/VZV-cheap.png" width="200" alt="levná verze"/> | <img src="pictures/VZV-middle.png" width="200" alt="prostřední verze"/> | <img src="pictures/VZV.png" width="200" alt="drahá verze"/> |
-| **díly asi za** | **4&nbsp;400 Kč** | **6&nbsp;300 Kč** | **11&nbsp;000–15&nbsp;000 Kč** |
+| **díly asi za** | **5&nbsp;000 Kč** | **7&nbsp;000 Kč** | **11&nbsp;000–15&nbsp;500 Kč** |
 | čím vidí | 16 dálkoměrů | 8 laserů po 64 bodech | 4 kamery |
 | co z toho ví | vzdálenosti ve 12 směrech | mapu podlahy kolem sebe | obraz celého hřiště |
 | kdo velí | STM32 na desce | STM32 na desce | počítač ROCK 5T |
@@ -75,6 +75,7 @@ Stránky jsou anglicky.
 | [`PRINCIPLE.md`](PRINCIPLE.md) | jak to funguje, s výpočty a odsimulovanými zápasy |
 | [`PARTS.md`](PARTS.md) | vybrané díly s cenami |
 | [`board/`](board/README.md) | logika desky: piny, tempo, spojení, stavy, poruchy |
+| [`board/BOARD.md`](board/BOARD.md) | zapojení desky: každá součástka a každý spoj |
 | [`program/`](program/README.md) | co dělají programy |
 | [`cheap/`](cheap/README.md) | levná verze: místo kamer dálkoměry |
 | [`middle/`](middle/README.md) | prostřední verze: místo kamer obruč laserů |
@@ -88,8 +89,8 @@ Stránky jsou anglicky.
 | | hotové | chybí |
 |---|---|---|
 | mechanika | 3D model všech tří; při rychlé kontrole si díly nikde nepřekážejí | kabely, pojistka, třetí spínač zdvihu, pípák a uchycení kapoty v modelu; pevnost dílů |
-| díly | hlavní vybrané, s cenami | světla, maják, pípák, nabíječka a její konektor |
-| naše deska | čipy, všechny piny, logika | zapojení a výkres |
+| díly | hlavní vybrané, s cenami | LED do světel a majáku, nabíječka, hlavní vypínač, konektory |
+| naše deska | logika, celé zapojení ověřené skriptem | výkres |
 | programy | popsané část po části; simulátor hraje celé zápasy | samotné programy |
 | výpočty | váha, převážení, baterie | jakékoli měření, nic není postavené |
 | soutěž | celá pravidla 2026, v tabulce vedle toho, co VZV má | místo na nálepku na střeše, jestli stačí malé stop tlačítko, otevřená kabina; změřená plechovka kvůli vidlici |

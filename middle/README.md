@@ -21,7 +21,7 @@ map.**
 
 It is the expensive one without its computer and cameras. In their place a hat with eight lasers
 sits on the roof, and the STM32 on the board does the deciding. It is 295 mm long, 205 mm wide,
-272 mm high and weighs about 2.0 kg by the model. About 6 300 CZK
+272 mm high and weighs about 2.0 kg by the model. About 7 000 CZK
 ([`PARTS.md`](../PARTS.md#what-they-cost)).
 
 ## The eyes
@@ -81,4 +81,5 @@ find its way back when it has lost them.
 - Whether a shiny can gives a good distance at a slant.
 - Whether eight of them side by side disturb each other.
 - How much the robot's own hood, mast and cans in the fork hide.
-- The current they take, for the size of the supply.
+- Whether their modules bring the 1.8 V and the translators [our board](../board/BOARD.md#open)
+  counts on.

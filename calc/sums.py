@@ -1,4 +1,4 @@
-"""VZV: the sums behind the pages. Masses and middles come from the model's build.
+"""NIC-VZV: the sums behind the pages. Masses and middles come from the model's build.
 
 A part's middle is the middle of its outline; printed parts weigh as printed, not as solid ones.
 Wires are not counted. Rough on purpose.
@@ -144,22 +144,28 @@ for a in (0.05, 0.1):
 print("tightest turn that keeps both front wheels going forward: double wheel at"
       f" {math.degrees(math.atan(WHEELBASE / HALF_TRACK)):.0f} degrees")
 print()
-print(f"| two cells nearly empty, {EMPTY} V, everything at its most | A from the battery |")
-print("|---|---|")
+# A at 3.3 V at the most: the STM32 at 250 MHz (ST DS14258, table 28), the lights of the 16 line
+# sensors (circuit.py), the gyroscope and small things; a VL53L0X (ST DocID029104, table 9), a
+# VL53L8CX with its 1.8 V (ST DS14161, table 14)
+CHIP, FLIGHT, LASER = 0.118 + 0.20 + 0.01, 0.040, 0.150
+sensors = (CHIP + 5 * FLIGHT, CHIP + 4 * FLIGHT + 8 * LASER, CHIP + 16 * FLIGHT)
 rock = 36 / 0.9 / EMPTY
-loads = (("ROCK 5T, 36 W through a converter of 90 %", rock),
-         ("three motors at the drivers' limit of 1.5 A", 4.5),
-         ("servo, 2 A at 5 V, 90 %", 2 * 5 / 0.9 / EMPTY),
-         ("lights and beacon, 0.5 A at 5 V, 90 %", 0.5 * 5 / 0.9 / EMPTY),
-         ("the board and its sensors, 1 A at 3.3 V, 90 %", 3.3 / 0.9 / EMPTY))
-for what, amps in loads:
-    print(f"| {what} | {amps:.1f} |")
-total = sum(a for _, a in loads)
-print(f"| **together** | **{total:.1f}** |")
 radio = 0.335 * 5 / 0.9 / EMPTY
-print("| without the ROCK, with the wireless module of 0.335 A at 5 V, 90 % |"
-      f" {total - rock + radio:.1f} |")
-print(f"| the cells give for good | {CELL_AMPS:.1f} |")
+print(f"| two cells nearly empty, {EMPTY} V, everything at its most: A from the battery |"
+      " expensive | middle | cheap |")
+print("|---|---|---|---|")
+loads = (("ROCK 5T, 36 W through a converter of 90 %", (rock, 0, 0)),
+         ("three motors at the drivers' limit of 1.5 A", (4.5,) * 3),
+         ("servo, 2 A at 5 V, 90 %", (2 * 5 / 0.9 / EMPTY,) * 3),
+         ("lights and beacon, 0.5 A at 5 V, 90 %", (0.5 * 5 / 0.9 / EMPTY,) * 3),
+         ("the wireless module, 0.335 A at 5 V, 90 %", (0, radio, radio)),
+         ("the STM32 and the sensors, " + ", ".join(f"{a:.2f}" for a in sensors)
+          + " A at 3.3 V, 90 %", [a * 3.3 / 0.9 / EMPTY for a in sensors]))
+for what, amps in loads:
+    print(f"| {what} | " + " | ".join(f"{a:.1f}" if a else "–" for a in amps) + " |")
+total = [sum(a[i] for _, a in loads) for i in range(3)]
+print("| **together** | " + " | ".join(f"**{a:.1f}**" for a in total) + " |")
+print("| the cells give for good |" + f" {CELL_AMPS:.1f} |" * 3)
 print()
 ripple = EMPTY * (1 - EMPTY / 12) / (2.2e-6 * 500e3)
 print("converter for the ROCK, 12 V, 2.2 uH, 500 kHz: peak"

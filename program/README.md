@@ -78,15 +78,15 @@ at the start it finds out which eyes are fitted and whether a ROCK speaks.
 
 | part | job |
 |---|---|
-| `sense` | the ADC fills a buffer by itself; notes the time when each line sensor meets a line |
-| `wheels` | speed of both wheels, limits of acceleration |
+| `sense` | the ADC fills a buffer by itself; notes the time when each line sensor meets a line. A reading with the sensors' lights off takes the hall's light away |
+| `wheels` | speed of both wheels, limits of acceleration; never a full 100 %, or the driver's [fault wire](../board/BOARD.md#4-the-motors-the-stop-button-the-servo) stays down |
 | `line` | keeps the robot on the line, joins the sensors with the gyroscope |
 | `eyes` | reads the rangefinders or the lasers, whichever are fitted |
 | `map`, `plan` | the same work as on the ROCK, in small: what stands on each crossing and which can comes next. They rest while a ROCK gives the orders |
 | `steer` | the angle of the rear wheel, waits until the servo gets there |
 | `lift` | up and down by the switches, with a time limit |
 | `step` | carries out one step from the ROCK and says when it is done |
-| `battery` | sets up the battery protection, counts the charge |
+| `battery` | writes [the settings](../board/BOARD.md#the-settings-of-u1) of the battery's protection, reads the charge; gives the ROCK its 12 V, not while charging |
 | `lights` | beeper, blue stripe, headlights, beacon |
 | `guard` | stop button, silence of the ROCK or the phone, driver faults, a push against something; it has the last word |
 | `link` | frames over the two serial lines, to the ROCK and to the wireless module |

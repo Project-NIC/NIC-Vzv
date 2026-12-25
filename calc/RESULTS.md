@@ -6,16 +6,16 @@ torque of one drive motor at 0.05 g, 2.5 kg, rolling taken as 4 %: 0.036 Nm
 torque of one drive motor at 0.1 g, 2.5 kg, rolling taken as 4 %: 0.056 Nm
 tightest turn that keeps both front wheels going forward: double wheel at 51 degrees
 
-| two cells nearly empty, 5.6 V, everything at its most | A from the battery |
-|---|---|
-| ROCK 5T, 36 W through a converter of 90 % | 7.1 |
-| three motors at the drivers' limit of 1.5 A | 4.5 |
-| servo, 2 A at 5 V, 90 % | 2.0 |
-| lights and beacon, 0.5 A at 5 V, 90 % | 0.5 |
-| the board and its sensors, 1 A at 3.3 V, 90 % | 0.7 |
-| **together** | **14.8** |
-| without the ROCK, with the wireless module of 0.335 A at 5 V, 90 % | 8.0 |
-| the cells give for good | 15.0 |
+| two cells nearly empty, 5.6 V, everything at its most: A from the battery | expensive | middle | cheap |
+|---|---|---|---|
+| ROCK 5T, 36 W through a converter of 90 % | 7.1 | – | – |
+| three motors at the drivers' limit of 1.5 A | 4.5 | 4.5 | 4.5 |
+| servo, 2 A at 5 V, 90 % | 2.0 | 2.0 | 2.0 |
+| lights and beacon, 0.5 A at 5 V, 90 % | 0.5 | 0.5 | 0.5 |
+| the wireless module, 0.335 A at 5 V, 90 % | – | 0.3 | 0.3 |
+| the STM32 and the sensors, 0.53, 1.69, 0.97 A at 3.3 V, 90 % | 0.3 | 1.1 | 0.6 |
+| **together** | **14.5** | **8.4** | **7.9** |
+| the cells give for good | 15.0 | 15.0 | 15.0 |
 
 converter for the ROCK, 12 V, 2.2 uH, 500 kHz: peak 8.5 A in its switch
 battery: 96 Wh, 3.8 h at 25 W, 12.0 h at 8 W

@@ -20,7 +20,7 @@
 
 It is the expensive one without its computer and cameras. With them VZV sees the whole field and
 plans ahead; the cheap one knows only what stands around it and finds its cans while it drives. It
-is 297 mm long, 205 mm wide, 236 mm high and weighs about 2.0 kg by the model. About 4 400 CZK
+is 297 mm long, 205 mm wide, 236 mm high and weighs about 2.0 kg by the model. About 5 000 CZK
 ([`PARTS.md`](../PARTS.md#what-they-cost)).
 
 ## The rangefinders

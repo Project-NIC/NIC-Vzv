@@ -12,8 +12,8 @@
 
 One board of our own, about 126 × 40 mm, the same in all three versions. It carries the STM32, the
 three motor drivers, the gyroscope, the battery's protection and the supplies. A version only leaves
-some parts and connectors empty. This page covers its logic. The power side is chosen, see
-[`PARTS.md`](../PARTS.md), its circuit is not drawn yet.
+some parts and connectors empty. This page covers its logic; every part and every wire of it is in
+[`BOARD.md`](BOARD.md).
 
 ## One program, with or without a computer
 
@@ -49,9 +49,9 @@ program. A pull-down resistor holds them off when a wire breaks or the STM32 is 
 
 ## Pins of the STM32 (LQFP100)
 
-The chip is the STM32H562VGT6. Of its 80 I/O pins the board uses 67 in every version and 11 more on
-the connector for the eyes; two are free. Each one is checked by a script against ST's datasheet
-DS14258 Rev 6, tables 14 to 16 (the package's pins and their functions).
+The chip is the STM32H562VGT6. The board uses all of its 80 I/O pins: 69 in every version and 11 on
+the connector for the eyes. Each one is checked against ST's datasheet DS14258 Rev 6, tables 14 to
+16 (the package's pins and their functions).
 
 | function | pins | count | peripheral |
 |---|---|---|---|
@@ -81,6 +81,8 @@ DS14258 Rev 6, tables 14 to 16 (the package's pins and their functions).
 | beeper, blue stripe, headlights | PH0, PH1, PD10 | 3 | output |
 | beacon | PC8 | 1 | TIM8 CH3, through the translator |
 | status light on the board | PB2 | 1 | output |
+| the 12 V of the ROCK on | PC14 | 1 | output |
+| the lights of the line sensors on | PC15 | 1 | output |
 
 - The number of a pin that interrupts is the number of its interrupt, and every one has a line of
   its own.
@@ -224,12 +226,13 @@ For tuning without a cable and for driving from a phone at a show. **Never in a 
 | part | setting | source |
 |---|---|---|
 | 3 × DRV8874 | speed on EN, direction on PH (PMODE low); current limit 1.5 A by 4.87 kΩ on IPROPI with VREF 3.3 V | TI DRV8874 datasheet |
-| BQ41Z50 | 2 LiFePO4 cells; protection, balancing and the count of charge in one chip. At the very first start a charger has to be connected, or it switches off; then the count of cells is set to two. It switches the cells off at 2.8 V each | TI SLUSFB5A, 7.2.1 |
+| BQ41Z50 | 2 LiFePO4 cells; protection, balancing and the count of charge in one chip. It switches the cells off at 2.8 V each. At the very first start a charger has to be in; then the STM32 writes [its settings](BOARD.md#the-settings-of-u1) | TI SLUSFB5A, 7.2.1 |
 | 2 × LM62460 | 5 V and 3.3 V. The chip needs 0.45 V more at its input than it gives (typical), so the 5 V holds down to the 5.6 V at which the cells are switched off | TI SNVSBZ4A, 7.8 |
 | TPS61288 | only the expensive version: 12 V for the ROCK, 2.2 µH, 500 kHz. At 36 W and 5.6 V from the cells its switch sees 8.5 A at the peak; its limit is at least 12 A. The 12 V goes to the pins 12V and GND meant for the ROCK's PoE module, for its power jack faces a cell and no plug fits there | TI TPS61288 datasheet, 7.3 and 7.5; [ROCK 5T schematic 1.2](https://dl.radxa.com/rock5/5t/docs/hw/radxa_rock5t_schematic_v1.2_20250109.pdf), sheet 35 |
 | LSM6DSV16X | SPI, its interrupt on PE5 | ST DS13510 Rev 4 |
 | servo MG90S | 5 V, at least 2 A, switched by the stop button; the signal through a translator to 5 V | no maker's sheet in hand |
 | stop button | two contacts, both closed when released; only small currents flow through it | |
+| main switch | a small one: it only tells the BQ41Z50 to switch the cells on. A charger does the same by itself, so the robot charges either way | TI SLUUCP8B |
 | module XIAO ESP32C3 | not with a ROCK. Plugged in by two rows of 7 pins; used are 5V, through a diode as Seeed asks, GND, D2 as RX on PD8 and D3 as TX on PD9, 3.3 V levels. Its pin TX stays free: the chip writes messages there when it starts. It takes 0.335 A at the most, when it sends | [Seeed](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/); [ESP32-C3 datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf) v2.5, 3.2 and table 5-7 |
 
 ## Beeper and lights
@@ -246,14 +249,12 @@ A pressed stop button does not switch the lights off.
 
 ## Open
 
-- The parts of the beeper, the lights and the beacon, and the current they take from the 5 V.
+- What is open in the circuit is on [its page](BOARD.md#open).
+- The LEDs of the lights and the beacon, and the current they take from the 5 V.
 - The can's body and rim diameter decide the fork.
 - **Line sensors:** they sit 3 mm above the floor, the TCRT5000's best distance is 2.5 mm
   ([Vishay 83760](https://www.vishay.com/en/product/83760/)); whether they catch on the mat's
-  joints; the current of their lights, the load
-  resistors and the influence of the hall's lighting.
-- The transistors and the measuring resistor of the battery's protection, and its limit of current.
-- The current of the rangefinders and the lasers from 3.3 V.
+  joints.
 - The motors' pull at this gear and their blocked current; the shops do not state them.
 - How long the STM32 waits for the ROCK before it goes on alone.
 - **Wireless:** whether the wire of the ROCK's antenna reaches the cab and whether one antenna is

@@ -17,13 +17,19 @@ looked up at the shops named; dollars are counted at 22 CZK, euros at 25 CZK.
 
 ### The board
 
+Every part on it, down to the last resistor, stands with its code at LCSC in
+[`board/BOARD.md`](board/BOARD.md); here are the main ones.
+
 | part | for | price | from |
 |---|---|---|---|
 | STM32H562VGT6 | the controller | $4.80 | [TME](https://www.tme.com/us/en-us/details/stm32h562vgt6/st-microcontrollers/stmicroelectronics/) |
-| 3 × DRV8874 | the motors' drivers; bear a blocked motor | $0.62–1.17 each | [TI](https://www.ti.com/lit/ds/symlink/drv8874.pdf), [LCSC](https://www.lcsc.com/product-detail/C1855818.html) |
-| BQ41Z50 | protects, balances and measures the two cells | $6–7.50 | [TI](https://www.ti.com/product/BQ41Z50), [prices](https://www.flux.ai/adrian95/bq41z50rsnr.md) |
-| 2 × LM62460 | 5 V for the servo and the lights, 3.3 V for the board; 6 A each, from 3 V up | open | [TI](https://www.ti.com/product/LM62460) |
-| LSM6DSV16X | gyroscope | open | ST DS13510 |
+| 3 × DRV8874 | the motors' drivers; bear a blocked motor | $3.03 each | [TI](https://www.ti.com/lit/ds/symlink/drv8874.pdf), [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV8874PWPR/11502339) |
+| BQ41Z50 | protects, balances and measures the two cells | $8.68 | [TI](https://www.ti.com/product/BQ41Z50), [LCSC](https://www.lcsc.com/product-detail/C48397778.html) |
+| 2 × CSD17576Q5B | the transistors that switch the cells on and off | $1.08 each | [LCSC](https://www.lcsc.com/product-detail/C157569.html) |
+| TPS259474L | guards the charger's socket | $1.46 | [LCSC](https://www.lcsc.com/product-detail/C2864845.html) |
+| 2 × LM62460 | 5 V for the servo and the lights, 3.3 V for the board; 6 A each, from 3 V up | $4.13 each | [TI](https://www.ti.com/product/LM62460), [LCSC](https://www.lcsc.com/product-detail/C3188408.html) |
+| LSM6DSV16X | gyroscope | $2.87 | ST DS13510, [LCSC](https://www.lcsc.com/product-detail/C5267406.html) |
+| the small parts | all the rest on the board, without the plugs | $6.40 | LCSC |
 | 16 × TCRT5000 | line sensors, on four small strips | 190 CZK | [Vishay](https://www.vishay.com/en/product/83760/) |
 | 4 × VL53L0X module | distance close to the robot, one to each side | 235 CZK | |
 
@@ -50,13 +56,14 @@ gear, so the pull is still to be measured.
 |---|---|---|---|
 | 2 × LiFePO4 cell BYD 4680, 15 Ah, 330 g, in series | 6.4 V, 96 Wh; the counterweight of the cans too | 995 CZK | [akkuteile.de](https://www.akkuteile.de/en/byd-4680-3-2v-3-3v-15000mah-lifepo4-lithium-iron-phosphate-rechargeable-battery-rechargeable_100735_3431), €19.90 each |
 | fuse 20 A, a car's blade fuse in a holder | in the wire right at the cells | open | |
-| charger for two LiFePO4 cells, 7.3 V | bought ready made, outside the robot | open | |
+| charger for two LiFePO4 cells, 7.3 V, at most 3.9 A | bought ready made, outside the robot; it has to give its voltage without seeing a battery, see [`BOARD.md`](board/BOARD.md#1-the-battery-the-main-switch-the-charger) | open | |
 | connector for the charger | on the right side of the body | open | |
 
 **The cells are switched off at 2.8 V each.** Just before that, with everything at its most, the
-expensive version takes 14.8 A and the others 8.0 A ([`calc/`](calc/RESULTS.md)). The cells give
-15 A for good; lower, the same power would need more. The expensive version has almost no reserve
-here; the [FC4680P](https://www.batterydesign.net/byd-fc4680p/) for 45 A has the same size.
+expensive version takes 14.5 A, the middle one 8.4 A and the cheap one 7.9 A
+([`calc/`](calc/RESULTS.md)). The cells give 15 A for good; lower, the same power would need more.
+The expensive version has almost no reserve here; the
+[FC4680P](https://www.batterydesign.net/byd-fc4680p/) for 45 A has the same size.
 
 The cells have flat ends, so strips are welded on. One stands with its plus up, the other with its
 plus down: a strip joins them at the top and both wires leave at the bottom.
@@ -67,15 +74,18 @@ plus down: a strip joins them at the top and both wires leave at the bottom.
 |---|---|---|---|
 | button 8 × 8 mm that stays pressed, two changeover contacts, red cap | stop | open | [the kind](https://www.swiclick.com/product/6pin-8mmx8mm-miniature-self-locking-switch/) |
 | button 8 × 8 mm, green cap | start | open | |
+| small switch that stays | the main switch | open | |
 
 The stop button can be this small because no motor current runs through it, only the signal that
-keeps the drivers awake. Pressed, it breaks both contacts. It is rated 0.1 A at 30 V.
+keeps the drivers awake. Pressed, it breaks both contacts. It is rated 0.1 A at 30 V. The main
+switch is small for the same reason: it only tells the battery's protection to switch the
+cells on.
 
 ### Lights and sound
 
 | part | for | price | from |
 |---|---|---|---|
-| beeper with its own tone | on while the robot goes backwards | open | |
+| beeper TMB12A05, 5 V, its own tone | on while the robot goes backwards | with the small parts | |
 | blue LED behind a slit and a lens | a stripe on the floor behind the robot | open | |
 | white LED | the headlights | open | |
 | ring of orange LEDs on one wire, under a clear cap | the beacon on the roof | open | |
@@ -110,7 +120,7 @@ against the cans. All of it is in [`model/`](model/README.md).
 | **the expensive one** | | | |
 | Radxa ROCK 5T, 8 GB | the computer | 4 200–6 900 CZK | [Radxa](https://docs.radxa.com/en/rock5/rock5t/getting-started/interface-usage/mipi-csi) |
 | cooler with a fan | for the ROCK | 310 CZK | [AliExpress](https://www.aliexpress.com/item/1005009930676090.html) |
-| TPS61288 | 12 V for the ROCK from the two cells, 36 W at most | open | [TI](https://www.ti.com/product/TPS61288) |
+| TPS61288, behind it a second TPS259474L, their small parts | 12 V for the ROCK from the two cells, 36 W at most | $4.41 | [TI](https://www.ti.com/product/TPS61288), [LCSC](https://www.lcsc.com/product-detail/C5219223.html) |
 | 2 × USB camera, 2 Mpx, 120°, 38 × 38 mm | forward, on the lift | 1 700–3 000 CZK | [Arducam IMX291](https://rpishop.cz/usb-kamerove-moduly/2920-arducam-kamerovy-modul-2mp-imx291-120-usb-20-s-mikrofony.html) |
 | 2 × CSI camera OV5647, 120° | backward, on the roof | 270–650 CZK | [eBay](https://www.ebay.com/itm/116006800180) |
 | 2 × flat cable Radxa AC008 | for the CSI cameras | 100 CZK | [TinyTronics](https://www.tinytronics.nl/en/cables-and-connectors/cables-and-adapters/ffc/radxa-camera-fpc-cable-for-camera-8m-219-with-rock-5) |
@@ -124,10 +134,10 @@ against the cans. All of it is in [`model/`](model/README.md).
 
 | | base, the priced parts | what it adds | about, with the rest |
 |---|---|---|---|
-| cheap | 2 735 CZK | 705 CZK | **4 400 CZK** |
-| middle | 2 735 CZK | 2 640 CZK | **6 300 CZK** |
-| expensive | 2 735 CZK | 6 640–11 020 CZK | **11 000–15 000 CZK** |
+| cheap | 3 350–3 580 CZK | 705 CZK | **5 000 CZK** |
+| middle | 3 350–3 580 CZK | 2 640 CZK | **7 000 CZK** |
+| expensive | 3 350–3 580 CZK | 6 735–11 115 CZK | **11 000–15 500 CZK** |
 
-The rest is an estimate: the board and its small parts, the supplies, the gyroscope, the printing
-and everything marked open. The charger, the wireless module with its antenna and the postage are
-not in it.
+Added up by [`calc/cost.py`](calc/cost.py). The rest is an estimate of 900 CZK: the bare board, the
+plugs, the printing and everything marked open. The charger, the wireless module with its antenna
+and the postage are not in it.

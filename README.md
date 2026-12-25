@@ -18,8 +18,8 @@ for Ketchup House at the Robotic Day in Prague.
 
 </div>
 
-> ⚠️ **Concept 0.1:** the mechanics are modelled, the logic of the board and the programs are
-> described and a match is simulated on a PC. Nothing is built or measured; see
+> ⚠️ **Concept 0.1:** the mechanics are modelled, the circuit of the board is worked out, the
+> programs are described and a match is simulated on a PC. Nothing is built or measured; see
 > [what is done and what is open](#done-and-open).
 
 ## What it is
@@ -43,7 +43,7 @@ What the robot sees by and who decides makes the price.
 | | [cheap](cheap/README.md) | [middle](middle/README.md) | [expensive](PRINCIPLE.md#what-the-expensive-one-sees) |
 |---|---|---|---|
 | | <img src="pictures/VZV-cheap.png" width="200" alt="the cheap one"/> | <img src="pictures/VZV-middle.png" width="200" alt="the middle one"/> | <img src="pictures/VZV.png" width="200" alt="the expensive one"/> |
-| **parts, about** | **4&nbsp;400 CZK** | **6&nbsp;300 CZK** | **11&nbsp;000–15&nbsp;000 CZK** |
+| **parts, about** | **5&nbsp;000 CZK** | **7&nbsp;000 CZK** | **11&nbsp;000–15&nbsp;500 CZK** |
 | sees by | 16 rangefinders | 8 lasers of 64 zones | 4 cameras |
 | what it knows | distances in 12 directions | a map of the floor around it | a picture of the whole field |
 | decides | the STM32 on the board | the STM32 on the board | the computer ROCK 5T |
@@ -75,6 +75,7 @@ mistakes.
 | [`PRINCIPLE.md`](PRINCIPLE.md) | how it works, with the sums and the simulated matches |
 | [`PARTS.md`](PARTS.md) | the parts chosen, with prices |
 | [`board/`](board/README.md) | the logic of the board: pins, pace, link, states, faults |
+| [`board/BOARD.md`](board/BOARD.md) | the circuit of the board: every part and every wire |
 | [`program/`](program/README.md) | what the programs do |
 | [`cheap/`](cheap/README.md) | the cheap version: rangefinders in place of cameras |
 | [`middle/`](middle/README.md) | the middle version: a ring of lasers in place of cameras |
@@ -88,8 +89,8 @@ mistakes.
 | | done | open |
 |---|---|---|
 | mechanics | a 3D model of all three; a quick check found no parts in each other's way | wires, the fuse, the lift's third switch, the beeper and what holds the hood in the model; the strength of the parts |
-| parts | the main ones, with prices | the lights, the beacon, the beeper, the charger and its connector |
-| our board | the chips, every pin, the logic | the circuit and the drawing |
+| parts | the main ones, with prices | the LEDs of the lights and the beacon, the charger, the main switch, the plugs |
+| our board | the logic, the whole circuit, checked by a script | the drawing |
 | programs | described part by part; a simulator plays whole matches | the programs themselves |
 | sums | weight, tipping, battery | every measurement, for nothing is built |
 | the contest | the whole rules of 2026, in a table beside what VZV has | a place for the sticker on the roof, whether the small stop button is enough, the open cab; a measured can for the fork |

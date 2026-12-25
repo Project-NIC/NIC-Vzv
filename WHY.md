@@ -43,6 +43,8 @@
 - **Separate modules with wires between them:** wires are what breaks on such a robot.
 - **The motors' current through the stop button:** small buttons mostly bear 3 A at most, and
   the one on the roof has to be small.
+- **A main switch in the wire from the cells:** it would have to break 15 A. The protection has two
+  transistors in that wire already, a small switch only tells it to turn them off.
 - **A bought battery protection:** no datasheet to be found, so nobody knows when it switches off.
   The BQ41Z50 has one and sits on our board.
 - **Four cells for 12.8 V:** other motors than in the cheaper versions, and only the ROCK needs more

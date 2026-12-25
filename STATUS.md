@@ -2,8 +2,8 @@
 
 # Status
 
-**Concept 0.1:** the mechanics modelled, the logic and the programs described, a match simulated;
-nothing built.
+**Concept 0.1:** the mechanics modelled, the board's circuit worked out, the programs described, a
+match simulated; nothing built.
 
 ↑ [VZV](README.md)
 
@@ -21,6 +21,7 @@ nothing built.
   rear wheel moved found no parts in each other's way ([`model/`](model/README.md)),
 - the main parts, the battery and its protection among them ([`PARTS.md`](PARTS.md)),
 - the pins of the STM32 and the logic of the board ([`board/`](board/README.md)),
+- its circuit, every part and every wire, held by a script ([`board/BOARD.md`](board/BOARD.md)),
 - what the programs do ([`program/`](program/README.md)),
 - how many cans a match gives on paper ([`sim/`](sim/sim.py)),
 - what the rules of 2026 ask, read whole ([`REQUIREMENTS.md`](REQUIREMENTS.md)).
@@ -33,13 +34,15 @@ nothing built.
   the top side, a cab that is not see-through, rails without sharp ends. Whether the small stop
   button is big enough for the referee. The numbers are in
   [`REQUIREMENTS.md`](REQUIREMENTS.md#the-robot).
-- **The power side of the board:** its circuit, and how long the battery's protection bears more
-  than the 15 A the cells give for good; the expensive version comes within 0.2 A of it.
+- **The board:** its drawing; the kind of cells written into the battery's protection; how long the
+  cells bear more than 15 A; and what else its page lists
+  ([`board/BOARD.md`](board/BOARD.md#open)).
+- **The main switch:** its type and its place on the body.
 - **The wires in the body** and the fuse at the cells are not in the model.
 - **The third switch of the lift** at 10 mm is in the logic, not yet in the model.
 - **The board's size:** 126 × 40 mm is an estimate until it is drawn.
 - **The motors' and the servo's data** come from shops; no maker's datasheet was found.
-- **The beeper, the lights and the beacon:** their parts; the beeper is not in the model.
+- **The lights and the beacon:** their LEDs. The beeper is not in the model.
 - **The charger and its connector:** the type.
 - **The hood:** what holds it and the cab is not in the model. It comes off when the wireless module
   is pulled out before a match.
@@ -59,7 +62,9 @@ nothing built.
 ## What anyone can check
 
 ```
+python3 calc/circuit.py
 python3 calc/sums.py
+python3 calc/cost.py
 python3 calc/eyes.py
 python3 sim/sim.py
 ```
