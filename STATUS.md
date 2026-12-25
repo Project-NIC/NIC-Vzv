@@ -15,7 +15,7 @@ nothing built.
 
 - the form: a fixed fork with two rails, a screw lift, two driven front wheels, a steered double
   wheel at the back ([`PRINCIPLE.md`](PRINCIPLE.md)),
-- the model: 52 bodies, 2.81 kg, nothing collides at any height of the lift or angle of the rear
+- the model: 50 bodies, 2.78 kg, nothing collides at any height of the lift or angle of the rear
   wheel ([`model/`](model/README.md)),
 - the main parts ([`PARTS.md`](PARTS.md)),
 - the pins of the STM32 and the logic of the board ([`board/`](board/README.md)),

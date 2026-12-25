@@ -22,7 +22,7 @@ the front axle is at y = 17.
 | `podvozek`, `karoserie`, `kapota`, `kabina` | chassis, yellow body, hood, cab |
 | `stozar`, `sane`, `lista`, `pricka` | mast, the lift's carriage with the fork, the rail under the rim, crossbar |
 | `zdvih_motor`, `sroub`, `matice`, `tyc` | the lift: motor, screw, nut, rod |
-| `motor`, `kolo`, `ozdobne_kolo` | drive motor, front wheel, a wheel only for looks |
+| `motor`, `kolo` | drive motor, front wheel |
 | `zadni_vidlice`, `zadni_kolo`, `osa_kola`, `lozisko`, `servo`, `drzak_serva` | the double wheel at the back: its pivot, one of its wheels, axle, bearing, servo, holder |
 | `pocitac`, `ridici_deska`, `baterie`, `zavazi` | computer, our board, battery, steel weights |
 | `kamera`, `kamera_csi`, `dalkomer`, `cidla_cary`, `spinac` | cameras, rangefinder, line sensors, switch |

@@ -23,14 +23,18 @@ tlacitko_start 4 20 208
 drzak_serva 22.9 124 37
 lozisko 12 124 42
 servo 14 119 61
-zadni_vidlice 3.4 124 29
-zadni_kolo 10 124 16
+zadni_vidlice 3.1 124 29
+osa_kola 1.3 124 16
+zadni_kolo_p 7 124 16
+zadni_kolo_l 7 124 16
+majak 8 87 225
+svetlo_p 4 15 79
+svetlo_l 4 15 79
+modre_svetlo 5 108 208
 motor_p 100 17 32
 motor_l 100 17 32
 tyc_p 39.8 -12 98
 tyc_l 39.8 -12 98
-ozdobne_kolo_p 15.4 116 28
-ozdobne_kolo_l 15.4 116 28
 kolo_p 38 17 32
 kolo_l 38 17 32
 dalkomer_dole 2 -2 40
@@ -82,10 +86,10 @@ print(f"stop from it at 0.2 g: {v * v / 2 / (0.2 * G) * 100:.1f} cm")
 print(f"a 15 mm line under a sensor: {15 / v:.0f} ms, {15 / v * 10:.0f} samples at 10 kHz")
 print(f"lift 65 mm, 2 mm a turn at 600 rpm: {65 / (2 * 600 / 60):.2f} s; 10 mm: {10 / 20:.2f} s")
 print(f"battery: {4 * 3.2 * 3.3:.0f} Wh, {4 * 3.2 * 3.3 / 25:.1f} h at 25 W")
-print(f"tightest turn that keeps both front wheels going forward: rear wheel at"
+print(f"tightest turn that keeps both front wheels going forward: double wheel at"
       f" {math.degrees(math.atan(WHEELBASE / HALF_TRACK)):.0f} degrees")
 print()
-print("| cans | lift, mm | mass, kg | tips when braking at | weight on the rear wheel |")
+print("| cans | lift, mm | mass, kg | tips when braking at | weight on the double wheel |")
 print("|---|---|---|---|---|")
 for cans, lift in ((0, 0), (1, 10), (2, 10), (1, 65), (2, 65)):
     m, a, share = balance(cans, lift)

@@ -85,7 +85,7 @@ second. A trip for two cans has four moves of the lift, so it saves 11 s.
 [`calc/RESULTS.md`](calc/RESULTS.md). The weights come from the model and are partly estimates.
 
 - At full speed the robot stops in 5 cm at 0.2 g.
-- Two cans at 65 mm tip it at 0.25 g, at 10 mm at 0.29 g. Braking is therefore held to 0.2 g, and
+- Two cans at 65 mm tip it at 0.24 g, at 10 mm at 0.28 g. Braking is therefore held to 0.2 g, and
   the robot carries low.
 - A 15 mm line passes under a sensor in 34 ms, which is 339 samples.
 
