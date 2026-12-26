@@ -1,0 +1,20 @@
+partdown 3
+part "Motorek TT 1:48" {
+  material "ABS"
+  mass 30 g
+  bought
+  designation "TT motor s plastovou převodovkou 1:48, 3 až 6 V"
+  color "#f2c230"
+  // rough: 70 x 22 x 18 mm je z obchodu, poloha hřídele a zaoblení motoru jsou odhad.
+  sketch box_plan on yz(40.1 mm) { outline = rect(37 mm, 22 mm, center: [7.5 mm, 34 mm], corner: 2 mm) }
+  box = extrude(box_plan, 18 mm)
+  sketch can_plan on box.back { outline = circle(d: 20 mm, center: [-49.1 mm, 34 mm]) & rect(15.4 mm, 24 mm, center: [-49.1 mm, 34 mm]) }
+  can = extrude(can_plan, 33 mm)
+  sketch shaft_plan on yz(31 mm) { outline = circle(d: 5.4 mm, center: [0, 34 mm]) & rect(3.7 mm, 8 mm, center: [0, 34 mm]) }
+  shaft = extrude(shaft_plan, 36 mm)
+  color can.sides "#9a9da1"
+  color can.end "#9a9da1"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

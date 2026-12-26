@@ -1,0 +1,29 @@
+partdown 3
+part "Vana" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  color "#2e3135"
+  // Osa kol je y = 0, dopředu je -y. Vpředu se na čelo šroubuje kapsa, shora se nasadí kryt.
+  let front = -42.6 mm
+  let back = 117.4 mm
+  let half = 60.5 mm
+  sketch floor_plan on xy(8 mm) { outline = rect(2 * half, back - front, center: [0, (back + front) / 2], corner: [2 mm, 2 mm, 8 mm, 8 mm]) }
+  floor = extrude(floor_plan, 2.4 mm)
+  sketch wall_plan on xy(8 mm) { outline = rect(2 * half, back - front, center: [0, (back + front) / 2], corner: [2 mm, 2 mm, 8 mm, 8 mm]) - rect(2 * half - 4.8 mm, back - front - 4.8 mm, center: [0, (back + front) / 2], corner: [0, 0, 5.6 mm, 5.6 mm]) }
+  walls = extrude(wall_plan, 38 mm)
+  // Hřídel motorku a dva šrouby M3. // rough: poloha šroubů je odhad.
+  sketch shaft_plan on yz { outline = circle(d: 8 mm, center: [0, 34 mm]) + circle(d: 3.2 mm, center: [20.5 mm, 25.2 mm]) + circle(d: 3.2 mm, center: [20.5 mm, 42.8 mm]) }
+  shaft_holes = cut(shaft_plan)
+  // Okénka čidel čáry: čtyři hned za kapsou, po jednom na ose u kol.
+  sketch eye_plan on xy(8 mm) { outline = repeat(rect(11 mm, 7 mm), at: [[-21 mm, -36 mm], [-7 mm, -36 mm], [7 mm, -36 mm], [21 mm, -36 mm], [-48 mm, 0], [48 mm, 0]]) }
+  eyes = cut(eye_plan)
+  // Lůžko skleněnky: kulička 16 mm se do něj zacvakne zdola.
+  sketch seat_plan on xy(5 mm) { outline = circle(d: 22 mm, center: [0, 102 mm]) }
+  seat = extrude(seat_plan, 14 mm)
+  frame ball_axis = place(origin: [0, 102 mm, 8 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch ball_plan on ball_axis { outline = path([0, -8.3 mm], arc([0, 8.3 mm], through: [8.3 mm, 0])) }
+  ball_way = cut(ball_plan, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

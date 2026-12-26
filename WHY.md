@@ -17,8 +17,6 @@
 - **Hydraulics:** a pump, valves and oil for 330 g of cans; a screw does it.
 - **A ball at the back:** simpler, but it slides, and the robot is to steer like a forklift.
 - **One wide rear wheel:** it grinds on the spot when the servo turns it.
-- **A pocket in place of the lift on the cheaper versions:** the cans would slide on the floor and
-  drop out when the robot brakes. The lift costs about 300 CZK and keeps one chassis for all.
 - **Two steered wheels far apart,** as on a real forklift: in a turn on the spot each needs another
   angle, 25 degrees from straight across for wheels 10 cm apart. That takes a linkage.
 - **One driven wheel and a mechanical differential:** a motor for each front wheel does it without
@@ -55,7 +53,7 @@
 - **The yellow plastic motors:** they stop at 0.8 kg·cm, 0.078 Nm
   ([Adafruit](https://www.adafruit.com/products/3777)), and the robot asks 0.056 Nm of each at
   0.1 g. At such a load they only crawl. The metal ones cost about 215 CZK more a side,
-  wheel included.
+  wheel included. The cheapest version has a third of the weight and gets by with them.
 - **USB between the ROCK and the board:** it wants drivers and a stack on both sides for a few kB a
   second. Two wires do it.
 - **Ethernet between them:** the STM32H562 has none.
@@ -80,6 +78,17 @@
 - **A turning lidar with one level line:** from the roof it looks over the cans, lower down the
   robot itself stands in its way.
 - **One laser of 64 zones that turns:** it measures 15 times a second, so the picture smears.
+
+## The cheapest version
+
+- **A sensor that finds the cans:** the robot drives along all the rows anyway. Leaving out the
+  empty ones brings about half a can against VZV ([`sim/`](sim/PUSH.md)).
+- **Pushing a can at its middle or its top:** it trips over the smallest step and falls at 1.2 N or
+  less. Near the floor it takes 6.4 N, more than the wheels can give ([`calc/`](calc/PUSH.md)).
+- **The L298N driver,** the usual one on small robots: at 1 A it takes 1.8 to 3.2 V of the 7.2 V
+  for itself (ST DS0218 Rev 5, table 4), and with three cans up to a third of the speed is gone
+  ([`calc/`](calc/PUSH.md)). The DRV8833 takes 0.36 V (TI SLVSAR1E, 360 mΩ), and its module costs
+  less.
 
 ## Cameras
 

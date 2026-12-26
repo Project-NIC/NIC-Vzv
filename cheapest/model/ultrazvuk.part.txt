@@ -1,0 +1,22 @@
+partdown 3
+part "Ultrazvuk HC-SR04" {
+  material "FR4"
+  mass 9 g
+  bought
+  designation "HC-SR04, 45 x 20 x 15 mm"
+  color "#c9ccd0"
+  // rough: válečky 16 mm po 26 mm jsou odhad.
+  sketch board_plan on xz { outline = rect(45 mm, 20 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch eye_plan on board.front { outline = repeat(circle(d: 16 mm), at: [[-13 mm, 0], [13 mm, 0]]) }
+  eyes = extrude(eye_plan, 12 mm)
+  sketch mesh_plan on eyes.front { outline = repeat(circle(d: 12 mm), at: [[-13 mm, 0], [13 mm, 0]]) }
+  mesh = cut(mesh_plan, depth: 1 mm)
+  color eyes.sides "#c9ccd0"
+  color eyes.end "#c9ccd0"
+  color mesh.floor "#3a3d42"
+  frame back = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

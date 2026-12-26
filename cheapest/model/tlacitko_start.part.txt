@@ -1,0 +1,17 @@
+partdown 3
+part "Start tlačítko" {
+  material "ABS"
+  mass 4 g
+  bought
+  designation "Zelené tlačítko"
+  color "#1f8a3b"
+  // rough: průměr 12 mm je odhad.
+  sketch body_plan on xy(104 mm) { outline = circle(d: 11.6 mm, center: [36 mm, -6 mm]) }
+  body = extrude(body_plan, 16 mm)
+  sketch cap_plan on xy(118 mm) { outline = circle(d: 14 mm, center: [36 mm, -6 mm]) }
+  cap = extrude(cap_plan, 5 mm)
+  soft = fillet(edges(cap.top, cap.sides), 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

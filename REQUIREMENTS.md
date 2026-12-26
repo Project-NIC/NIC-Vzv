@@ -39,7 +39,8 @@ at any time.
 
 Before the first match every robot shows that it can score and that it avoids the opponent. Robots
 from one "nest", a school or a club, have to be significantly different in the same contest (G), so
-only one version of VZV can enter.
+only one of the three forklifts can enter. The table is about them; the cheapest version has its
+sizes on [its page](cheapest/README.md).
 
 ### The field and the cans
 
@@ -101,8 +102,8 @@ whether it would fit by its size.
 
 ## What we ask
 
-It holds for every version. The beeper, the lights and the beacon belong to them all: a forklift has
-them.
+It holds for the three forklifts. The beeper, the lights and the beacon belong to them all: a
+forklift has them.
 
 | | value | how we know |
 |---|---|---|

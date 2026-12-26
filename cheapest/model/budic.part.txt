@@ -1,0 +1,15 @@
+partdown 3
+part "Budič motorků" {
+  material "FR4"
+  mass 2 g
+  bought
+  designation "Modul DRV8833, 19 x 16 x 3 mm"
+  color "#7a1f2b"
+  sketch board_plan on xy(18 mm) { outline = rect(19 mm, 16 mm, center: [0, -8 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chip_plan on board.top { outline = rect(5 mm, 5 mm, center: [0, -8 mm]) }
+  chip = extrude(chip_plan, 1.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

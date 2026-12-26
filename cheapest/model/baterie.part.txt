@@ -1,0 +1,17 @@
+partdown 3
+part "Krabička se šesti tužkovými akumulátory" {
+  material "ABS"
+  mass 207 g
+  bought
+  designation "Box 6 x AA a šest akumulátorů NiMH"
+  color "#1c1e21"
+  // 93 x 57 x 15 mm a váhy jsou z obchodů. Leží na motorcích.
+  sketch box_plan on xy(45.4 mm) { outline = rect(93 mm, 57 mm, center: [0, 33.5 mm], corner: 1 mm) }
+  box = extrude(box_plan, 11 mm)
+  sketch cell_plan on xz(-7 mm) { outline = repeat(circle(d: 14.5 mm), at: row(from: [-38 mm, 53.6 mm], to: [38 mm, 53.6 mm], count: 6)) }
+  cells = extrude(cell_plan, 50 mm, down: true)
+  color cells.sides "#3f8f6a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

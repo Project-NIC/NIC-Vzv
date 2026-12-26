@@ -1,0 +1,14 @@
+partdown 3
+assembly "VZV nejlevnější s plechovkami" {
+  use robot = assembly("main.asm")
+  // Tři plechovky u tyčky, jen pro obrázek.
+  use plechovka_l = part("plechovka.part")
+  use plechovka_s = part("plechovka.part")
+  use plechovka_p = part("plechovka.part")
+  frame m_l = place(origin: [-57 mm, -77.6 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m_s = place(origin: [0, -77.6 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m_p = place(origin: [57 mm, -77.6 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_l = fixed(m_l, plechovka_l.o, same_way: true)
+  joint j_s = fixed(m_s, plechovka_s.o, same_way: true)
+  joint j_p = fixed(m_p, plechovka_p.o, same_way: true)
+}

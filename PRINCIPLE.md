@@ -28,6 +28,9 @@ in all versions.** They differ in what they see by and who decides, and that mak
 | decides | the STM32 | the STM32 | ROCK 5T |
 | more in | [`cheap/`](cheap/README.md) | [`middle/`](middle/README.md) | this page |
 
+This page is about these three. The cheapest version is another robot, which only pushes the cans;
+it has [a page of its own](cheapest/README.md).
+
 ```
 the expensive one only:
 4 cameras, stop -----> ROCK 5T <---- UART ---> STM32 --+--> driver --> left wheel

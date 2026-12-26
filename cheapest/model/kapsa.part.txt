@@ -1,0 +1,23 @@
+partdown 3
+part "Kapsa" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  color "#d9d9d4"
+  param inside = 180 mm in 170..200 mm "Šířka mezi tyčkami"
+  param reach = 60 mm in 45..70 mm "Délka ramen před tyčkou"
+  param rod_z = 7 mm in 6..10 mm "Výška tyčky nad zemí"
+  param rod_d = 6 mm in 5..8 mm "Průměr tyčky"
+  let half = inside / 2
+  // Stěna je 5 mm za tyčkou, aby se plechovka mohla opřít dozadu.
+  sketch wall_plan on xz(42.6 mm) { outline = polygon([[-half - 8 mm, 4 mm], [half + 8 mm, 4 mm], [half + 8 mm, 40 mm], [half - 12 mm, 60 mm], [-half + 12 mm, 60 mm], [-half - 8 mm, 40 mm]], corner: [0, 0, 4 mm, 4 mm, 4 mm, 4 mm]) }
+  wall = extrude(wall_plan, 2.4 mm)
+  // Ramena drží plechovky v zatáčce, vpředu jsou zaoblená.
+  sketch arm_plan on xy(4 mm) { outline = slot(from: [half + 6.5 mm, -44 mm], to: [half + 6.5 mm, -48.5 mm - reach], width: 3 mm) }
+  arm = extrude(arm_plan, 36 mm)
+  other_arm = mirror(arm, across: yz)
+  // Tyčka u země: tlačí plechovku co nejníž.
+  rod = tube(along: [[-half - rod_d / 2, -47 mm - reach, rod_z], [-half - rod_d / 2, -50 mm + rod_d / 2, rod_z], [half + rod_d / 2, -50 mm + rod_d / 2, rod_z], [half + rod_d / 2, -47 mm - reach, rod_z]], d: rod_d, bend: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

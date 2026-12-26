@@ -1,0 +1,14 @@
+partdown 3
+part "Skleněnka 16 mm" {
+  material "glass"
+  mass 5 g
+  bought
+  designation "Skleněná kulička 16 mm"
+  color "#3f8fd2"
+  frame ball_axis = place(origin: [0, 102 mm, 8 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch ball_plan on ball_axis { outline = path([0, -8 mm], arc([0, 8 mm], through: [8 mm, 0])) }
+  ball = revolve(ball_plan, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Kolo 68 mm" {
+  material "ABS"
+  mass 46 g
+  bought
+  designation "Kolo 68 x 30 mm pro TT motor"
+  color "#2e3135"
+  // rough: tvar disku je odhad.
+  sketch tyre_plan on yz(62 mm) { outline = circle(d: 68 mm, center: [0, 34 mm]) }
+  tyre = extrude(tyre_plan, 30 mm)
+  tread = fillet(edges(tyre.right, tyre.sides), 3 mm)
+  sketch dish_plan on tyre.right { outline = circle(d: 52 mm, center: [0, 34 mm]) }
+  dish = cut(dish_plan, depth: 8 mm)
+  sketch spoke_plan on dish.floor { outline = circle(d: 52 mm, center: [0, 34 mm]) & (repeat(rect(52 mm, 7 mm), at: [[0, 34 mm]]) + repeat(rect(52 mm, 7 mm, turn: 60 deg), at: [[0, 34 mm]]) + repeat(rect(52 mm, 7 mm, turn: 120 deg), at: [[0, 34 mm]]) + circle(d: 16 mm, center: [0, 34 mm])) }
+  spokes = extrude(spoke_plan, 5 mm)
+  sketch bore_plan on tyre.left { outline = circle(d: 5.8 mm, center: [0, 34 mm]) }
+  bore = cut(bore_plan, depth: 12 mm)
+  color spokes.sides "#f2c230"
+  color spokes.end "#f2c230"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

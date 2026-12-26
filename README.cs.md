@@ -9,8 +9,8 @@
 [English](README.md) · **Čeština** · [Русский](README.ru.md)
 
 **Malý samostatný vysokozdvižný vozík, který sbírá plechovky** — sám je najde, jezdí po čarách
-hřiště a vozí je domů po dvou. Jeden robot, jedna velikost, tři verze podle ceny. Vzniká pro soutěž
-Ketchup House na Robotickém dni v Praze.
+hřiště a vozí je domů po dvou. Jeden robot, jedna velikost, tři verze podle ceny; a k nim
+nejlevnější, která plechovky jen tlačí. Vzniká pro soutěž Ketchup House na Robotickém dni v Praze.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](https://opensource.org/licenses/MIT)
 [![License: CERN-OHL-P v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-red.svg)](https://ohwr.org/cern_ohl_p_v2.txt)
@@ -48,7 +48,20 @@ vidí a kdo mu velí.
 | kdo velí | STM32 na desce | STM32 na desce | počítač ROCK 5T |
 | vydrží asi | 12&nbsp;h při 8&nbsp;W | 12&nbsp;h při 8&nbsp;W | 3,8&nbsp;h při 25&nbsp;W |
 
-## Díly
+## Nejlevnější jen tlačí
+
+<div align="center">
+
+<img src="pictures/VZV-cheapest.png" width="400" alt="nejlevnější verze se třemi plechovkami"/>
+
+</div>
+
+Samostatný malý robot asi za 1 000 Kč: tištěná krabička na dvou kolech, Arduino Nano a hotové
+moduly z obchodu. Nemá zdvih a plechovky nehledá. Projíždí hřiště řadu po řadě a všechno, co tam
+stojí, tlačí domů tyčkou nízko nad zemí. Na papíře sveze asi za minutu 11 z 12 plechovek. Víc je na
+[jeho stránce](cheapest/README.md).
+
+## Díly vozíků
 
 | díl | co dělá |
 |---|---|
@@ -77,6 +90,7 @@ Stránky jsou anglicky.
 | [`board/`](board/README.md) | logika desky: piny, tempo, spojení, stavy, poruchy |
 | [`board/BOARD.md`](board/BOARD.md) | zapojení desky: každá součástka a každý spoj |
 | [`program/`](program/README.md) | co dělají programy |
+| [`cheapest/`](cheapest/README.md) | nejlevnější verze: samostatný robot, který jen tlačí |
 | [`cheap/`](cheap/README.md) | levná verze: místo kamer dálkoměry |
 | [`middle/`](middle/README.md) | prostřední verze: místo kamer obruč laserů |
 | [`model/`](model/README.md) | 3D model |
@@ -88,7 +102,7 @@ Stránky jsou anglicky.
 
 | | hotové | chybí |
 |---|---|---|
-| mechanika | 3D model všech tří; při rychlé kontrole si díly nikde nepřekážejí | kabely, pojistka, třetí spínač zdvihu, pípák a uchycení kapoty v modelu; pevnost dílů |
+| mechanika | 3D model všech tří i té nejlevnější; při rychlé kontrole si díly nikde nepřekážejí | kabely, pojistka, třetí spínač zdvihu, pípák a uchycení kapoty v modelu; pevnost dílů |
 | díly | hlavní vybrané, s cenami | LED do světel a majáku, nabíječka, hlavní vypínač, konektory |
 | naše deska | logika, celé zapojení ověřené skriptem | výkres |
 | programy | popsané část po části; simulátor hraje celé zápasy | samotné programy |

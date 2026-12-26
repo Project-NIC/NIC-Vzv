@@ -120,11 +120,15 @@ class Robot:
 
 def match(args):
     seed, lift, slower, opponent = args    # the opponent: how much slower than ours, 0 = none
+    return play(seed, [Robot(lift, slower)] + ([Robot(0.065, opponent)] if opponent else []))
+
+
+def play(seed, robots):
+    """One match: our cans, theirs, when our last one got home. The first robot is ours."""
     rng = random.Random(seed)
     spots = [(x, y) for x in (2, 3, 4) for y in range(N) if (x, y) not in ((3, 2), (3, 4))]
     cans = {(3, 2), (3, 4)} | set(rng.sample(spots, 5))
     fixed, total, new = {(3, 2), (3, 4)}, 7, []
-    robots = [Robot(lift, slower)] + ([Robot(0.065, opponent)] if opponent else [])
     done_at = 0.0
     while True:
         i = min(range(len(robots)), key=lambda k: robots[k].free_at)
@@ -150,10 +154,9 @@ def match(args):
                 new.append((now + t * bot.slower / 2, c))
         bot.home[lane] = len(took)
         bot.state, bot.free_at = state, now + t * bot.slower
-        if i == 0:
+        if i == 0 and took:
             done_at = bot.free_at
-    mine = sum(robots[0].home.values())
-    return mine, sum(robots[1].home.values()) if opponent else 0, done_at
+    return sum(robots[0].home.values()), sum(sum(r.home.values()) for r in robots[1:]), done_at
 
 
 def table(rows, n):

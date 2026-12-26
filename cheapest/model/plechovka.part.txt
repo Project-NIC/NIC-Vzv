@@ -1,0 +1,22 @@
+partdown 3
+part "Plechovka" {
+  material "1018 steel"
+  mass 165 g
+  bought
+  designation "Rajčatový protlak, 55 x 75 mm"
+  color "#c8352b"
+  // Není díl robota, jen pro obrázek. // rough: lem je odhad.
+  sketch body_plan on xy(2.9 mm) { outline = circle(d: 53.4 mm) }
+  body = extrude(body_plan, 69.2 mm)
+  sketch rim_plan on xy { outline = circle(d: 55 mm) }
+  rim = extrude(rim_plan, 2.9 mm)
+  sketch top_plan on xy(72.1 mm) { outline = circle(d: 55 mm) - circle(d: 52.6 mm) }
+  top = extrude(top_plan, 2.9 mm)
+  color rim.sides "#c9ccd0"
+  color top.sides "#c9ccd0"
+  color top.top "#c9ccd0"
+  color body.top "#c9ccd0"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

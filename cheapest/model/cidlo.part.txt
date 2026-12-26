@@ -1,0 +1,18 @@
+partdown 3
+part "Snímač čáry" {
+  material "FR4"
+  mass 3 g
+  bought
+  designation "Modul TCRT5000 s LM393"
+  color "#1c1e21"
+  // rough: destička 12 x 32 mm je odhad. Snímač kouká dolů 3,4 mm nad zemí.
+  sketch board_plan on xy { outline = rect(12 mm, 32 mm, center: [0, 12 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch eye_plan on board.bottom { outline = rect(10.2 mm, 5.8 mm) }
+  eye = extrude(eye_plan, 7 mm)
+  color eye.sides "#15171a"
+  color eye.end "#15171a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

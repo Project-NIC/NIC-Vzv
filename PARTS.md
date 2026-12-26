@@ -10,10 +10,11 @@
 
 ---
 
-All three versions share one base; only the eyes and the computer differ. Prices are rough and were
-looked up at the shops named; dollars are counted at 22 CZK, euros at 25 CZK.
+The three forklifts share one base; only the eyes and the computer differ. The cheapest version is
+[a robot of its own](#the-cheapest-one-a-robot-of-its-own). Prices are rough and were looked up at
+the shops named; dollars are counted at 22 CZK, euros at 25 CZK.
 
-## The base, the same in all versions
+## The base, the same in all three forklifts
 
 ### The board
 
@@ -130,14 +131,34 @@ against the cans. All of it is in [`model/`](model/README.md).
 | **the cheap one** | | | |
 | 12 × VL53L0X module | 8 more low, 4 high | 705 CZK | |
 
+## The cheapest one, a robot of its own
+
+Ready modules from a shop, wires and a printed body; what they do together is on
+[its page](cheapest/README.md).
+
+| part | for | price | from |
+|---|---|---|---|
+| Arduino Nano, a clone | the controller | 128 CZK | [LaskaKit](https://www.laskakit.cz/arduino-nano-r3--atmega328p-klon--nepripajene-piny/) |
+| 2 × yellow motor 1:48, plastic gears | the two wheels | 38 CZK each | [LaskaKit](https://www.laskakit.cz/tt-motor-s-prevodovkou-plastove-prevody/), its data from [Adafruit](https://www.adafruit.com/product/3777) |
+| 2 × wheel 68 × 30 mm made for that motor | | 25 CZK each | [LaskaKit](https://www.laskakit.cz/kolo-s-prevodovanym-motorem/) |
+| module with the DRV8833 | the driver of both motors, 1.5 A each | 29 CZK | [PostavRobota](https://www.postavrobota.cz/Driver-pro-2-stejnosmerne-motory-DRV8833-d796.htm), [TI](https://www.ti.com/lit/ds/symlink/drv8833.pdf) SLVSAR1E |
+| HC-SR04 | ultrasonic rangefinder, sees the opponent | 38 CZK | [LaskaKit](https://www.laskakit.cz/arduino-ultrazvukovy-meric-vzdalenosti-hc-sr04/) |
+| 6 × TCRT5000 on a small board | line sensors | 18 CZK each | [LaskaKit](https://www.laskakit.cz/arduino-infracerveny-senzor-sledovani-cary-s-lm393/) |
+| 8 × accumulator AA NiMH LADDA, 2 450 mAh | 7.2 V from six of them; sold in fours | 398 CZK | [IKEA](https://www.ikea.com/cz/en/p/ladda-rechargeable-battery-hr06-aa-1-2v-50504692/) |
+| box for six AA cells | | 38 CZK | [LaskaKit](https://www.laskakit.cz/bateriovy-box-6xaa-s-konektorem/) |
+| PETG, about 275 g | the printed body | 80 CZK | an estimate |
+| glass marble 16 mm, two buttons, main switch, wires, a small board to solder on | | 100 CZK | an estimate |
+
 ## What they cost
 
 | | base, the priced parts | what it adds | about, with the rest |
 |---|---|---|---|
+| cheapest | – | 1 045 CZK | **1 000 CZK** |
 | cheap | 3 350–3 580 CZK | 705 CZK | **5 000 CZK** |
 | middle | 3 350–3 580 CZK | 2 640 CZK | **7 000 CZK** |
 | expensive | 3 350–3 580 CZK | 6 735–11 115 CZK | **11 000–15 500 CZK** |
 
 Added up by [`calc/cost.py`](calc/cost.py). The rest is an estimate of 900 CZK: the bare board, the
 plugs, the printing and everything marked open. The charger, the wireless module with its antenna
-and the postage are not in it.
+and the postage are not in it. In the cheapest one all is counted but the charger and the postage;
+the accumulators make 398 CZK of it.

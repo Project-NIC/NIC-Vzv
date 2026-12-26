@@ -9,8 +9,9 @@
 **English** · [Čeština](README.cs.md) · [Русский](README.ru.md)
 
 **A small autonomous forklift that collects cans** — it finds them by itself, drives along the lines
-of the field and brings them home two at a time. One robot, one size, three versions by price. Made
-for Ketchup House at the Robotic Day in Prague.
+of the field and brings them home two at a time. One robot, one size, three versions by price; and
+beside them the cheapest one, which only pushes. Made for Ketchup House at the Robotic Day in
+Prague.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-red.svg)](https://opensource.org/licenses/MIT)
 [![License: CERN-OHL-P v2](https://img.shields.io/badge/License-CERN--OHL--P%20v2-red.svg)](https://ohwr.org/cern_ohl_p_v2.txt)
@@ -49,7 +50,20 @@ What the robot sees by and who decides makes the price.
 | decides | the STM32 on the board | the STM32 on the board | the computer ROCK 5T |
 | lasts about | 12&nbsp;h at 8&nbsp;W | 12&nbsp;h at 8&nbsp;W | 3.8&nbsp;h at 25&nbsp;W |
 
-## The parts
+## The cheapest one only pushes
+
+<div align="center">
+
+<img src="pictures/VZV-cheapest.png" width="400" alt="the cheapest one with three cans"/>
+
+</div>
+
+A small robot of its own for about 1 000 CZK: a printed box on two wheels, an Arduino Nano and
+ready modules from a shop. It has no lift and does not look for cans. It drives through the field
+row by row and pushes home whatever stands there, by a rod low above the floor. On paper it brings
+11 of the 12 cans in about a minute. More on [its page](cheapest/README.md).
+
+## The parts of the forklifts
 
 | part | what it does |
 |---|---|
@@ -77,6 +91,7 @@ mistakes.
 | [`board/`](board/README.md) | the logic of the board: pins, pace, link, states, faults |
 | [`board/BOARD.md`](board/BOARD.md) | the circuit of the board: every part and every wire |
 | [`program/`](program/README.md) | what the programs do |
+| [`cheapest/`](cheapest/README.md) | the cheapest version: a robot of its own that only pushes |
 | [`cheap/`](cheap/README.md) | the cheap version: rangefinders in place of cameras |
 | [`middle/`](middle/README.md) | the middle version: a ring of lasers in place of cameras |
 | [`model/`](model/README.md) | the 3D model |
@@ -88,7 +103,7 @@ mistakes.
 
 | | done | open |
 |---|---|---|
-| mechanics | a 3D model of all three; a quick check found no parts in each other's way | wires, the fuse, the lift's third switch, the beeper and what holds the hood in the model; the strength of the parts |
+| mechanics | a 3D model of all three and of the cheapest one; a quick check found no parts in each other's way | wires, the fuse, the lift's third switch, the beeper and what holds the hood in the model; the strength of the parts |
 | parts | the main ones, with prices | the LEDs of the lights and the beacon, the charger, the main switch, the plugs |
 | our board | the logic, the whole circuit, checked by a script | the drawing |
 | programs | described part by part; a simulator plays whole matches | the programs themselves |

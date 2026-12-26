@@ -1,0 +1,19 @@
+partdown 3
+part "Kryt" {
+  material "PETG"
+  made by print(walls: 2, infill: 15)
+  color "#f4b70f"
+  // Předek je skloněný o 10 stupňů dozadu, ultrazvuk v něm tak kouká nad plechovky.
+  sketch side_plan on yz(-60.5 mm) { outline = polygon([[-42.6 mm, 46.2 mm], [117.4 mm, 46.2 mm], [117.4 mm, 100 mm], [99.4 mm, 118 mm], [-35.9 mm, 118 mm], [-42.6 mm, 80 mm]]) }
+  body = extrude(side_plan, 121 mm)
+  soft = fillet(edges(body.top, body.left + body.right), 5 mm)
+  hollow = shell(open: body.bottom, wall: 1.6 mm)
+  frame face = place(origin: [0, -39.25 mm, 99 mm], z: [0, -0.98480775, 0.17364818], x: [1, 0, 0])
+  sketch eye_plan on face { outline = repeat(circle(d: 16.6 mm), at: [[-13 mm, 0], [13 mm, 0]]) }
+  eyes = cut(eye_plan, depth: 6 mm)
+  stop_hole = hole(body.top, at: [0, -6 mm], d: 16 mm)
+  start_hole = hole(body.top, at: [36 mm, -6 mm], d: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

@@ -15,10 +15,13 @@ match simulated; nothing built.
 
 - the form: a fixed fork with two rails, a screw lift, two driven front wheels, a steered double
   wheel at the back ([`PRINCIPLE.md`](PRINCIPLE.md)),
-- one size and one base for all three versions: chassis, body, lift, two cells, one board, one
+- one size and one base for the three forklifts: chassis, body, lift, two cells, one board, one
   program for the STM32,
-- the models: 2.2 kg the expensive one, 2.0 kg the other two; a quick check with the lift and the
-  rear wheel moved found no parts in each other's way ([`model/`](model/README.md)),
+- beside them the cheapest version, a robot of its own that only pushes
+  ([`cheapest/`](cheapest/README.md)),
+- the models: 2.2 kg the expensive one, 2.0 kg the other two, 0.7 kg the cheapest; a quick check,
+  with the forklifts' lift and rear wheel moved, found no parts in each other's way
+  ([`model/`](model/README.md)),
 - the main parts, the battery and its protection among them ([`PARTS.md`](PARTS.md)),
 - the pins of the STM32 and the logic of the board ([`board/`](board/README.md)),
 - its circuit, every part and every wire, held by a script ([`board/BOARD.md`](board/BOARD.md)),
@@ -28,6 +31,10 @@ match simulated; nothing built.
 
 ## What is open
 
+- **Whether the three forklifts keep their lift.** Only pushing is quicker on a flat floor and saves
+  the lift with its motor and switches; but a pushed can stops at a step in the floor which a lifted
+  one passes over. The cheapest version is to show it. Until then their model stays.
+- **The cheapest version:** what its page lists ([`cheapest/`](cheapest/README.md#open)).
 - **The can:** the diameter of its body and of its rim, measured on a real one. The rails have about
   1 mm on each side. Whether it has a paper label or is shiny decides how the lasers see it.
 - **What the rules want and the model does not have:** a free place of 10 × 7 cm for a sticker on
@@ -70,7 +77,9 @@ python3 calc/circuit.py
 python3 calc/sums.py
 python3 calc/cost.py
 python3 calc/eyes.py
+python3 calc/push.py
 python3 sim/sim.py
+python3 sim/push.py
 ```
 
 They need Python 3 and nothing else.

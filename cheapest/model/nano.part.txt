@@ -1,0 +1,17 @@
+partdown 3
+part "Arduino Nano, klon" {
+  material "FR4"
+  mass 7 g
+  bought
+  designation "Klon Arduina Nano s ATmega328P"
+  color "#1f5fa8"
+  // rough: výška součástek je odhad.
+  sketch board_plan on xy(18 mm) { outline = rect(22 mm, 53 mm, center: [0, 34 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch parts_plan on board.top { outline = rect(8 mm, 9 mm, center: [0, 32 mm]) + rect(8 mm, 9 mm, center: [0, 58 mm]) }
+  parts = extrude(parts_plan, 3 mm)
+  color parts.sides "#15171a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

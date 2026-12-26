@@ -1,7 +1,8 @@
-"""NIC-VZV: what the three versions cost, added up from the prices in PARTS.md.
+"""NIC-VZV: what the versions cost, added up from the prices in PARTS.md.
 
-Dollars at 22 CZK, one piece of each. The wireless module, its antenna and the charger are left
-out; what PARTS.md marks open is in REST. Says so when the table in PARTS.md differs.
+Dollars at 22 CZK, one piece of each. The three forklifts: the wireless module, its antenna and the
+charger are left out, what PARTS.md marks open is in REST. The cheapest one has every part in its
+own table. Says so when the table in PARTS.md differs.
 """
 import os
 import re
@@ -23,7 +24,9 @@ def price(part, cell):
 sums, group = {}, None
 for line in PAGE.split("\n"):
     if line.startswith("#"):
-        group = None if "Wireless" in line or "What they cost" in line else "base"
+        group = "cheapest" if "cheapest" in line else "base"
+        if "Wireless" in line or "What they cost" in line:
+            group = None
     cells = [c.strip() for c in line.strip("|").split("|")]
     if not line.startswith("|") or len(cells) != 4 or not group:
         continue
@@ -40,10 +43,12 @@ def text(low, high, step):
     return f"{low} CZK" if low == high else f"{low}–{high} CZK"
 
 
-base = sums["base"]
+base, own = sums["base"], sums["cheapest"]
+rows = [f"| cheapest | – | {text(*own, 5)} | **{text(*own, 500)}** |"]
 for name in ("cheap", "middle", "expensive"):
     low, high = (base[i] + sums[name][i] + REST for i in (0, 1))
     if high - low < 500:
         low = high = (low + high) / 2
-    row = f"| {name} | {text(*base, 5)} | {text(*sums[name], 5)} | **{text(low, high, 500)}** |"
+    rows += [f"| {name} | {text(*base, 5)} | {text(*sums[name], 5)} | **{text(low, high, 500)}** |"]
+for row in rows:
     print(row if row in PAGE else row + "   <- PARTS.md says otherwise")

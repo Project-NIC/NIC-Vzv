@@ -1,0 +1,21 @@
+partdown 3
+part "Stop tlačítko" {
+  material "ABS"
+  mass 15 g
+  bought
+  designation "Červené tlačítko, které zůstane stisknuté"
+  color "#d8262b"
+  // rough: průměr 16 mm a čepička 24 mm jsou odhad.
+  sketch body_plan on xy(98 mm) { outline = circle(d: 15.6 mm, center: [0, -6 mm]) }
+  body = extrude(body_plan, 22 mm)
+  sketch ring_plan on xy(118 mm) { outline = circle(d: 26 mm, center: [0, -6 mm]) }
+  ring = extrude(ring_plan, 2 mm)
+  sketch cap_plan on ring.top { outline = circle(d: 24 mm, center: [0, -6 mm]) }
+  cap = extrude(cap_plan, 10 mm)
+  soft = fillet(edges(cap.top, cap.sides), 3 mm)
+  color ring.sides "#f4b70f"
+  color ring.top "#f4b70f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Pro zrcadlenou kopii.
+  frame om = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}
