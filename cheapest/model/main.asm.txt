@@ -1,5 +1,5 @@
 partdown 3
-assembly "VZV nejlevnější" {
+assembly "VZV Dirt Cheap" {
   use vana = part("vana.part")
   use kapsa = part("kapsa.part")
   use kryt = part("kryt.part")

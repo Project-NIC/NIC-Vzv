@@ -10,9 +10,9 @@
 
 ---
 
-The three forklifts share one base; only the eyes and the computer differ. The cheapest version is
-[a robot of its own](#the-cheapest-one-a-robot-of-its-own). Prices are rough and were looked up at
-the shops named; dollars are counted at 22 CZK, euros at 25 CZK.
+The three forklifts share one base; only the eyes and the computer differ. Dirt Cheap, the cheapest
+version, is [a robot of its own](#dirt-cheap-a-robot-of-its-own). Prices are rough and were looked
+up at the shops named; dollars are counted at 22 CZK, euros at 25 CZK.
 
 ## The base, the same in all three forklifts
 
@@ -131,7 +131,7 @@ against the cans. All of it is in [`model/`](model/README.md).
 | **the cheap one** | | | |
 | 12 × VL53L0X module | 8 more low, 4 high | 705 CZK | |
 
-## The cheapest one, a robot of its own
+## Dirt Cheap, a robot of its own
 
 Ready modules from a shop, wires and a printed body; what they do together is on
 [its page](cheapest/README.md).
@@ -153,12 +153,12 @@ Ready modules from a shop, wires and a printed body; what they do together is on
 
 | | base, the priced parts | what it adds | about, with the rest |
 |---|---|---|---|
-| cheapest | – | 1 045 CZK | **1 000 CZK** |
+| Dirt Cheap | – | 1 045 CZK | **1 000 CZK** |
 | cheap | 3 350–3 580 CZK | 705 CZK | **5 000 CZK** |
 | middle | 3 350–3 580 CZK | 2 640 CZK | **7 000 CZK** |
 | expensive | 3 350–3 580 CZK | 6 735–11 115 CZK | **11 000–15 500 CZK** |
 
 Added up by [`calc/cost.py`](calc/cost.py). The rest is an estimate of 900 CZK: the bare board, the
 plugs, the printing and everything marked open. The charger, the wireless module with its antenna
-and the postage are not in it. In the cheapest one all is counted but the charger and the postage;
+and the postage are not in it. In Dirt Cheap all is counted but the charger and the postage;
 the accumulators make 398 CZK of it.

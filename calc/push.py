@@ -1,4 +1,4 @@
-"""NIC-VZV, the cheapest version: the sums behind its page. Rough on purpose, nothing is measured.
+"""NIC-VZV, Dirt Cheap: the sums behind its page. Rough on purpose, nothing is measured.
 
 Frictions are estimates; the motors' figures are Adafruit's for its TT motor 3777 at 6 V.
 """

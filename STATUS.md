@@ -17,9 +17,9 @@ match simulated; nothing built.
   wheel at the back ([`PRINCIPLE.md`](PRINCIPLE.md)),
 - one size and one base for the three forklifts: chassis, body, lift, two cells, one board, one
   program for the STM32,
-- beside them the cheapest version, a robot of its own that only pushes
+- beside them Dirt Cheap, the cheapest version: a robot of its own that only pushes
   ([`cheapest/`](cheapest/README.md)),
-- the models: 2.2 kg the expensive one, 2.0 kg the other two, 0.7 kg the cheapest; a quick check,
+- the models: 2.2 kg the expensive one, 2.0 kg the other two, 0.7 kg Dirt Cheap; a quick check,
   with the forklifts' lift and rear wheel moved, found no parts in each other's way
   ([`model/`](model/README.md)),
 - the main parts, the battery and its protection among them ([`PARTS.md`](PARTS.md)),
@@ -33,8 +33,8 @@ match simulated; nothing built.
 
 - **Whether the three forklifts keep their lift.** Only pushing is quicker on a flat floor and saves
   the lift with its motor and switches; but a pushed can stops at a step in the floor which a lifted
-  one passes over. The cheapest version is to show it. Until then their model stays.
-- **The cheapest version:** what its page lists ([`cheapest/`](cheapest/README.md#open)).
+  one passes over. Dirt Cheap is to show it. Until then their model stays.
+- **Dirt Cheap:** what its page lists ([`cheapest/`](cheapest/README.md#open)).
 - **The can:** the diameter of its body and of its rim, measured on a real one. The rails have about
   1 mm on each side. Whether it has a paper label or is shiny decides how the lasers see it.
 - **What the rules want and the model does not have:** a free place of 10 × 7 cm for a sticker on

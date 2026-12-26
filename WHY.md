@@ -53,7 +53,7 @@
 - **The yellow plastic motors:** they stop at 0.8 kg·cm, 0.078 Nm
   ([Adafruit](https://www.adafruit.com/products/3777)), and the robot asks 0.056 Nm of each at
   0.1 g. At such a load they only crawl. The metal ones cost about 215 CZK more a side,
-  wheel included. The cheapest version has a third of the weight and gets by with them.
+  wheel included. Dirt Cheap has a third of the weight and gets by with them.
 - **USB between the ROCK and the board:** it wants drivers and a stack on both sides for a few kB a
   second. Two wires do it.
 - **Ethernet between them:** the STM32H562 has none.
@@ -79,7 +79,7 @@
   robot itself stands in its way.
 - **One laser of 64 zones that turns:** it measures 15 times a second, so the picture smears.
 
-## The cheapest version
+## Dirt Cheap, the cheapest version
 
 - **A sensor that finds the cans:** the robot drives along all the rows anyway. Leaving out the
   empty ones brings about half a can against VZV ([`sim/`](sim/PUSH.md)).

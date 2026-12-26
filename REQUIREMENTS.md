@@ -39,8 +39,8 @@ at any time.
 
 Before the first match every robot shows that it can score and that it avoids the opponent. Robots
 from one "nest", a school or a club, have to be significantly different in the same contest (G), so
-only one of the three forklifts can enter. The table is about them; the cheapest version has its
-sizes on [its page](cheapest/README.md).
+only one of the three forklifts can enter. The table is about them; Dirt Cheap, the cheapest
+version, has its sizes on [its page](cheapest/README.md).
 
 ### The field and the cans
 

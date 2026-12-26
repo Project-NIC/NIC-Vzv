@@ -1,5 +1,5 @@
 partdown 3
-assembly "VZV nejlevnější s plechovkami" {
+assembly "VZV Dirt Cheap s plechovkami" {
   use robot = assembly("main.asm")
   // Tři plechovky u tyčky, jen pro obrázek.
   use plechovka_l = part("plechovka.part")

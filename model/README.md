@@ -12,8 +12,8 @@
 
 ![VZV from four sides](../pictures/VZV.png)
 
-This is the expensive version. The other two are made from it by [`cheaper.py`](cheaper.py). The
-cheapest one is another robot with a model of its own in the same format, in
+This is the expensive version. The other two are made from it by [`cheaper.py`](cheaper.py). Dirt
+Cheap is another robot with a model of its own in the same format, in
 [`cheapest/model/`](../cheapest/model/main.asm.txt); `s_plechovkami.asm.txt` there adds three cans.
 
 The files are the source of the model in the text format of Claude's *3D Builds*:

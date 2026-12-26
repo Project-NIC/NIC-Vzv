@@ -1,9 +1,9 @@
 <div align="center">
 
-# The cheapest version
+# Dirt Cheap
 
-**A small robot of its own that only pushes: no lift, no search for cans, nothing made to order but
-the print.**
+**The cheapest version, a small robot of its own that only pushes: no lift, no search for cans,
+nothing made to order but the print.**
 
 ↑ [NIC-VZV](../README.md)
 
@@ -15,14 +15,14 @@ the print.**
 
 <div align="center">
 
-<img src="../pictures/VZV-cheapest.png" width="600" alt="The cheapest VZV from four sides, with three cans in its pocket"/>
+<img src="../pictures/VZV-cheapest.png" width="600" alt="Dirt Cheap from four sides, with three cans in its pocket"/>
 
 </div>
 
 A printed box on two wheels and a glass marble. It pushes the cans home along the floor and shares
 nothing with the three forklifts but the contest. It is 228 mm long, 196 mm wide, 118 mm high
 without the buttons, and weighs about 0.7 kg by [its model](model/main.asm.txt). About 1 000 CZK,
-650 CZK without the accumulators ([`PARTS.md`](../PARTS.md#the-cheapest-one-a-robot-of-its-own)).
+650 CZK without the accumulators ([`PARTS.md`](../PARTS.md#dirt-cheap-a-robot-of-its-own)).
 
 ## How it collects
 

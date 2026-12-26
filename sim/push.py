@@ -1,4 +1,4 @@
-"""NIC-VZV, the cheapest version: a match of a robot that only pushes and looks for nothing.
+"""NIC-VZV, Dirt Cheap: a match of a robot that only pushes and looks for nothing.
 
 It drives a fixed list of loops: out along one row, back along another, home. What stands there
 ends in its pocket. The field, the cans and the opponent are those of sim.py. A turn is counted as

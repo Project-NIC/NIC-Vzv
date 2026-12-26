@@ -1,8 +1,8 @@
 """NIC-VZV: what the versions cost, added up from the prices in PARTS.md.
 
 Dollars at 22 CZK, one piece of each. The three forklifts: the wireless module, its antenna and the
-charger are left out, what PARTS.md marks open is in REST. The cheapest one has every part in its
-own table. Says so when the table in PARTS.md differs.
+charger are left out, what PARTS.md marks open is in REST. Dirt Cheap has every part in its own
+table. Says so when the table in PARTS.md differs.
 """
 import os
 import re
@@ -24,7 +24,7 @@ def price(part, cell):
 sums, group = {}, None
 for line in PAGE.split("\n"):
     if line.startswith("#"):
-        group = "cheapest" if "cheapest" in line else "base"
+        group = "Dirt Cheap" if "Dirt Cheap" in line else "base"
         if "Wireless" in line or "What they cost" in line:
             group = None
     cells = [c.strip() for c in line.strip("|").split("|")]
@@ -43,8 +43,8 @@ def text(low, high, step):
     return f"{low} CZK" if low == high else f"{low}–{high} CZK"
 
 
-base, own = sums["base"], sums["cheapest"]
-rows = [f"| cheapest | – | {text(*own, 5)} | **{text(*own, 500)}** |"]
+base, own = sums["base"], sums["Dirt Cheap"]
+rows = [f"| Dirt Cheap | – | {text(*own, 5)} | **{text(*own, 500)}** |"]
 for name in ("cheap", "middle", "expensive"):
     low, high = (base[i] + sums[name][i] + REST for i in (0, 1))
     if high - low < 500:
